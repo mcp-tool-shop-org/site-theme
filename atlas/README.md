@@ -1,14 +1,14 @@
 # site-theme: how it works
 
-Mapped at 2026-11-12 from commit f7d102f by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 9684a4b by Atlas 1.28.0.
 
 ## What this is
 
 14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 6 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-11-11 (1fac977)
+## What changed since 2026-11-12 (f7d102f)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+Nothing structural changed since 2026-11-12; 3 files changed content.
 
 ## What comes in
 
@@ -87,7 +87,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .claude/, .github/, assets/, docs/, receipts/, the repository root, site/ and templates/; 5 writes with paths built at run time may land here.
+People write .claude/, .github/, docs/, receipts/, the repository root and site/. The data in assets/ and templates/ is written by no code this map names; 5 writes with paths built at run time may land here.
 
 ## Where to start
 
