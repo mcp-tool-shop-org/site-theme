@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.1] - 2026-12-06
+
+### Fixed
+- Explicit 4-hint MCP `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on `front_door_verify` and `front_door_standard` ([#35](https://github.com/mcp-tool-shop-org/site-theme/pull/35)).
+- Security updates in `site/` (`devalue` >= 5.9.3, `astro` 7.4.13) and M8ven badge + Atlas 1.28.0 updates.
+
 ## [2.2.0] - 2026-09-05
 
 ### Added
