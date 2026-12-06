@@ -7,6 +7,9 @@ import { handleRequest, TOOLS } from '../../cli/front-door/mcp.mjs';
 
 const CLI = join(import.meta.dirname, '..', '..', 'cli', 'init.mjs');
 
+// The four MCP tool-annotation hints every registered tool must declare explicitly.
+const HINT_KEYS = ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint'];
+
 const dirs = [];
 function makeRepo(files) {
   const dir = mkdtempSync(join(tmpdir(), 'fd-mcp-'));
@@ -50,6 +53,60 @@ describe('front-door MCP — handleRequest', () => {
     const verifyTool = r.result.tools.find((t) => t.name === 'front_door_verify');
     expect(verifyTool.inputSchema.properties.runDoctests.type).toBe('boolean');
     expect(TOOLS.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('tools/list emits all four explicit boolean hints on 100% of registered tools', () => {
+    const r = handleRequest({ jsonrpc: '2.0', id: 42, method: 'tools/list' });
+    const tools = r.result.tools;
+    // Every advertised tool is the full registry — no tool is skipped.
+    expect(tools.length).toBe(TOOLS.length);
+    expect(tools.length).toBeGreaterThanOrEqual(2);
+    for (const tool of tools) {
+      expect(tool.annotations, `${tool.name} is missing an annotations object`).toBeTypeOf('object');
+      for (const key of HINT_KEYS) {
+        // Explicit boolean — not undefined, so clients never fall back to the
+        // conservative MCP defaults (destructive + open-world).
+        expect(tool.annotations[key], `${tool.name}.annotations.${key} must be an explicit boolean`).toBeTypeOf(
+          'boolean',
+        );
+      }
+    }
+  });
+
+  it('the exported TOOLS table itself carries all four boolean hints on every tool', () => {
+    for (const tool of TOOLS) {
+      expect(tool.annotations, `${tool.name} is missing an annotations object`).toBeTypeOf('object');
+      for (const key of HINT_KEYS) {
+        expect(tool.annotations[key], `${tool.name}.annotations.${key} must be an explicit boolean`).toBeTypeOf(
+          'boolean',
+        );
+      }
+    }
+  });
+
+  it('hints are behavior-accurate per tool (anti-false-read-only)', () => {
+    const r = handleRequest({ jsonrpc: '2.0', id: 43, method: 'tools/list' });
+    const byName = Object.fromEntries(r.result.tools.map((t) => [t.name, t.annotations]));
+
+    // verify runs doctests in child processes + writes/unlinks temp files when
+    // runDoctests is set -> NOT read-only. It never mutates repo data (so not
+    // destructive), is deterministic (idempotent), and never hits the network
+    // or installs (closed world).
+    expect(byName.front_door_verify).toMatchObject({
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+
+    // standard is a pure render of a static in-memory string -> fully read-only,
+    // non-destructive, idempotent, closed world.
+    expect(byName.front_door_standard).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
   });
 
   it('tools/call front_door_verify returns the structured scorecard (gate PASS) on a clean repo', () => {

@@ -18,7 +18,9 @@
  * --- Standards compliance (memory/workflow_standards.md) ---
  * PIN_PER_STEP              2 — deterministic dispatch; same request -> same response (verify is pure).
  * ANDON_AUTHORITY          2 — the scorecard gate (pass:false) is surfaced verbatim; the agent halts on it.
- * NAMED_COMPENSATORS       n/a — read-only surface; verify writes nothing to the repo, server holds no state.
+ * NAMED_COMPENSATORS       n/a — read-only by default (verify writes nothing to the repo; server holds no state).
+ *                                The opt-in runDoctests path executes examples out-of-process and writes/unlinks
+ *                                temp compile files, so front_door_verify honestly declares readOnlyHint:false.
  * DECOMPOSE_BY_SECRETS     3 — separate zero-dep module; hand-rolled stdio keeps the core dependency-light.
  * UNCERTAINTY_GATED_HUMANS 2 — UNVERIFIABLE findings pass through unchanged; the agent/human decides.
  * EXTERNAL_VERIFIER        2 — an out-of-process tool checks the agent's front-door claims, not the agent itself.
@@ -62,12 +64,35 @@ export const TOOLS = [
       },
       additionalProperties: false,
     },
+    // Behavior-accurate MCP hints (all four declared explicitly so clients need
+    // not fall back to the conservative "destructive, open-world" defaults).
+    // NOT read-only: with runDoctests the doctest channel spawns child processes
+    // (spawnSync) and writes/unlinks temp compile files. Non-destructive: it
+    // never deletes or overwrites repo data — the temp files are its own and are
+    // removed in `finally`. Idempotent: deterministic, same request -> same
+    // scorecard, no residual state. Closed-world: no network or install; runs
+    // only Node builtins + this package, offline.
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
   },
   {
     name: 'front_door_standard',
     description:
       'Print the front-door standard spine — the minimal README + AGENTS.md structure the verifier scores against.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    // Behavior-accurate MCP hints. Pure read-only: renders a static in-memory
+    // string, with zero subprocess / filesystem-write / delete / network calls.
+    // Deterministic (idempotent) and closed-world.
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
   },
 ];
 
