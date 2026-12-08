@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import { execSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, relative, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -21,22 +21,22 @@ function info(msg) {
   console.log(`\x1b[36m>\x1b[0m ${msg}`);
 }
 
-function deriveBadge(name) {
-  return name
+export function deriveBadge(name) {
+  return String(name ?? '')
     .split('-')
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('')
     .slice(0, 2);
 }
 
-function unscopeName(name) {
-  return name.replace(/^@[^/]+\//, '');
+export function unscopeName(name) {
+  return String(name ?? '').replace(/^@[^/]+\//, '');
 }
 
-function extractRepoName(repoUrl) {
+export function extractRepoName(repoUrl) {
   if (!repoUrl) return '';
   return (
-    repoUrl
+    String(repoUrl)
       .replace(/\.git$/, '')
       .split('/')
       .pop() || ''
@@ -56,8 +56,25 @@ function readTemplate(templateName, fileName) {
   return readFileSync(join(templatesDir, templateName, fileName), 'utf-8');
 }
 
-function applyVars(content, vars) {
-  return content.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? '');
+export function applyVars(content, vars) {
+  const safeVars = vars && typeof vars === 'object' ? vars : {};
+  return String(content ?? '').replace(/\{\{(\w+)\}\}/g, (_, key) =>
+    Object.hasOwn(safeVars, key) ? (safeVars[key] ?? '') : '',
+  );
+}
+
+export function resolveTemplateDir(baseTemplatesDir, templateName) {
+  if (typeof templateName !== 'string' || !templateName || templateName.includes('\0')) return null;
+  const base = resolve(baseTemplatesDir);
+  const target = resolve(base, templateName);
+  const rel = relative(base, target);
+  if (!rel || rel.startsWith('..') || isAbsolute(rel)) return null;
+  return target;
+}
+
+export function resolveAccent(accentName) {
+  if (typeof accentName !== 'string') return null;
+  return Object.hasOwn(ACCENT_MAP, accentName) ? ACCENT_MAP[accentName] : null;
 }
 
 function writeFile(path, content) {
@@ -112,7 +129,7 @@ function shouldTokenReplace(filePath) {
 
 // --- Argument parsing ---
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const args = argv.slice(2);
 
   // Top-level flags that short-circuit
@@ -210,12 +227,12 @@ function runListTemplates(flags) {
 
 function runInit(flags) {
   const templateName = flags.template;
-  const templateDir = resolve(join(templatesDir, templateName));
+  const templateDir = resolveTemplateDir(templatesDir, templateName);
   const dryRun = flags.dryRun;
   const outDir = flags.out ? resolve(cwd, flags.out) : cwd;
 
-  // Path traversal guard: resolved path must stay within templates/
-  if (!templateDir.startsWith(templatesDir)) {
+  // Path traversal guard: resolved path must stay strictly within templates/
+  if (!templateDir) {
     die(`Invalid template name "${templateName}" — path traversal not allowed.`);
   }
 
@@ -435,7 +452,7 @@ function runHandbook(flags) {
   if (!dryRun && existsSync(handbookDir)) {
     die('site/src/content/docs/handbook/ already exists. Remove it first to regenerate.');
   }
-  const accent = ACCENT_MAP[accentName];
+  const accent = resolveAccent(accentName);
   if (!accent) {
     die(`Unknown accent "${accentName}". Available: ${Object.keys(ACCENT_MAP).join(', ')}`);
   }
@@ -674,30 +691,40 @@ sidebar:
 
 // --- Dispatch ---
 
-if (process.argv[2] === 'front-door') {
-  // Delegate the front-door verifier (its own arg surface; astro-free module).
-  const { main } = await import('./front-door/index.mjs');
-  main(process.argv.slice(3));
-} else {
-  const { command, flags } = parseArgs(process.argv);
+function isDirectExecution() {
+  try {
+    return Boolean(process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)));
+  } catch {
+    return false;
+  }
+}
 
-  switch (command) {
-    case 'init':
-      runInit(flags);
-      break;
-    case 'list-templates':
-      runListTemplates(flags);
-      break;
-    case 'help':
-      runHelp();
-      break;
-    case 'version':
-      runVersion();
-      break;
-    case 'handbook':
-      runHandbook(flags);
-      break;
-    default:
-      die(`Unknown command: "${command}". Use "init", "handbook", "front-door", or "list-templates".`);
+if (isDirectExecution()) {
+  if (process.argv[2] === 'front-door') {
+    // Delegate the front-door verifier (its own arg surface; astro-free module).
+    const { main } = await import('./front-door/index.mjs');
+    main(process.argv.slice(3));
+  } else {
+    const { command, flags } = parseArgs(process.argv);
+
+    switch (command) {
+      case 'init':
+        runInit(flags);
+        break;
+      case 'list-templates':
+        runListTemplates(flags);
+        break;
+      case 'help':
+        runHelp();
+        break;
+      case 'version':
+        runVersion();
+        break;
+      case 'handbook':
+        runHandbook(flags);
+        break;
+      default:
+        die(`Unknown command: "${command}". Use "init", "handbook", "front-door", or "list-templates".`);
+    }
   }
 }

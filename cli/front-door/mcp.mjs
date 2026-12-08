@@ -111,12 +111,22 @@ function toolError(id, message) {
 
 function handleToolCall(id, params, cwd) {
   const name = params?.name;
-  const args = params?.arguments ?? {};
+  const rawArgs = params?.arguments;
+  if (rawArgs !== undefined && (typeof rawArgs !== 'object' || rawArgs === null || Array.isArray(rawArgs))) {
+    return toolError(id, 'Invalid tool arguments: expected object');
+  }
+  const args = rawArgs ?? {};
 
   if (name === 'front_door_verify') {
     let scorecard;
     try {
-      const root = args.root ? resolve(cwd, String(args.root)) : cwd;
+      if (args.root !== undefined && typeof args.root !== 'string') {
+        return toolError(id, 'Invalid root: expected string');
+      }
+      if (typeof args.root === 'string' && args.root.includes('\0')) {
+        return toolError(id, 'Invalid root path: null byte not allowed');
+      }
+      const root = args.root ? resolve(cwd, args.root) : cwd;
       scorecard = verify({ root, runDoctests: Boolean(args.runDoctests) });
     } catch (e) {
       return toolError(id, `front_door_verify failed: ${e?.message ?? e}`);
@@ -146,7 +156,7 @@ function handleToolCall(id, params, cwd) {
  */
 export function handleRequest(req, opts = {}) {
   const cwd = opts.cwd ?? process.cwd();
-  if (!req || typeof req !== 'object') return errorResp(null, -32600, 'Invalid Request');
+  if (!req || typeof req !== 'object' || Array.isArray(req)) return errorResp(null, -32600, 'Invalid Request');
   const { id, method, params } = req;
   if (typeof method !== 'string') return errorResp(id ?? null, -32600, 'Invalid Request: missing method');
   if (method.startsWith('notifications/')) return null; // notifications expect no response

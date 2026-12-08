@@ -42,7 +42,7 @@ export function renderHuman(scorecard) {
 
   let lastSeverity = '';
   for (const f of findings) {
-    const color = SEVERITY_COLOR[f.severity] ?? C.reset;
+    const color = Object.hasOwn(SEVERITY_COLOR, f.severity) ? SEVERITY_COLOR[f.severity] : C.reset;
     if (f.severity !== lastSeverity) {
       lastSeverity = f.severity;
       out.push(`${color}${C.bold}${f.severity.toUpperCase()}${C.reset}`);
@@ -55,7 +55,7 @@ export function renderHuman(scorecard) {
   out.push('');
 
   const parts = SEVERITY_ORDER.filter((s) => counts.bySeverity[s] > 0).map(
-    (s) => `${SEVERITY_COLOR[s] ?? ''}${counts.bySeverity[s]} ${s}${C.reset}`,
+    (s) => `${Object.hasOwn(SEVERITY_COLOR, s) ? SEVERITY_COLOR[s] : ''}${counts.bySeverity[s]} ${s}${C.reset}`,
   );
   out.push(`${C.bold}Summary:${C.reset} ${parts.join(', ')} ${C.dim}(${counts.total} total)${C.reset}`);
   const gateColor = gate.pass ? C.green : C.red;

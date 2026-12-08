@@ -9,7 +9,7 @@
  */
 
 import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { isAbsolute, relative, resolve } from 'node:path';
 import {
   extractBadges,
   extractCodeBlocks,
@@ -26,11 +26,14 @@ const DUP_THRESHOLD = 3;
 /** True if `ref` resolves to an existing path inside the repo. Out-of-repo refs
  * are not flagged (return true) to avoid false positives on intentional `../`. */
 function inRepo(repoRoot, ref) {
-  const clean = ref.replace(/^\.\//, '').replace(/[#?].*$/, '');
-  if (!clean) return true;
+  const clean = String(ref ?? '')
+    .replace(/^\.\//, '')
+    .replace(/[#?].*$/, '');
+  if (!clean || clean.includes('\0')) return true;
   const root = resolve(repoRoot);
   const target = resolve(root, clean);
-  if (!target.startsWith(root)) return true;
+  const rel = relative(root, target);
+  if (rel.startsWith('..') || isAbsolute(rel)) return true;
   return existsSync(target);
 }
 
