@@ -27,13 +27,16 @@ export const DEFAULT_DOC_GLOBS = ['**/*.md', '**/*.mdx', '**/*.rst', 'docs/**', 
 
 /** Compile a tiny subset of glob (`**`, `*`, literal) to an anchored RegExp. */
 function globToRegExp(glob) {
+  const normalized = String(glob ?? '')
+    .replace(/\*{3,}/g, '**')
+    .replace(/(\*\*\/){2,}/g, '**/');
   let re = '';
-  for (let i = 0; i < glob.length; i++) {
-    const ch = glob[i];
+  for (let i = 0; i < normalized.length; i++) {
+    const ch = normalized[i];
     if (ch === '*') {
-      if (glob[i + 1] === '*') {
+      if (normalized[i + 1] === '*') {
         // `**/` matches any number of path segments (including none).
-        if (glob[i + 2] === '/') {
+        if (normalized[i + 2] === '/') {
           re += '(?:.*/)?';
           i += 2;
         } else {
@@ -52,6 +55,10 @@ function globToRegExp(glob) {
   return new RegExp(`^${re}$`);
 }
 
+function setOwn(obj, key, value) {
+  Object.defineProperty(obj, key, { value, enumerable: true, writable: true, configurable: true });
+}
+
 /** True if `path` matches any of the globs. */
 export function matchesAny(path, globs) {
   return globs.some((g) => globToRegExp(g).test(path));
@@ -65,14 +72,17 @@ export function matchesAny(path, globs) {
 export function stripDocs(files, docGlobs = DEFAULT_DOC_GLOBS) {
   const out = {};
   for (const [path, content] of Object.entries(files)) {
-    if (!matchesAny(path, docGlobs)) out[path] = content;
+    if (!matchesAny(path, docGlobs)) setOwn(out, path, content);
   }
   return out;
 }
 
 /** Overlay the front-door bundle on top of a workspace (front door wins). */
 function overlay(files, frontDoor) {
-  return { ...files, ...frontDoor };
+  const out = {};
+  for (const [k, v] of Object.entries(files)) setOwn(out, k, v);
+  for (const [k, v] of Object.entries(frontDoor)) setOwn(out, k, v);
+  return out;
 }
 
 /**

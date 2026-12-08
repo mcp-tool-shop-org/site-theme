@@ -56,16 +56,18 @@ const SEVERITY_RANK = Object.fromEntries(SEVERITY_ORDER.map((s, i) => [s, i]));
 
 /** Numeric rank for a severity (lower = higher risk). Unknown sorts last. */
 export function severityRank(severity) {
-  const rank = SEVERITY_RANK[severity];
-  return rank === undefined ? SEVERITY_ORDER.length : rank;
+  return Object.hasOwn(SEVERITY_RANK, severity) ? SEVERITY_RANK[severity] : SEVERITY_ORDER.length;
 }
 
 function slug(text) {
-  return String(text)
+  const raw = String(text)
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 48);
+    .replace(/[^a-z0-9]+/g, '-');
+  let start = 0;
+  let end = raw.length;
+  while (start < end && raw[start] === '-') start++;
+  while (end > start && raw[end - 1] === '-') end--;
+  return raw.slice(start, end).slice(0, 48);
 }
 
 /**

@@ -18,12 +18,20 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative, sep } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 /** Write a path->content workspace under `root`, creating parent dirs. */
 export function materialize(root, files) {
+  const base = resolve(root);
   for (const [rel, content] of Object.entries(files)) {
-    const abs = join(root, rel);
+    if (rel.includes('\0')) {
+      throw new Error('Refusing path with null byte in materialize.');
+    }
+    const abs = resolve(base, rel);
+    const relFromBase = relative(base, abs);
+    if (!relFromBase || relFromBase.startsWith('..') || isAbsolute(relFromBase)) {
+      throw new Error(`Refusing path outside workspace root: ${rel}`);
+    }
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, content, 'utf-8');
   }

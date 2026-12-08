@@ -24,8 +24,20 @@ export function buildScorecard(findings) {
   for (const s of SEVERITY_ORDER) bySeverity[s] = 0;
   const byBucket = {};
   for (const f of sorted) {
-    bySeverity[f.severity] = (bySeverity[f.severity] ?? 0) + 1;
-    byBucket[f.bucket] = (byBucket[f.bucket] ?? 0) + 1;
+    const prevSev = Object.hasOwn(bySeverity, f.severity) ? bySeverity[f.severity] : 0;
+    Object.defineProperty(bySeverity, f.severity, {
+      value: prevSev + 1,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
+    const prevBucket = Object.hasOwn(byBucket, f.bucket) ? byBucket[f.bucket] : 0;
+    Object.defineProperty(byBucket, f.bucket, {
+      value: prevBucket + 1,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
 
   const failing = sorted.filter((f) => GATE_FAIL.has(f.severity)).length;
