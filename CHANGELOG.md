@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.2] - 2026-12-08
+
+### Security & Verification
+- OpenSSF Scorecard & Best Practices hardening across GitHub Actions workflows (SHA-pinned actions, least-privilege permissions, `persist-credentials: false`, Dependabot, Scorecard workflow) and CLI/front-door path validation ([#37](https://github.com/mcp-tool-shop-org/site-theme/pull/37), [#38](https://github.com/mcp-tool-shop-org/site-theme/pull/38), [#40](https://github.com/mcp-tool-shop-org/site-theme/pull/40)).
+- Draft-first release pipeline with SLSA build provenance attestation and keyless Cosign signing (`.sigstore.json`) ([#38](https://github.com/mcp-tool-shop-org/site-theme/pull/38)).
+- Added `fast-check` property-based fuzzing test suite (`tests/fuzz.test.js`) ([#38](https://github.com/mcp-tool-shop-org/site-theme/pull/38), [#39](https://github.com/mcp-tool-shop-org/site-theme/pull/39)).
+
 ## [2.2.1] - 2026-12-06
 
 ### Fixed
