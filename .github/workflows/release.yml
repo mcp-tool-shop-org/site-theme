@@ -205,7 +205,7 @@ jobs:
 
   publish-npm:
     name: Publish to npm via OIDC
-    needs: stage-draft
+    needs: [verify, stage-draft]
     if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -254,6 +254,10 @@ jobs:
         env:
           PKG_VERSION: ${{ needs.verify.outputs.version }}
         run: |
+          if [ -z "${PKG_VERSION}" ]; then
+            echo "::error::Resolved package version is empty"
+            exit 1
+          fi
           if npm view "@mcptoolshop/site-theme@${PKG_VERSION}" version >/dev/null 2>&1; then
             echo "::notice::@mcptoolshop/site-theme@${PKG_VERSION} is already published on npm; skipping publish."
           else
@@ -262,7 +266,7 @@ jobs:
 
   publish-release:
     name: Seal immutable GitHub Release
-    needs: publish-npm
+    needs: [verify, publish-npm]
     if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -275,6 +279,10 @@ jobs:
           TAG: ${{ needs.verify.outputs.tag }}
         run: |
           set -euo pipefail
+          if [ -z "$TAG" ]; then
+            echo "::error::Resolved release tag is empty"
+            exit 1
+          fi
           IS_DRAFT="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
           if [ "$IS_DRAFT" = "true" ]; then
             gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
