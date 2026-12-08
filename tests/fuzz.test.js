@@ -151,7 +151,7 @@ describe('property-based fuzzing: package-link resolver', () => {
           }),
         ),
         (input) => {
-          const out = resolvePackageLink(input as Parameters<typeof resolvePackageLink>[0]);
+          const out = resolvePackageLink(input);
           if (out !== null) {
             expect(typeof out.url).toBe('string');
             expect(typeof out.label).toBe('string');
@@ -337,7 +337,7 @@ describe('property-based fuzzing: scorecard, report, model, MCP & ablation', () 
           }),
         ),
         (req) => {
-          const resp = handleRequest(req as Record<string, unknown>, { cwd: process.cwd() });
+          const resp = handleRequest(req, { cwd: process.cwd() });
           if (resp !== null) {
             expect(resp.jsonrpc).toBe('2.0');
             expect('result' in resp || 'error' in resp).toBe(true);
