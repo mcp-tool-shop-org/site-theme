@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "pins": {
+    "2ccf60be5ec7e707:zh": {
+      "lang": "zh",
+      "source": "See the [Front Door reference](docs/front-door.md) and [Architecture & Upgrade Guide](ARCHITECTURE.md) for the full channel list, boundaries, and `1.x → 2.x` migration notes.",
+      "translation": "请参阅[前端门户参考](docs/front-door.md)和[架构与升级指南](ARCHITECTURE.md)，以获取完整的通道列表、边界和 `1.x → 2.x` 迁移说明。",
+      "pinnedAt": "2026-12-14T02:50:50.131Z"
+    }
+  }
+}

@@ -43,6 +43,7 @@ Open `http://localhost:4321` to see your site.
 The default scaffold uses the **default** template (a single landing page). To start with a different template:
 
 ```bash
+npx @mcptoolshop/site-theme init --template tool
 npx @mcptoolshop/site-theme init --template docs
 npx @mcptoolshop/site-theme init --template product
 npx @mcptoolshop/site-theme init --template portfolio

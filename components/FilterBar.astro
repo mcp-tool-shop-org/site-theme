@@ -19,7 +19,7 @@ const { tags, searchable = true, searchPlaceholder = 'Search...' } = Astro.props
         placeholder={searchPlaceholder}
         aria-label="Search items"
         data-search-input
-        class="w-full rounded-xl border border-edge bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-dim focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent md:max-w-sm"
+        class="w-full rounded-xl border border-edge-interactive bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-dim focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent md:max-w-sm"
       />
     </div>
   )}
@@ -28,7 +28,7 @@ const { tags, searchable = true, searchPlaceholder = 'Search...' } = Astro.props
     <nav aria-label="Filter by tag" class="flex flex-wrap gap-2">
       <button
         data-tag-filter="all"
-        class="rounded-lg border border-edge px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+        class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         data-active
       >
         All
@@ -36,7 +36,7 @@ const { tags, searchable = true, searchPlaceholder = 'Search...' } = Astro.props
       {tags.map((tag) => (
         <button
           data-tag-filter={tag}
-          class="rounded-lg border border-edge px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+          class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         >
           {tag}
         </button>

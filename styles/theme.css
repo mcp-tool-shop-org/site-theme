@@ -20,8 +20,9 @@
   --color-surface-strong: #27272a;   /* badges, emphasized bg   */
 
   /* ── Borders ──────────────────────────────────── */
-  --color-edge:        #27272a;      /* primary border          */
-  --color-edge-subtle: #18181b;      /* card / table border     */
+  --color-edge:             #27272a; /* primary decorative border       */
+  --color-edge-subtle:      #18181b; /* card / table hairline border    */
+  --color-edge-interactive: #71717a; /* form inputs & controls (>=3:1)  */
 
   /* ── Text ─────────────────────────────────────── */
   --color-heading: #fafafa;          /* headings, primary text  */

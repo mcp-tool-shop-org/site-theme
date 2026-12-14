@@ -113,23 +113,23 @@ Grid-based bordered table. The first cell in each row is styled as a row header.
 
 ### CodeCardGrid
 
-Two-column grid of dark code block cards. Each card has a title and a code snippet.
+Two-column grid of dark code block cards. Escapes `code` text by default so TypeScript `<T>` generics and `<BaseLayout>` tags render safely; set `rawHtml: true` on a card only when passing sanitized pre-highlighted HTML.
 
 #### Props
 
-| Prop    | Type                    | Required | Description           |
-|---------|-------------------------|----------|-----------------------|
-| `cards` | `{ title, code }[]`     | yes      | Array of code cards   |
+| Prop    | Type                                      | Required | Description           |
+|---------|-------------------------------------------|----------|-----------------------|
+| `cards` | `{ title, code, rawHtml?: boolean }[]`    | yes      | Array of code cards   |
 
 ### ApiList
 
-Full-width stacked API reference cards. Each card displays a monospace signature with a description below.
+Full-width stacked API reference cards. `signature` renders escaped text by default (preserving CLI `<input>` / `<name>` placeholders and TypeScript generics; set `rawSignatureHtml: true` only for sanitized HTML), while `description` accepts sanitized HTML.
 
 #### Props
 
-| Prop   | Type                              | Required | Description             |
-|--------|-----------------------------------|----------|-------------------------|
-| `apis` | `{ signature, description }[]`    | yes      | Array of API entries    |
+| Prop   | Type                                                        | Required | Description             |
+|--------|-------------------------------------------------------------|----------|-------------------------|
+| `apis` | `{ signature, description, rawSignatureHtml?: boolean }[]`  | yes      | Array of API entries    |
 
 ### ContentSection
 

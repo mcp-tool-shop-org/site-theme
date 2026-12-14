@@ -15,7 +15,7 @@
 
 ### Default safety posture
 
-- [x] `[cli|mcp|desktop]` Dangerous actions (kill, delete, restart) require explicit `--allow-*` flag — code execution is opt-in (`--run-doctests` / MCP `runDoctests`); default verify is read-only
+- [x] `[cli|mcp|desktop]` Dangerous actions (kill, delete, restart) require explicit `--allow-*` flag — code execution is opt-in (`--run-doctests` on CLI; `--allow-doctests` startup gate on `front-door mcp`); default verify is read-only
 - [x] `[cli|mcp|desktop]` File operations constrained to known directories — init writes to cwd/site/ only; verify reads the given root
 - [x] `[mcp]` Network egress off by default — stdio MCP, local verify; doctest run is opt-in and does not install or fetch
 - [x] `[mcp]` Stack traces never exposed — MCP tool errors return `isError` + message, not a stack
@@ -38,7 +38,7 @@
 - [x] `[cli]` `--help` output accurate for all commands and flags — init CLI documented in README
 - [ ] `[cli|mcp|desktop]` SKIP: no configurable logging levels (build-time theme, no runtime)
 - [x] `[mcp]` All tools documented with description + parameters — `front_door_verify` and `front_door_standard` in README + MCP `tools/list`
-- [ ] `[complex]` SKIP: not complex enough to warrant HANDBOOK
+- [x] `[complex]` Starlight handbook deployed under `site/src/content/docs/handbook/` (9 pages + Pagefind search)
 
 ## D. Shipping Hygiene
 

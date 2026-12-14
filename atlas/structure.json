@@ -252,20 +252,32 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7f9a62ad2199c70ed7570ba0f948105069be49cd19148358c2b49d61455ad952",
+          "hash": "46f090175065e9a199f3c173c377a5ac29cfc68e096b4883bc653a7c080f26d4",
+          "path": ".github/SECURITY-CONTROLS.md"
+        },
+        {
+          "hash": "581d278b4449324b62a6c255c72e1fea88786cd260aa2aaa0282fa48eb8f1cff",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "c0b13dd918b807f421fa2b7d6e5b788eff5c6a594b308467d3f04e95248dc9fd",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "f10ea24f6952a0f707d9f1f14cd44a8d6c3d1fec13f237d9cbd7c264377fd169",
+          "hash": "ea9fe68203e6dd515bae159231b591bfae486111b54db7befac18231763540b7",
           "path": ".github/workflows/dogfood.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "83615783bfb3ddd8ec7ddac70615adf14cec39e5fea422ad1cf83a475fa37211",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3726794018888b9422547e4fa437fec92facfd7ea7fee59240f7f5e21545be1b",
+          "hash": "2aa3dc195f0d529a2b5f1b2e2cf716778634dadf1ec606a89e8b03bcbce5331b",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "c3f89ee4fe2d9453f6e09faa23dc27cf60c8b64b7da5a170b833f2ba8bb35fbb",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -356,7 +368,7 @@
             "matchesAny",
             "stripDocs"
           ],
-          "hash": "9bb0838c87d8bcf893d02ff5e7fcc9cc3fbfa61a070ea19b541844b8039e8c8f",
+          "hash": "cf03ef49716f37979aab0b10c8e89d3d4b4874e0ae7f9535e64d85852fca3fa4",
           "path": "cli/front-door/ablation/arms.mjs"
         },
         {
@@ -389,12 +401,22 @@
           ],
           "failurePaths": [
             {
+              "in": "materialize",
+              "kind": "throw",
+              "line": 28
+            },
+            {
+              "in": "materialize",
+              "kind": "throw",
+              "line": 33
+            },
+            {
               "in": "makeCommandExecutor",
               "kind": "throw",
-              "line": 109
+              "line": 117
             }
           ],
-          "hash": "ca2ecf176d8e7c2579dec4925b60059ca77b3efbd1a5e52708f7ae367b118126",
+          "hash": "afa2c92af1e9460255d124872703f547048945583c1a0d45ff665be266d9b0c0",
           "path": "cli/front-door/ablation/execute.mjs"
         },
         {
@@ -694,9 +716,10 @@
           "entry": "main",
           "entryRule": 3,
           "exports": [
-            "main"
+            "main",
+            "parseFlags"
           ],
-          "hash": "2221b243d2ea4761d9b209c076f9fbb1cc29b3ad476698e50b3b0285e062f0c0",
+          "hash": "f3d7f7415bc04b10cb2081312e1265459d81e6fdb512d2d548266b1d6879eefc",
           "importsFiles": [
             "cli/front-door/ablation/index.mjs",
             "cli/front-door/eval.mjs",
@@ -711,21 +734,21 @@
             {
               "calls": [
                 {
-                  "line": 75,
+                  "line": 77,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
                   }
                 },
                 {
-                  "line": 76,
+                  "line": 78,
                   "name": "renderJson",
                   "target": {
                     "file": "cli/front-door/report.mjs"
                   }
                 },
                 {
-                  "line": 76,
+                  "line": 78,
                   "name": "renderHuman",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -740,7 +763,7 @@
             {
               "calls": [
                 {
-                  "line": 82,
+                  "line": 84,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -755,7 +778,7 @@
             {
               "calls": [
                 {
-                  "line": 93,
+                  "line": 95,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -821,7 +844,7 @@
                       }
                     }
                   ],
-                  "line": 75,
+                  "line": 77,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -829,7 +852,7 @@
                   "via": "runVerify"
                 },
                 {
-                  "line": 76,
+                  "line": 78,
                   "name": "renderJson",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -846,7 +869,7 @@
                       }
                     }
                   ],
-                  "line": 76,
+                  "line": 78,
                   "name": "renderHuman",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -864,7 +887,7 @@
                       "via": "planScaffold"
                     }
                   ],
-                  "line": 82,
+                  "line": 84,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -872,14 +895,14 @@
                   "via": "runInit"
                 },
                 {
-                  "line": 125,
+                  "line": 127,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
                   }
                 },
                 {
-                  "line": 93,
+                  "line": 95,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -917,14 +940,26 @@
                       }
                     }
                   ],
-                  "line": 129,
+                  "line": 131,
                   "name": "runAblationCli",
                   "target": {
                     "file": "cli/front-door/ablation/index.mjs"
                   }
                 },
                 {
-                  "line": 131,
+                  "inner": [
+                    {
+                      "line": 200,
+                      "name": "setEncoding",
+                      "target": null
+                    },
+                    {
+                      "line": 201,
+                      "name": "on",
+                      "target": null
+                    }
+                  ],
+                  "line": 133,
                   "name": "startServer",
                   "target": {
                     "file": "cli/front-door/mcp.mjs"
@@ -942,31 +977,32 @@
           "entry": "startServer",
           "entryRule": 1,
           "exports": [
+            "buildTools",
             "handleRequest",
             "startServer"
           ],
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 38
+              "line": 40
             },
             {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 96
+              "line": 134
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 161
+              "line": 211
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 169
+              "line": 219
             }
           ],
-          "hash": "2cf1b8c5f75480a5cbac023818d6884fb80296dedefef7b5cbfb4cb7b6e33512",
+          "hash": "1e88bd28eec648175c2f105d5a36b7cc5b0d924a02870746096931fd44c1e46c",
           "importsFiles": [
             "cli/front-door/standard.mjs",
             "cli/front-door/verify.mjs"
@@ -977,7 +1013,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 95,
+                  "line": 133,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -985,7 +1021,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 110,
+                  "line": 148,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1001,7 +1037,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 95,
+                  "line": 133,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -1010,7 +1046,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 110,
+                  "line": 148,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1022,6 +1058,24 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "handleRequest"
+            },
+            {
+              "calls": [
+                {
+                  "line": 200,
+                  "name": "setEncoding",
+                  "target": null
+                },
+                {
+                  "line": 201,
+                  "name": "on",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "startServer"
             }
           ]
         },
@@ -1041,14 +1095,14 @@
             "finding",
             "severityRank"
           ],
-          "hash": "d64585e71a7a77da21c1978d5265c6c489622dced149197efce5fc099de4c883",
+          "hash": "073ed0be1e9a8e94edde29a3a5beea260aeee542ae9ad56b39eda22c0de60143",
           "path": "cli/front-door/model.mjs"
         },
         {
           "exports": [
             "checkReferences"
           ],
-          "hash": "529f2d8094a68a65efe5e12ce4801df4d806e9848106f48ecc888368ccd52857",
+          "hash": "ee198c58d22e42381b3232d7e5c498f6f1599abaaff32f6dc856f4f35279b81d",
           "importsFiles": [
             "cli/front-door/extract.mjs",
             "cli/front-door/model.mjs"
@@ -1062,7 +1116,7 @@
             "renderHuman",
             "renderJson"
           ],
-          "hash": "ac07f92f7bdd66208470b59541c4bdd05e1d3e0874866e72272415216efd7f4b",
+          "hash": "e960efaa0e51db7835b264d742c9117d7695b302e1c25fa7d95987f471b2fe7b",
           "importsFiles": [
             "cli/front-door/model.mjs"
           ],
@@ -1089,7 +1143,7 @@
           "exports": [
             "buildScorecard"
           ],
-          "hash": "d80a2be7e991e57a62050dd7cf5981ed41184c39cd380bbc273a91e05b64b298",
+          "hash": "cf9d8907193855abf84d1dc59ab4de27be72b774e820418d98b825e5f7dc85a2",
           "importsFiles": [
             "cli/front-door/model.mjs"
           ],
@@ -1192,8 +1246,18 @@
           ]
         },
         {
-          "entry": "die",
+          "entry": "runCli",
           "entryRule": 1,
+          "exports": [
+            "applyVars",
+            "deriveBadge",
+            "extractRepoName",
+            "parseArgs",
+            "resolveAccent",
+            "resolveTemplateDir",
+            "runCli",
+            "unscopeName"
+          ],
           "failurePaths": [
             {
               "in": "extractRepoNameFromGit",
@@ -1203,35 +1267,120 @@
             {
               "in": "shouldTokenReplace",
               "kind": "catch",
-              "line": 108
+              "line": 125
             },
             {
               "in": "getAvailableTemplates",
               "kind": "catch",
-              "line": 178
+              "line": 195
             },
             {
               "in": "runInit",
               "kind": "catch",
-              "line": 241
+              "line": 258
             },
             {
               "in": "readRepoVars",
               "kind": "catch",
-              "line": 409
+              "line": 426
             },
             {
               "in": "runHandbook",
               "kind": "catch",
-              "line": 645
+              "line": 662
+            },
+            {
+              "in": "isDirectExecution",
+              "kind": "catch",
+              "line": 697
             }
           ],
-          "hash": "435d126da28a5d345546e53825e2b9dba6325474818cd653f42a9f8af28ff0e0",
+          "hash": "95c5f0a565c81fe8d816d35446dc7186d05ae97fc734d04cce28bc532ae9d02a",
           "importsFiles": [
             "cli/front-door/index.mjs"
           ],
           "path": "cli/init.mjs",
-          "sequences": []
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "branch": "argv[2] === 'front-door'",
+                  "inner": [
+                    {
+                      "line": 77,
+                      "name": "verify",
+                      "target": {
+                        "file": "cli/front-door/verify.mjs"
+                      },
+                      "via": "runVerify"
+                    },
+                    {
+                      "line": 78,
+                      "name": "renderJson",
+                      "target": {
+                        "file": "cli/front-door/report.mjs"
+                      },
+                      "via": "runVerify"
+                    },
+                    {
+                      "line": 78,
+                      "name": "renderHuman",
+                      "target": {
+                        "file": "cli/front-door/report.mjs"
+                      },
+                      "via": "runVerify"
+                    },
+                    {
+                      "line": 84,
+                      "name": "generate",
+                      "target": {
+                        "file": "cli/front-door/generate.mjs"
+                      },
+                      "via": "runInit"
+                    },
+                    {
+                      "line": 127,
+                      "name": "renderStandard",
+                      "target": {
+                        "file": "cli/front-door/standard.mjs"
+                      }
+                    },
+                    {
+                      "line": 95,
+                      "name": "runEval",
+                      "target": {
+                        "file": "cli/front-door/eval.mjs"
+                      },
+                      "via": "runEvalCli"
+                    },
+                    {
+                      "line": 131,
+                      "name": "runAblationCli",
+                      "target": {
+                        "file": "cli/front-door/ablation/index.mjs"
+                      }
+                    },
+                    {
+                      "line": 133,
+                      "name": "startServer",
+                      "target": {
+                        "file": "cli/front-door/mcp.mjs"
+                      }
+                    }
+                  ],
+                  "line": 706,
+                  "name": "main",
+                  "target": {
+                    "file": "cli/front-door/index.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "runCli"
+            }
+          ]
         }
       ],
       "globs": [
@@ -1418,7 +1567,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 20,
+      "testedBy": 22,
       "unresolvedSites": 0
     },
     {
@@ -1430,7 +1579,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "1af60f0ac1a2f75abfa502956983a2f485a8991b1c3e5d755c02a74769eb112c",
+          "hash": "20bb93424d58fda233639f80390dd1c6ea7a4a788fd7d943a1090f09b92a3d55",
           "path": "components/ApiList.astro"
         },
         {
@@ -1441,7 +1590,7 @@
           "path": "components/BaseLayout.astro"
         },
         {
-          "hash": "0e440e7dda81bcb6ae5182405368b2fe7317bb1a6f5e8939bee38d0470780da4",
+          "hash": "1101f4c9d34343c995f6ebde1514cef1c209dcd3ce255cd2bc7a111b17a3217d",
           "path": "components/CodeCardGrid.astro"
         },
         {
@@ -1468,7 +1617,7 @@
           "path": "components/FeatureGrid.astro"
         },
         {
-          "hash": "d1bc506a26991558cabaee7554ca1fbae341dc8b161a6fd8dfe260b860e7304a",
+          "hash": "831bcb39c6c6a97bc7233d3bd718787c3d91ffd9c0f6e8ccbbf041f458cb9b4a",
           "path": "components/FilterBar.astro"
         },
         {
@@ -1537,7 +1686,7 @@
           "path": "docs/design/site-theme-visual-os/site-theme.standalone.html"
         },
         {
-          "hash": "145a9cb10c0baafb550add67ebb3d823fd3c85abfe5dd81fa4c868dbbebce251",
+          "hash": "8e73b04544d924413053198a157d37db95a9ad8804f7bd566ad4104da6928678",
           "path": "docs/front-door.md"
         },
         {
@@ -1572,10 +1721,10 @@
             {
               "in": "resolvePackageLink",
               "kind": "catch",
-              "line": 48
+              "line": 49
             }
           ],
-          "hash": "7f8eddc7899a725b5c9dfaaa6ef4103918e7229fd57e29c526dc4dbdf532074d",
+          "hash": "6f9d4d6aa4cbe663b9755c9ca3af2b6e1bd228dfe864d163c6319aa82943e7c1",
           "path": "lib/package-link.mjs"
         }
       ],
@@ -1589,7 +1738,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -1628,63 +1777,79 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6306492db0867c04bae406aae4de7aaede3b787d0c9259a1923d193e74c2b157",
+          "hash": "a80c267070857e41bcf550876d95c7ff98ad7dec45505e9c112091b30c449c90",
           "path": ".gitignore"
+        },
+        {
+          "hash": "8bfb53a377eb0f3884daaad19a76a715bea5e48b9033b2b07d1165a2863aef74",
+          "path": ".polyglot-pins.json"
         },
         {
           "hash": "04195970ebd7a0800f5cccf4dfb60a2b24d2e8832643d7609a0519636fc24bc2",
           "path": "AGENTS.md"
         },
         {
-          "hash": "a5ca803a6d383a03808e1048688353f03fd16cd7ed44cfbb8d7816e4425e41c5",
+          "hash": "ea3e36a20e5e1fca9cac198be120ad16878b876750d0f552cf3c5555915af6ae",
+          "path": "ARCHITECTURE.md"
+        },
+        {
+          "hash": "48128e9ed42fc4465b699294ffb4c55647265bea303c236fe00433d7fbb46c19",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "177b9bf5d2e7f14815b6ee6fcd69231bdd91111a5193d46b178e35654ec8480b",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "d518214cbfec8899897fa20d655f69f7434f533f9858db28c2b2cf990781dbd2",
+          "hash": "e8a7927690cc470e9130acc0811003205fbcf3f0d0f12d2a3e0a71f5ebdbd223",
+          "path": "MAINTAINERS.md"
+        },
+        {
+          "hash": "b01ae6101870ebd1d0f04e59b5869d3a4f7c28e95369aacda6d95d201e5487ee",
           "path": "README.es.md"
         },
         {
-          "hash": "4a13d28b9a38ba9ef3c64844be35a1906d79307f2164bb8f5fd2e5d04472043c",
+          "hash": "e8dd966bf7d1a20d3bbe14337fe36dceffd3d6eef90d11c112c7c6e06148c25f",
           "path": "README.fr.md"
         },
         {
-          "hash": "d39146e3b27252210b47215ab7d507c3911d18005bae021c21531f54d3d63193",
+          "hash": "eff820aea0db8d468c229338db4d69f17f7dfd0a2200c32993c4465ec71fe6b6",
           "path": "README.hi.md"
         },
         {
-          "hash": "bc430c3a96cf36a49c61329ea1f2e4dac2ae6fa9d3a6029deb7215daabaa713a",
+          "hash": "e470ffa736143421116a77076321cb719f362f990d9987796a7c64d0bb789764",
           "path": "README.it.md"
         },
         {
-          "hash": "c2447bc4745c5673c0f8460cca6573032e5c83e714f9f103f5c3b34782b09245",
+          "hash": "50c453fbee8e7003dce72943ef63baed986ab85f73a009a27214e49f468b0a5b",
           "path": "README.ja.md"
         },
         {
-          "hash": "338de72f49bb807ae3a7adf162e49717871772603052d219e530d14a4cb8e2d0",
+          "hash": "abe637c115cf90ee551233a45bbd6310cc6ab06a847aae71655e567d8f8c950b",
           "path": "README.md"
         },
         {
-          "hash": "595192d84535910a6b533ddd5a35756e0fc741b51d2e3645ecbc6dbc1ac9bbd7",
+          "hash": "43ceedb82bdb0993737700dbf9bc83eab023249e15297fb9e69413a72b3572fc",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "4755e513758b7af7e9308ad2ad20e9a88c7a0a20268174595714e4c0fb97e882",
+          "hash": "595bc80e9a0ce0fe89678894ee45c8d728fc08a5c7ef011d3a23ce5641a26c0d",
           "path": "README.zh.md"
         },
         {
-          "hash": "59e2c8e86c73f073ed988eec7c040215321caa9311502da0a8a565da47f98418",
+          "hash": "6bb2bddf9ded90fcd95c146bdc3110cd53f8954e89932ee4daf5780665322cad",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "05c7d84664b9ca989884ed458595bbaf754ec50e01508f1e185cc173d0e1208f",
+          "hash": "e9088b810664e3312368f2677f21e0cf441f2102996ec1806724bcaf8d708a33",
           "path": "SECURITY.md"
         },
         {
-          "hash": "ca55cffee26e0aa8ba8692102f0d9109f6734d5498489748dfeca62bb4764434",
+          "hash": "b7ad34f050d549411ab3cc7e6c7c5d5c325f5c59453365bbf37336c8c1dfba88",
           "path": "SHIP_GATE.md"
         },
         {
@@ -1696,16 +1861,40 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "670b275067285042a04d4a3b6dba62b7dcc15a4ed1b61f815b033053877cc62b",
+          "hash": "a032f6d898037a6ac098f7d2bcb310962df4cec6bdba437aba8a1334bc25b7d3",
           "path": "package-lock.json"
         },
         {
-          "hash": "5d22d3764e499165a84ee9ae9a4f90a4c96a4a9cfefb6de21fd6a482a82f0999",
+          "hash": "f729eacf4f3a2ea765b189d0f9fcf9eedc53064310dea3d6e79030069ab17c71",
           "path": "package.json"
         },
         {
           "hash": "aecde6a1b10eaaf727ace736e61ec5e6696ce0a86b97b5af61e3bda0bd5ee1ac",
           "path": "tsconfig.json"
+        },
+        {
+          "hash": "025c953d3c3bc05427358ea99acb8d56b97a9b6bc27f6c60ec5fe354295cc285",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "vitest.config.mjs"
         }
       ],
       "globs": [
@@ -1784,7 +1973,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "a11d14c66c1c44cf56a1125dc7ad2ff2304bb1dc7ea38ef952b350731d506358",
+          "hash": "5321537da916d8c3e3a682bafae8cd8b39607dc09b87ade68b746a776366e5f8",
           "path": "site/package-lock.json"
         },
         {
@@ -1841,11 +2030,11 @@
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
-          "hash": "0cdd7be249510e83782e65d612495f87f53ecb1d8e2c3d04c6db1808de0443a5",
+          "hash": "57bcf9965fe888bb6573230fd44049d504304a18801131ecb992db1b3dc6fd7e",
           "path": "site/src/content/docs/handbook/components.md"
         },
         {
-          "hash": "4cbd68ba2188c375d614d4434e90cd0f715db1d34437b27bca0bbc6e536c505b",
+          "hash": "6b56041997b2935bd8aa3e6725d1e01a47dcc18a8bf9560e3d2b049304c86019",
           "path": "site/src/content/docs/handbook/configuration.md"
         },
         {
@@ -1853,15 +2042,19 @@
           "path": "site/src/content/docs/handbook/deployment.md"
         },
         {
-          "hash": "26568cc58d956e02ee826560c7b2d8c56679161a0c782900d2e7b6a9c7bafee2",
+          "hash": "11b0e15c137f7c07b95883e2044c5258b7e6fcd445939f2d35dd7560984413ba",
           "path": "site/src/content/docs/handbook/design-tokens.md"
         },
         {
-          "hash": "b577f0c34207b9a46216d0a6b8ad0047ecc30f5d775939f1f28117a8adc9169d",
+          "hash": "3d0ff1f1b35a46ef02f39ad363e122928e30cdded5943f5e4c6879a84af67dae",
+          "path": "site/src/content/docs/handbook/front-door.md"
+        },
+        {
+          "hash": "e32e23ffa6eb08d312f69d24fa94b07dc684376a3772ef1f62976b6d7ae9652e",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "d496fe77d9c74d20840e0003a4ff9145d372bc63214fb65afdbdb05ee880c541",
+          "hash": "4f9800005aaf57959d678bad5e5ab31808dd48937fa4b3d44d95f0988ffb2c9b",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -1988,7 +2181,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "8d781ee9e768d4058e74e1416142775a11463bcfeb8d91fbe345d347ed259550",
+          "hash": "024c68034445b6689649ad5b95d16b99759ab73e17839465bb7ef50229f598ab",
           "importNames": [
             {
               "form": "import",
@@ -2035,7 +2228,10 @@
       "name": "site",
       "origin": "authored",
       "role": "site",
-      "testedBy": 0,
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -2047,7 +2243,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6fe7cc0054b9744ee6294d44b7cce3243884d7bb6772b0572188677f6b69402e",
+          "hash": "bb2611141c8000296d7cecf0c8bf2c72c8726b65d226cd646fe107673340c29a",
           "path": "styles/theme.css"
         }
       ],
@@ -2134,7 +2330,7 @@
           "path": "templates/app/site/src/components/app/EmptyState.astro"
         },
         {
-          "hash": "130e8454c7432f202950cac788a229cff18559641552fc580b9e79ce9787eecc",
+          "hash": "f94f6dc58e5ead1833976c96bf1a99d854f178ba3efa1cead620889587e23e33",
           "path": "templates/app/site/src/components/app/FormField.astro"
         },
         {
@@ -2163,7 +2359,7 @@
           "path": "templates/app/site/src/components/app/StatCards.astro"
         },
         {
-          "hash": "e96dfb4f841ddaedf8d1115de89f660d374cea359274073e7c0f8acdb3c6d1e9",
+          "hash": "e5d755e8a3d6b79513e8b2f1cbced3a447b54484c4336c28bfae26333d3b03c7",
           "importOrder": [
             "templates/app/site/src/components/app/WorkspaceSwitcher.astro",
             "templates/app/site/src/components/app/UserMenu.astro"
@@ -2175,11 +2371,11 @@
           "path": "templates/app/site/src/components/app/Topbar.astro"
         },
         {
-          "hash": "5e2775979f7561066011f828b510e2d50bcff8b45446b37fe91807fd5c05062a",
+          "hash": "9e86eb6deb199d7ff4a8ac7fcc79139f0d6e040d4f2e762b58f2d38b0f0cbeb6",
           "path": "templates/app/site/src/components/app/UserMenu.astro"
         },
         {
-          "hash": "f2ead2aceef2b9fe7fb64250602d0186bbc29012da34c478f0112b97cd96f706",
+          "hash": "b618f9a2d274a62440e3c64b18578470a30a72fef8a67ab82dc5fd77db3a057d",
           "importsFiles": [
             "templates/app/site/src/lib/workspaces.ts"
           ],
@@ -2678,8 +2874,8 @@
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 2,
-      "dynamicSpawnsInTests": 2,
+      "dynamicSpawns": 3,
+      "dynamicSpawnsInTests": 3,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
@@ -2760,6 +2956,55 @@
           "spawns": [
             "cli/init.mjs"
           ],
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "12ec534eaf880781d4aae0439a2ef3e0ad9e83874be312596a57c518cc01a87b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "cli/front-door/ablation/agent.mjs",
+            "cli/front-door/ablation/execute.mjs",
+            "cli/front-door/ablation/index.mjs",
+            "cli/front-door/index.mjs",
+            "cli/front-door/verify.mjs",
+            "cli/init.mjs",
+            "site/src/site-config.ts"
+          ],
+          "names": [
+            "site/src/content.config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/dogfood-and-safety.test.mjs",
           "testFramework": "vitest"
         },
         {
@@ -3372,11 +3617,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ed5f41b98abd3a86b7820a2df6195d8054d87db3b6fc6b6d40c8663a5a88d867",
+          "hash": "682f62fd019be489bcb92f4c767f41f60ee775dc1ede3c125a277bb6e1879192",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 6,
               "names": [
                 {
                   "name": "afterEach"
@@ -3483,6 +3728,70 @@
             }
           ],
           "path": "tests/front-door/references.test.mjs",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "ebc994b07958286972632eda15e51135f61d6bee02e68e6ad9b8930d76079ae7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "cli/front-door/ablation/arms.mjs",
+            "cli/front-door/ablation/execute.mjs",
+            "cli/front-door/doctest.mjs",
+            "cli/front-door/extract.mjs",
+            "cli/front-door/generate.mjs",
+            "cli/front-door/gherkin.mjs",
+            "cli/front-door/mcp.mjs",
+            "cli/front-door/minimality.mjs",
+            "cli/front-door/model.mjs",
+            "cli/front-door/references.mjs",
+            "cli/front-door/report.mjs",
+            "cli/front-door/scorecard.mjs",
+            "cli/front-door/verify.mjs",
+            "cli/init.mjs",
+            "lib/package-link.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/fuzz.test.js",
           "testFramework": "vitest"
         },
         {
@@ -3668,7 +3977,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "95a9e2a2e7f7b855d0a83ab09bc6ded246b9a1d0fd54e207ba1ed32811fda84e",
+          "hash": "8c200e506f956305cdb49135fd680b6df9988de5ec37d3f5d6dabeecf6ee4280",
           "importsFiles": [
             "types/docs-config.ts",
             "types/portfolio-config.ts",
@@ -3699,7 +4008,7 @@
           "path": "types/product-config.ts"
         },
         {
-          "hash": "9f1c01a29f05d87d9046eceda196025f45c4dc65f598f3e43775155627ee4ca0",
+          "hash": "3a42aca1af6d0ecb49725db8e506bd847d2d95066a953d817e34d9b6b3a04f30",
           "importsFiles": [
             "types/config.ts"
           ],
@@ -3713,7 +4022,10 @@
       "name": "types",
       "origin": "authored",
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     }
   ],
@@ -3744,6 +4056,14 @@
             "npm"
           ],
           "step": "Dependency audit"
+        },
+        {
+          "dir": "",
+          "job": "lint-and-test",
+          "programs": [
+            "npm"
+          ],
+          "step": "Concrete site lockfile audit"
         },
         {
           "dir": "",
@@ -3800,6 +4120,14 @@
           "step": "Scaffold with template"
         },
         {
+          "dir": "site",
+          "job": "validate-templates",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install site deps from committed lockfile"
+        },
+        {
           "dir": "",
           "job": "validate-templates",
           "programs": [
@@ -3808,11 +4136,15 @@
           "step": "Pack theme for local install"
         },
         {
+          "dir": "",
           "job": "validate-templates",
           "programs": [
-            "npm"
+            "mkdir",
+            "mv",
+            "rm",
+            "tar"
           ],
-          "step": "Install site deps"
+          "step": "Wire packed theme into scaffolded site"
         },
         {
           "job": "validate-templates",
@@ -3920,7 +4252,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         },
         {
           "boundary": "types",
@@ -3932,7 +4264,16 @@
           "depth": 1,
           "enters": {
             "file": "lib/package-link.mjs",
-            "from": "tests/package-link.test.mjs"
+            "from": "tests/fuzz.test.js"
+          },
+          "files": 1
+        },
+        {
+          "boundary": "site",
+          "depth": 1,
+          "enters": {
+            "file": "site/src/site-config.ts",
+            "from": "tests/dogfood-and-safety.test.mjs"
           },
           "files": 1
         }
@@ -3950,7 +4291,7 @@
           "matched": true,
           "path": "tests/",
           "runKind": "executes",
-          "via": "vitest"
+          "via": "vitest vitest.config.mjs"
         },
         {
           "directory": true,
@@ -3976,8 +4317,9 @@
       "stages": [],
       "tests": [
         {
+          "config": "vitest.config.mjs",
           "coverage": true,
-          "files": 27,
+          "files": 29,
           "job": "lint-and-test",
           "junit": true,
           "runner": "vitest",
@@ -4159,7 +4501,9 @@
       "landings": [],
       "mentions": [],
       "name": "Dogfood",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "programs": [
         "git"
       ],
@@ -4376,7 +4720,11 @@
           "event": "push",
           "paths": [
             ".github/workflows/pages.yml",
-            "site/**"
+            "components/**",
+            "layouts/**",
+            "site/**",
+            "styles/**",
+            "types/**"
           ]
         },
         {
@@ -4396,19 +4744,24 @@
       "commands": [
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
-            "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "echo"
           ],
-          "step": "Install npm >= 11.5 in sandbox for OIDC trusted-publishing auth"
+          "step": "Resolve release tag"
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
+          "programs": [
+            "echo",
+            "node"
+          ],
+          "step": "Verify tag matches package.json version"
+        },
+        {
+          "dir": "",
+          "job": "verify",
           "programs": [
             "npm"
           ],
@@ -4416,32 +4769,23 @@
         },
         {
           "dir": "",
-          "job": "publish",
-          "programs": [
-            "echo",
-            "node"
-          ],
-          "step": "Verify release tag matches package.json version"
-        },
-        {
-          "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
             "npm"
           ],
-          "step": "Typecheck"
+          "step": "Dependency audit"
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
             "npm"
           ],
-          "step": "Test"
+          "step": "Typecheck + test + lint + front-door verify"
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "verify",
           "programs": [
             "npm"
           ],
@@ -4449,19 +4793,120 @@
         },
         {
           "dir": "",
-          "job": "publish",
+          "job": "stage-draft",
           "programs": [
             "npm"
           ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cat",
+            "mkdir",
+            "npm",
+            "popd",
+            "pushd",
+            "sha256sum"
+          ],
+          "step": "Pack release tarball and checksums"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cosign",
+            "ls"
+          ],
+          "step": "Keyless Cosign sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh",
+            "mktemp",
+            "node",
+            "rm"
+          ],
+          "step": "Extract release notes and create draft GitHub Release"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "sed"
+          ],
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "echo",
+            "node",
+            "npm"
+          ],
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "publish-npm",
+          "programs": [
+            "1",
+            "echo",
+            "npm"
+          ],
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Publish draft GitHub Release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "publish-npm",
+            "publish-release",
+            "stage-draft"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:npm",
+            "packages:{\"dir\":\"\",\"name\":\"@mcptoolshop/site-theme\",\"registry\":\"npm\"}",
+            "releases"
+          ],
+          "stages": [],
+          "when": {
+            "inputs": {
+              "dry_run": false
+            }
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
-          "name": "publish",
+          "name": "verify",
           "runsOn": [
             {
               "labels": [
@@ -4478,13 +4923,87 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-npm",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -4492,21 +5011,35 @@
       "landings": [],
       "mentions": [
         {
-          "job": "publish",
+          "job": "stage-draft",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "job": "verify",
           "path": "package.json"
         }
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
+      ],
+      "programs": [
+        "git"
       ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "cli",
+          "depth": 0,
+          "files": 25
+        },
+        {
           "boundary": "tests",
           "depth": 0,
-          "files": 27
+          "files": 29
         },
         {
           "boundary": "types",
@@ -4514,20 +5047,20 @@
           "files": 5
         },
         {
-          "boundary": "cli",
-          "depth": 1,
-          "enters": {
-            "file": "cli/front-door/ablation/agent.mjs",
-            "from": "tests/front-door/ablation/agent.test.mjs"
-          },
-          "files": 24
-        },
-        {
           "boundary": "lib",
           "depth": 1,
           "enters": {
             "file": "lib/package-link.mjs",
-            "from": "tests/package-link.test.mjs"
+            "from": "tests/fuzz.test.js"
+          },
+          "files": 1
+        },
+        {
+          "boundary": "site",
+          "depth": 1,
+          "enters": {
+            "file": "site/src/site-config.ts",
+            "from": "tests/dogfood-and-safety.test.mjs"
           },
           "files": 1
         }
@@ -4535,60 +5068,62 @@
       "readers": [],
       "runs": [
         {
-          "directory": true,
-          "job": "publish",
-          "matched": true,
-          "path": "tests/",
-          "runKind": "executes",
-          "via": "vitest"
+          "job": "verify",
+          "path": "cli/init.mjs",
+          "runKind": "executes"
         },
         {
           "directory": true,
-          "job": "publish",
+          "job": "verify",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.mjs"
+        },
+        {
+          "directory": true,
+          "job": "verify",
           "matched": true,
           "path": "types/",
           "runKind": "checks",
           "via": "tsc tsconfig.json"
         }
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
+        "assets": [
+          "file:dist-tarballs/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
         "opensPullRequests": false,
-        "packages": [
-          {
-            "dir": "",
-            "name": "@mcptoolshop/site-theme",
-            "registry": "npm"
-          }
-        ],
-        "publishes": true,
-        "publishesTo": [
-          "npm"
-        ],
+        "publishes": false,
+        "publishesTo": [],
         "releases": false
       },
       "stages": [],
       "tests": [
         {
-          "files": 27,
-          "job": "publish",
+          "config": "vitest.config.mjs",
+          "files": 29,
+          "job": "verify",
           "runner": "vitest",
-          "step": "Test",
+          "step": "Typecheck + test + lint + front-door verify",
           "through": [
+            "npm run verify",
             "npm test"
           ]
         }
       ],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -4596,8 +5131,79 @@
         }
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
-        "actions/setup-node"
+        "actions/setup-node",
+        "sigstore/cosign-installer"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 16 * * 5",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -4833,12 +5439,18 @@
       "fromTests": true,
       "kind": "file",
       "to": "lib"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "site"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "9684a4b1976d8714d87d77381d0c0cca861af815",
-    "tracked": 269
+    "commit": "e7adfab37e5df4e040cbfb6400929ba8ab0478c5",
+    "tracked": 280
   },
   "landings": [
     {
@@ -4899,6 +5511,12 @@
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "tests/fuzz.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "AGENTS.md",
@@ -4906,6 +5524,10 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        },
         {
           "by": "tests/version-alignment.test.ts",
           "call": "literal",
@@ -4965,9 +5587,27 @@
           "call": "literal",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "tests/fuzz.test.js",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "SECURITY.md",
       "writers": []
     },
     {
@@ -5036,6 +5676,30 @@
     {
       "readers": [
         {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "components",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "components/ApiList.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/base-layout.test.mjs",
           "call": "readFileSync",
           "confidence": "ast",
@@ -5043,6 +5707,18 @@
         }
       ],
       "target": "components/BaseLayout.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "components/CodeCardGrid.astro",
       "writers": []
     },
     {
@@ -5106,6 +5782,12 @@
           "fromTests": true
         },
         {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
           "by": "tests/front-door/extract.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -5156,6 +5838,22 @@
     {
       "readers": [
         {
+          "by": ".github/SECURITY-CONTROLS.md",
+          "call": "--prefix",
+          "confidence": "text"
+        },
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--prefix",
+          "confidence": "text"
+        }
+      ],
+      "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/cli.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -5190,6 +5888,29 @@
     {
       "readers": [
         {
+          "by": "site/src/site-config.ts",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/site-config.ts",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "styles/theme.css",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "cli/init.mjs",
           "call": "existsSync",
           "confidence": "ast"
@@ -5203,6 +5924,12 @@
           "by": "cli/init.mjs",
           "call": "readdirSync",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "templates",
@@ -5272,14 +5999,14 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.2.0"
+      "version": "2.3.0"
     },
     {
       "name": "site",
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door CI, job validate-templates, step Install site deps from committed lockfile: npm ci in site",
       "version": "0.0.1"
     },
     {
@@ -5311,6 +6038,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.12",
       "version": "4.1.12",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "package-lock.json"
     },
     {
@@ -5465,11 +6202,11 @@
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
       "repository": "https://github.com/mcp-tool-shop-org/site-theme",
-      "version": "2.2.0"
+      "version": "2.3.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 27,
+  "testFiles": 29,
   "unassigned": []
 }

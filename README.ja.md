@@ -19,33 +19,37 @@
   <a href="https://www.npmjs.com/package/@mcptoolshop/site-theme"><img src="https://img.shields.io/npm/v/@mcptoolshop/site-theme" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/templates-default_·_docs_·_product_·_portfolio_·_app_·_tool-34d399" alt="Templates: default · docs · product · portfolio · app · tool" />
   <a href="https://mcp-tool-shop-org.github.io/site-theme/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/site-theme"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/site-theme/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17788"><img src="https://www.bestpractices.dev/projects/17788/badge" alt="OpenSSF Best Practices" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License" /></a>
 </p>
 
+[![M8ven スコア](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/site-theme)](https://m8ven.ai/mcp/mcp-tool-shop-org/site-theme?s=readme)
+
 <p align="center">
-  <a href="#templates">Templates</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#front-door">Front Door</a> &middot;
-  <a href="#design-tokens">Design Tokens</a> &middot;
-  <a href="#components">Components</a> &middot;
-  <a href="#deploy">Deploy</a> &middot;
-  <a href="#license">License</a>
+  <a href="#テンプレート">Templates</a> &middot;
+  <a href="#クイックスタート">Quick Start</a> &middot;
+  <a href="#フロントドア">Front Door</a> &middot;
+  <a href="#デザイントークン">Design Tokens</a> &middot;
+  <a href="#コンポーネント">Components</a> &middot;
+  <a href="#デプロイ">Deploy</a> &middot;
+  <a href="#ライセンス">License</a>
 </p>
 
 ---
 
 ## テンプレート
 
-テンプレートを選択し、スキャフォールディングを行い、ビルドします。すべてのテンプレートには、CIテストが施され、GitHub Pagesで利用できる状態で提供されます。
+テンプレートを選択し、スキャフォールディングを行い、ビルドします。すべてのテンプレートには、CIテストが施され、GitHub Pagesに対応した状態で提供されます。
 
-| テンプレート | 説明 | ページ |
+| テンプレート | 説明 | Pages |
 |----------|-------------|-------|
 | **default** | ヒーロー、機能、コード例を備えたプロジェクトのランディングページ | 1 |
 | **docs** | サイドバーナビゲーションとコンテンツセクションを備えたドキュメントサイト | 1 |
 | **product** | 価格、お客様の声、CTAを備えたマーケティングランディングページ | 1 |
 | **portfolio** | ツール、プロジェクト、またはその他のコレクションのフィルタリング可能なカタロググリッド | 1 |
-| **app** | RBAC、機能フラグ、ワークスペースルーティングを備えたマルチテナントSaaSダッシュボード | 31 |
-| **tool** | CLI / MCP / npmパッケージランディングページ。コマンド、ワークフロー、および証拠が含まれます。 | 1 |
+| **app** | RBAC、フィーチャーフラグ、ワークスペースルーティングを備えたマルチテナントのSaaSダッシュボード | 31 |
+| **tool** | CLI / MCP / npmパッケージのランディングページ。コマンド、ワークフロー、および実証が含まれます。 | 1 |
 
 ```bash
 npx @mcptoolshop/site-theme list-templates            # see all options
@@ -67,11 +71,11 @@ cd site && npm install
 npm run dev
 ```
 
-これにより、Astro 7 + Tailwind + テーマが設定された `site/` ディレクトリが作成され、さらにGitHub Pagesワークフローが追加されます。CSSインポート、`@source` パス、およびベースパスはすべて事前に構成されており、手動での設定は必要ありません。Astro 5または6を使用している既存のユーザーは、引き続き使用できます（`peerDependencies.astro` は `>=5` です）。
+これにより、Astro 7 + Tailwind + テーマが連携した状態で、`site/`ディレクトリが作成され、さらにGitHub Pagesワークフローが追加されます。CSSインポート、`@source`パス、およびベースパスはすべて事前に構成されており、手動での設定は必要ありません。Astro 5または6を使用している既存のユーザーは、引き続き使用できます（`peerDependencies.astro`は`>=5`です）。
 
 ### コンテンツを編集します
 
-すべてのページコンテンツは `site/src/site-config.ts` にあります。ランディングページをカスタマイズするには、configオブジェクトを編集します。
+すべてのページコンテンツは`site/src/site-config.ts`に保存されています。ランディングページをカスタマイズするには、configオブジェクトを編集します。
 
 ```typescript
 import type { SiteConfig } from '@mcptoolshop/site-theme';
@@ -94,7 +98,7 @@ export const config: SiteConfig = {
 
 ## フロントドア
 
-site-themeは、リポジトリの**人間**がアクセスするフロントドアをレンダリングします。**front-door**は、その**エージェント/マシン**がアクセスするフロントドア（README、`AGENTS.md`、および `llms.txt`）を検証します。これは、人間、エージェント、およびツールが最初に読むものです。これは、まず検証するアプローチです。文章を自動的に作成するのではなく、文章が真実で簡潔であることを証明します。
+site-themeは、リポジトリの**人間が閲覧する**フロントドアをレンダリングします。**front-door**は、その**エージェント/マシン**フロントドア（README、`AGENTS.md`、および`llms.txt`）を検証します。これは、人間、エージェント、およびツールが最初に読むものです。これは、まず検証を行うように設計されており、文章を自動的に作成するのではなく、文章が真実であり、簡潔であることを証明します。
 
 ```bash
 npx @mcptoolshop/site-theme front-door verify                  # audit; exits 1 if the gate fails
@@ -105,7 +109,7 @@ npx @mcptoolshop/site-theme front-door eval                    # the verifier's 
 npx @mcptoolshop/site-theme front-door mcp                     # start the MCP server (agents call verify)
 ```
 
-各ドキュメント化された主張を、それを裏付ける証拠にルーティングします。これには、存在しないパス/スクリプト/リンク、AGENTS.md↔READMEの重複、ステータスバッジの信頼性の問題、実際の `exports` に対するサンプルインポート、および（`--run-doctests` を使用して）、サンプルが実際にコンパイルおよび実行されること、実際の証拠に対する主張、および冗長性（`AGENTS.md` の長さ/可読性/ディレクティブの予算）が含まれます。結果は、リスクに基づいて4つのカテゴリに分類されます。検証済み/矛盾/欠落/検証不能。
+各ドキュメント化された主張を、それを裏付ける証拠にルーティングします。これには、存在しないパス/スクリプト/リンク、AGENTS.md↔READMEの重複、ステータスバッジの信頼性の問題、実際の`exports`に対するサンプルインポート、および（`--run-doctests`を使用すると）、サンプルが実際にコンパイルおよび実行されること、実際の証拠に対するプロビナンスの主張、および過剰な情報（`AGENTS.md`の長さ/可読性/ディレクティブの予算）が含まれます。結果は、リスクに基づいて4つのカテゴリに分類されます。検証済み/矛盾/欠落/検証不能。
 
 プログラムで利用します（shipcheckがこれを使用します）。
 
@@ -116,37 +120,38 @@ const scorecard = verify({ root: process.cwd() });
 if (!scorecard.gate.pass) process.exit(1);
 ```
 
-または、エージェントに実行させます。`front-door mcp` は、ゼロ依存のMCPサーバー（stdio）を開始し、`front_door_verify` を公開します。エージェントは、同じ構造化されたスコアカードを受信します。
+または、エージェントに実行させます。`front-door mcp`は、ゼロ依存のMCPサーバー（stdio）を開始し、`front_door_verify`（デフォルトでは読み取り専用です。サーバーの起動時に`--allow-doctests`を渡すと、実行可能なJS doctestが有効になります）を公開します。エージェントは、同じ構造化されたスコアカードを受信します。
 
-完全なチャンネルリストと標準については、[フロントドアリファレンス](docs/front-door.md)を参照してください。
+完全なチャンネルリスト、境界、および`1.x → 2.x`移行ノートについては、[フロントドアリファレンス](docs/front-door.md)および[アーキテクチャとアップグレードガイド](ARCHITECTURE.md)を参照してください。
 
 ---
 
 ## デザイントークン
 
-このテーマには、`styles/theme.css` を介してセマンティックデザイントークンが含まれています。コンポーネントは、ハードコードされた色ではなく、これらのトークンを参照するため、いくつかの値をオーバーライドすることで、テーマ全体を再デザインできます。
+このテーマには、`styles/theme.css`を介してセマンティックデザイントークンが付属しています。コンポーネントは、ハードコードされた色ではなく、これらのトークンを参照するため、いくつかの値をオーバーライドすることで、テーマ全体を再デザインできます。
 
 ### デフォルトのトークン
 
 | トークン | デフォルト値 | 使用箇所 |
 |-------|---------|----------|
-| `--color-surface` | `#09090b` | ページ背景 |
+| `--color-surface` | `#09090b` | ページの背景 |
 | `--color-surface-raised` | `#18181b` | 強調された要素、コードブロック |
 | `--color-surface-strong` | `#27272a` | バッジ、強調された背景 |
-| `--color-edge` | `#27272a` | プライマリ境界線 |
-| `--color-edge-subtle` | `#18181b` | カード/テーブルの境界線 |
-| `--color-heading` | `#fafafa` | 見出し、プライマリテキスト |
-| `--color-body` | `#e4e4e7` | 本文/セカンダリテキスト |
+| `--color-edge` | `#27272a` | 主要な装飾ボーダー |
+| `--color-edge-subtle` | `#18181b` | カード/テーブルの細いボーダー |
+| `--color-edge-interactive` | `#71717a` | インタラクティブな入力とコントロール（`>= 3.0:1` WCAG 1.4.11） |
+| `--color-heading` | `#fafafa` | 見出し、主要なテキスト |
+| `--color-body` | `#e4e4e7` | 本文/二次テキスト |
 | `--color-muted` | `#d4d4d8` | 控えめなテキスト |
 | `--color-dim` | `#a1a1aa` | ラベル、説明 |
 | `--color-accent` | `#34d399` | ステータスインジケーター |
-| `--color-action` | `#fafafa` | プライマリボタンの背景 |
-| `--color-action-text` | `#09090b` | プライマリボタンのテキスト |
-| `--color-action-hover` | `#e4e4e7` | プライマリボタンのホバー |
+| `--color-action` | `#fafafa` | 主要なボタンの背景 |
+| `--color-action-text` | `#09090b` | 主要なボタンのテキスト |
+| `--color-action-hover` | `#e4e4e7` | 主要なボタンのホバー |
 
 ### カスタマイズ
 
-サイトの `global.css` で任意のトークンをオーバーライドするには、インポートの後に `@theme` ブロックを追加します。
+サイトの`global.css`で、インポートの後に`@theme`ブロックを追加することで、任意のトークンをオーバーライドします。
 
 ```css
 @import "tailwindcss";
@@ -168,7 +173,7 @@ if (!scorecard.gate.pass) process.exit(1);
 
 ## コンポーネント
 
-パッケージから個々のコンポーネントをインポートします。
+パッケージから個別にコンポーネントをインポートします。
 
 ```astro
 ---
@@ -196,19 +201,19 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### BaseLayout
 
-ヘッダー（ロゴバッジ、ナビゲーションリンク、GitHub /パッケージボタン）とフッターを備えたフルページシェル。名前付きスロット `head` は、追加の `<head>` タグ（OG画像、JSON-LD、preconnect）の拡張ポイントです。
+ステッカーヘッダー（ロゴバッジ、ナビゲーションリンク、GitHub /パッケージボタン）とフッターを備えたフルページシェル。名前付きスロット`head`は、追加の`<head>`タグ（OG画像、JSON-LD、preconnect）の拡張ポイントです。
 
 | プロパティ | 型 | 説明 |
 |------|------|-------------|
-| `title` | `string` | ページの `<title>` |
+| `title` | `string` | ページの`<title>` |
 | `description` | `string` | メタディスクリプション |
 | `logoBadge` | `string` | 1〜2文字のバッジ（例：`"RS"`） |
 | `brandName` | `string` | ヘッダーの名前 |
-| `nav` | `{ href, label }[]` | アンカーナビゲーションリンク（オプション、デフォルトは `[]`） |
+| `nav` | `{ href, label }[]` | アンカーナビゲーションリンク（オプション。デフォルトは`[]`） |
 | `repoUrl` | `string` | GitHubリポジトリのURL |
-| `packageUrl?` | `string` | プライマリレジストリのリスト（npm、PyPI、crates.ioなど）。ラベルはホストから派生します。 |
-| `packageLabel?` | `string` | `packageUrl` のオプションの表示ラベルのオーバーライド |
-| `npmUrl?` | `string` | `packageUrl` の非推奨のエイリアス |
+| `packageUrl?` | `string` | 主要なレジストリリスト（npm、PyPI、crates.ioなど）。ラベルはホストから派生します。 |
+| `packageLabel?` | `string` | `packageUrl`のオプションの表示ラベルのオーバーライド |
+| `npmUrl?` | `string` | `packageUrl`の非推奨のエイリアス |
 | `footerText` | `string` | フッターテキスト（HTMLを許可） |
 
 ```astro
@@ -229,16 +234,16 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | プロパティ | 型 | 説明 |
 |------|------|-------------|
 | `badge` | `string` | ステータスバッジのテキスト |
-| `headline` | `string` | メインの見出し |
+| `headline` | `string` | 主要な見出し |
 | `headlineAccent` | `string` | 控えめなサフィックス |
 | `description` | `string` | 説明（HTMLを許可） |
-| `primaryCta` | `{ href, label }` | プライマリボタン |
-| `secondaryCta` | `{ href, label }` | セカンダリボタン |
+| `primaryCta` | `{ href, label }` | 主要なボタン |
+| `secondaryCta` | `{ href, label }` | 二次ボタン |
 | `previews` | `{ label, code }[]` | コードプレビューカード（オプション） |
 
 ### セクション
 
-アンカー `id`、見出し、およびオプションのサブタイトルを備えたセクションラッパー。
+アンカー`id`、見出し、およびオプションのサブタイトルを備えたセクションラッパー。
 
 ### FeatureGrid
 
@@ -250,11 +255,11 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### CodeCardGrid
 
-2列のダークコードブロックカードグリッド。プロパティ：`cards: { title, code }[]`
+2列の暗いコードブロックカードのグリッド（`code`はデフォルトでエスケープされます。サニタイズされたHTMLにするには、`rawHtml: true`を設定します）。プロパティ：`cards: { title, code, rawHtml? }[]`
 
 ### ApiList
 
-フル幅の積み重ねられたAPIリファレンスカード。プロパティ：`apis: { signature, description }[]`
+フル幅の積み重ねられたAPIリファレンスカード（`signature`はデフォルトでエスケープされます。サニタイズされたHTMLにするには、`rawSignatureHtml: true`を設定します）。プロパティ：`apis: { signature, description, rawSignatureHtml? }[]`
 
 ### FilterBar
 
@@ -266,39 +271,39 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### DocLayout
 
-折りたたみ可能なサイドバーとメインコンテンツエリアを備えた2列レイアウト。**docs**テンプレートで使用されます。プロパティ：`sidebar: SidebarGroup[]`、`currentPath: string`
+折りたたみ可能なサイドバーとメインコンテンツエリアを備えた2列のレイアウト。**docs**テンプレートで使用されます。プロパティ：`sidebar: SidebarGroup[]`、`currentPath: string`
 
-### Sidebar
+### サイドバー
 
-アクティブリンクの強調表示を備えたグループ化されたナビゲーションリスト。プロパティ：`groups: SidebarGroup[]`、`currentPath?: string`
+アクティブなリンクを強調表示するグループ化されたナビゲーションリスト。プロパティ：`groups: SidebarGroup[]`、`currentPath?: string`
 
-### 目次
+### TableOfContents
 
 ページ内の見出しナビゲーション。プロパティ：`headings?: { text, id, depth }[]`
 
-### コンテンツセクション
+### ContentSection
 
 アンカーリンクされたコンテンツブロックで、`set:html`を使用してHTMLをレンダリングします。プロパティ：`id: string`、`title: string`、`content: string`
 
-### ソーシャルプルーフ
+### SocialProof
 
 見出しと値/ラベルのペアを持つ統計バー。プロパティ：`headline?: string`、`stats?: { value, label }[]`
 
-### 価格グリッド
+### PricingGrid
 
-レスポンシブな価格帯カードで、「人気」の価格帯が強調表示されます。プロパティ：`tiers?: PricingTier[]`
+「人気」のティアを強調表示した、レスポンシブな価格設定カード。プロパティ：`tiers?: PricingTier[]`
 
-### お客様の声グリッド
+### TestimonialGrid
 
-アバターの代替画像と初期文字を表示する2列の引用カード。プロパティ：`testimonials?: { quote, author, role, avatarUrl? }[]`
+アバターの代替画像（イニシャル）を持つ2列の引用カード。プロパティ：`testimonials?: { quote, author, role, avatarUrl? }[]`
 
-### CTAバナー
+### CtaBanner
 
 画面全体に表示されるグラデーションのコールトゥアクションバナー。プロパティ：`headline: string`、`description?: string`、`cta: { href, label }`
 
 ---
 
-## セクションタイプ
+## セクションの種類
 
 構成ファイル内の`sections`配列は、これらの`kind`値をサポートしています。
 
@@ -309,7 +314,7 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | `code-cards` | CodeCardGrid | `cards: { title, code }[]` |
 | `api` | ApiList | `apis: { signature, description }[]` |
 
-セクションは、配列内の表示順にレンダリングされます。
+セクションは、配列内の順序でレンダリングされます。
 
 ---
 
@@ -318,11 +323,11 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 `init` CLIは、`.github/workflows/pages.yml`を自動的に作成します。公開するには：
 
 1. リポジトリをGitHubにプッシュします。
-2. リポジトリに移動 → **設定 → ページ**
-3. **ビルドとデプロイ**で、**ソース**を**GitHub Actions**に設定します。
+2. リポジトリに移動し、**設定 → ページ**を選択します。
+3. **ビルドとデプロイ**の下で、**ソース**を**GitHub Actions**に設定します。
 4. `site/`に任意の変更をプッシュして、最初のビルドを開始します。
 
-サイトは、`https://<org>.github.io/<repo>/`で公開されます。
+サイトは`https://<org>.github.io/<repo>/`で公開されます。
 
 ---
 
@@ -332,23 +337,23 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 |--------|--------|
 | **Data touched** | テーマ：Astroコンポーネント、CSSトークン、ビルド時のサイト構成。フロントエンド：README / AGENTS.md / llms.txt / CLAUDE.md（ディスク上）。 |
 | **Data NOT touched** | ユーザーアカウント、実行時のサイト状態、分析、サードパーティAPIはありません。 |
-| **Permissions** | 読み取り：プロジェクトソース。書き込み：`init`は、cwd（または`--out`）に`site/`を書き込みます。検証は、`--run-doctests`でない限り、読み取り専用です。 |
+| **Permissions** | 読み取り：プロジェクトソース。書き込み：`init`は、現在の作業ディレクトリ（または`--out`）に`site/`を書き込みます。検証は、`--run-doctests`でない限り、読み取り専用です。 |
 | **Network** | デフォルトではオフ。MCPはstdioです。`--run-doctests`は、オプションのチャイルドプロセス実行です。パッケージをインストールしたり、ネットワークを開いたりすることはありません。 |
 | **Telemetry** | 収集または送信されるデータはありません。 |
 
 ### HTMLプロパティ（set:html）
 
-いくつかのコンポーネントプロパティは、Astroの`set:html`ディレクティブを使用して生のHTMLをレンダリングします。データソースが信頼できない場合（ユーザー生成コンテンツ、外部API）、[DOMPurify](https://github.com/cure53/DOMPurify)や[sanitize-html](https://github.com/apostrophecms/sanitize-html)などのライブラリを使用して、HTMLを渡す前にサニタイズしてください。
+いくつかのコンポーネントプロパティは、Astroの`set:html`ディレクティブを使用して生のHTMLをレンダリングします。データソースが信頼できない場合（ユーザー生成コンテンツ、外部API）、[DOMPurify](https://github.com/cure53/DOMPurify)または[sanitize-html](https://github.com/apostrophecms/sanitize-html)などのライブラリを使用して、**HTMLを渡す前にサニタイズしてください**。
 
 | コンポーネント | set:htmlを使用するプロパティ |
 |-----------|---------------------|
 | BaseLayout | `footerText` |
 | ヒーロー | `badge`, `description` |
-| CodeCardGrid | `cards[].code` |
-| ApiList | `apis[].signature`, `apis[].description` |
-| コンテンツセクション | `content` |
+| CodeCardGrid | `cards[].code`（`rawHtml: true`の場合のみ。デフォルトではエスケープされます） |
+| ApiList | `apis[].description`（`rawSignatureHtml: true`の場合のみ`apis[].signature`。デフォルトではエスケープされます） |
+| ContentSection | `content` |
 
-脆弱性に関する報告については、[SECURITY.md](SECURITY.md)を参照してください。
+脆弱性報告については、[SECURITY.md](SECURITY.md)を参照してください。
 
 ## スコアカード
 
@@ -357,7 +362,7 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | A. セキュリティ | 10 |
 | B. エラー処理 | 10 |
 | C. 運用ドキュメント | 10 |
-| D. リリース衛生 | 10 |
+| D. リリースの衛生管理 | 10 |
 | E. 識別（ソフト） | 10 |
 | **Overall** | **50/50** |
 

@@ -1,6 +1,6 @@
 {
   "name": "@mcptoolshop/site-theme",
-  "version": "2.2.2",
+  "version": "2.3.0",
   "type": "module",
   "description": "Multi-template Astro toolkit for landing pages, docs, product sites, portfolios, and SaaS dashboards",
   "keywords": [
@@ -76,6 +76,17 @@
     "@tailwindcss/vite": ">=4.0.0",
     "astro": ">=5.0.0",
     "tailwindcss": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@tailwindcss/vite": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "scripts": {
     "lint": "biome check .",

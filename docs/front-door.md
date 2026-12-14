@@ -29,8 +29,9 @@ site-theme front-door init
 # Print the front-door spine (README + AGENTS.md)
 site-theme front-door standard
 
-# Start the MCP server (stdio) so an agent can call verify
+# Start the MCP server (stdio, read-only by default; pass --allow-doctests to permit executable doctests)
 site-theme front-door mcp
+site-theme front-door mcp --allow-doctests
 ```
 
 Programmatic use (consumed by shipcheck's AI-native gate):
@@ -88,7 +89,7 @@ receive the structured scorecard directly:
 
 | Tool | Returns |
 | --- | --- |
-| `front_door_verify` | the scorecard (findings, four-bucket counts, pass/fail gate); accepts `root` + `runDoctests` |
+| `front_door_verify` | the scorecard (findings, four-bucket counts, pass/fail gate); accepts `root` + `runDoctests` (`runDoctests: true` requires `--allow-doctests` at server startup) |
 | `front_door_standard` | the front-door spine |
 
 The server is also exported at `@mcptoolshop/site-theme/front-door/mcp`. The

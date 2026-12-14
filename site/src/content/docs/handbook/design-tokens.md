@@ -14,8 +14,9 @@ The theme uses semantic CSS custom properties (design tokens) instead of hardcod
 | `--color-surface`        | `#09090b` | Page background                   |
 | `--color-surface-raised` | `#18181b` | Elevated elements, code blocks    |
 | `--color-surface-strong` | `#27272a` | Badges, emphasized backgrounds    |
-| `--color-edge`           | `#27272a` | Primary borders                   |
+| `--color-edge`           | `#27272a` | Primary decorative borders        |
 | `--color-edge-subtle`    | `#18181b` | Card and table borders            |
+| `--color-edge-interactive` | `#71717a` | Interactive inputs and controls (`>= 3.0:1` WCAG 1.4.11 contrast across all dark surfaces) |
 | `--color-heading`        | `#fafafa` | Headings, primary text            |
 | `--color-body`           | `#e4e4e7` | Body and secondary text           |
 | `--color-muted`          | `#d4d4d8` | Muted text                        |

@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'components/**'
+      - 'layouts/**'
+      - 'styles/**'
+      - 'types/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

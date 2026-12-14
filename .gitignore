@@ -6,7 +6,9 @@ site/.astro/
 .env
 .env.*
 
-# generated tooling output (audit / node24 sweep runs, translation cache)
+# generated tooling output (audit / node24 sweep runs, translation cache, coverage)
 .artifact/
 audit-output/
 .polyglot-cache.json
+coverage/
+junit.xml

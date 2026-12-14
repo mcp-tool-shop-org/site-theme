@@ -1,53 +1,57 @@
 # site-theme: how it works
 
-Mapped at 2026-12-05 from commit 9684a4b by Atlas 1.28.0.
+Mapped at 2026-12-14 from commit e7adfab by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 6 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; CI, Release and @mcptoolshop/site-theme each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-11-12 (f7d102f)
+## What changed since 2026-12-05 (9684a4b)
 
-Nothing structural changed since 2026-11-12; 3 files changed content.
+- tests now imports the site.
+- Deploy site to GitHub Pages's push trigger now also names `components/**`, `layouts/**`, `styles/**` and `types/**`.
+- Release now also starts when a tag matching `v*` is pushed.
+- Release no longer starts when a release is published.
+- And 2 more changes to doors.
+- AGENTS.md is now also read by tests/fuzz.test.js.
+- CHANGELOG.md is now also read by .github/workflows/release.yml.
+- README.md is now also read by tests/fuzz.test.js.
+- And 9 more new writers and readers of places.
+- cli/init.mjs now starts at `runCli`; it started at `die`.
+- 11 files added and 48 changed content, across 11 parts.
 
 ## What comes in
 
-1. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 21 more.
-2. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs cli/init.mjs and tests/; checks types/.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **Release.** When a release is published; or by hand. Runs tests/; checks types/.
-5. **Dogfood.** On a push to main touching 4 paths; or by hand. On main, it runs cli/init.mjs.
-6. **site-theme** (a command people run). Runs cli/init.mjs.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs cli/init.mjs and tests/; checks types/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs cli/init.mjs and tests/; checks types/.
+3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **Dogfood.** On a push to main touching 4 paths; or by hand. On main, it runs cli/init.mjs.
+5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 16 * * 5`), Friday at 16:47 UTC; or by hand. Runs no file this map can see.
+6. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 21 more.
+7. **site-theme** (a command people run). Runs cli/init.mjs.
 
-## What happens through @mcptoolshop/site-theme
+## What happens through CI
 
-1. The package loads cli/front-door/index.mjs and cli/front-door/mcp.mjs in cli, 17 files in components, styles/theme.css in styles, and 4 files in types.
-   1. Inside cli/front-door/index.mjs, `main` does, in order:
-      1. `verify`
-      2. `renderJson`
-      3. `renderHuman`
-      4. `generate`
-      5. `renderStandard`
-      6. `runEval`
-      7. `runAblationCli`
-      8. `startServer`
-   2. **`verify`** runs, in order: `finding`, `checkReferences`, `checkMinimality`, `checkDoctest`, `checkAttestation`, `checkGherkin` and `buildScorecard`.
-   3. **`runAblationCli`** runs, in order: `syntheticCorpus`, `definePin`, `makeNodeExecutor` and `runAblation`.
-2. That reaches lib (1 file).
+1. The workflow runs cli/init.mjs in cli and tests/ in tests; it checks types/ in types.
+2. That reaches lib (1 file) and the site (1 file).
+3. It runs git.
+4. It uploads coverage to Codecov.
 
 ## Who reads the results
 
-@mcptoolshop/site-theme writes nothing this map can see.
+CI writes nothing this map can see.
 
 ## The other doors
 
-**CI** runs cli/init.mjs and tests/, checks types/, reaches lib, runs git, and uploads coverage to Codecov.
+**Release** runs cli/init.mjs and tests/, checks types/, reaches lib and the site, runs git, uploads dist-tarballs/* and files named at run time to the release, and publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false).
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, reaches components, lib and types, and deploys the site.
 
-**Release** runs tests/, checks types/, reaches cli and lib, and publishes to npm.
-
 **Dogfood** runs cli/init.mjs on main, runs git, and sends a dispatch to dogfood-lab/testing-os on main.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**@mcptoolshop/site-theme** (the package people import) loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 21 more, and reaches lib.
 
 **site-theme** (a command people run) runs cli/init.mjs and runs git.
 
@@ -57,6 +61,7 @@ Nothing structural changed since 2026-11-12; 3 files changed content.
 - **types** is imported by 1 part (the site) and sits on the path of 4 doors.
 - **components** is imported by 1 part (the site) and sits on the path of 2 doors.
 - **cli** is imported only from tests, by 1 part (tests), and sits on the path of 5 doors.
+- **the site** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **tests** is imported by no other part and sits on the path of 2 doors.
 
 styles holds only CSS files, which this map does not read, so what uses it cannot be seen.
@@ -69,7 +74,7 @@ Window: 180 days; a pair counts from 3 shared commits, since 1 source file reach
 
 ## What no test touches
 
-- **types** is imported by no test.
+Every code part this map reads is imported by at least one test.
 
 styles holds only CSS files, which this map does not read, so whether a test touches it cannot be seen.
 
@@ -105,7 +110,7 @@ Beside the path, cli/front-door/index.mjs also calls cli/front-door/report.mjs, 
 - 6 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.
 - 5 reads go to the directory the command is run in or a temporary directory, not to this repository.
 - 2 writes and 2 reads go to a path their caller passes, not to this repository.
-- 7 commands are built at run time and not followed, 2 of them in tests.
+- 8 commands are built at run time and not followed, 3 of them in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

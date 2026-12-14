@@ -13,6 +13,7 @@ Welcome to the Site Theme handbook.
 - **[Templates](/site-theme/handbook/templates/)** — Available page templates
 - **[Components](/site-theme/handbook/components/)** — All 17 Astro components
 - **[Design Tokens](/site-theme/handbook/design-tokens/)** — Token reference and customization
+- **[Front Door & MCP](/site-theme/handbook/front-door/)** — Zero-dependency README / AGENTS.md / llms.txt verifier and stdio MCP server
 - **[Configuration](/site-theme/handbook/configuration/)** — SiteConfig variants (default, docs, product, portfolio, tool)
 - **[Deployment](/site-theme/handbook/deployment/)** — GitHub Pages setup
 - **[Beginners Guide](/site-theme/handbook/beginners/)** — New to Astro? Start here
