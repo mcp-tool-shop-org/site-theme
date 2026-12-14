@@ -252,7 +252,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "46f090175065e9a199f3c173c377a5ac29cfc68e096b4883bc653a7c080f26d4",
+          "hash": "f3be8090e907f24618c326af9b2369a4f0c928431811d3accb4911a418f8f306",
           "path": ".github/SECURITY-CONTROLS.md"
         },
         {
@@ -1777,6 +1777,10 @@
       "externals": 0,
       "files": [
         {
+          "hash": "e8a53f1e5d4339437c41f0ed541141af18b3138e44c306ec95c48a3dc48d7cd6",
+          "path": ".gitattributes"
+        },
+        {
           "hash": "a80c267070857e41bcf550876d95c7ff98ad7dec45505e9c112091b30c449c90",
           "path": ".gitignore"
         },
@@ -1841,11 +1845,15 @@
           "path": "README.zh.md"
         },
         {
+          "hash": "9817221a644789dbe72555217c9d3a7140cb715006da46265569b8a12c0319b0",
+          "path": "ROADMAP.md"
+        },
+        {
           "hash": "6bb2bddf9ded90fcd95c146bdc3110cd53f8954e89932ee4daf5780665322cad",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "e9088b810664e3312368f2677f21e0cf441f2102996ec1806724bcaf8d708a33",
+          "hash": "eaefd4ce6e944060b4ab181e505d8692a41d28161f06634d0bb67874dd9ed166",
           "path": "SECURITY.md"
         },
         {
@@ -2228,10 +2236,7 @@
       "name": "site",
       "origin": "authored",
       "role": "site",
-      "testRunners": [
-        "vitest"
-      ],
-      "testedBy": 1,
+      "testedBy": 0,
       "unresolvedSites": 0
     },
     {
@@ -2959,11 +2964,23 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "12ec534eaf880781d4aae0439a2ef3e0ad9e83874be312596a57c518cc01a87b",
+          "hash": "10f5d6afc909cc71e50452925b56cf9f362a726d276c28dea505f546803afc05",
           "importNames": [
             {
               "form": "import",
               "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/typescript",
+              "specifier": "typescript",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
               "names": [
                 {
                   "name": "afterEach"
@@ -2992,13 +3009,17 @@
             "cli/front-door/ablation/index.mjs",
             "cli/front-door/index.mjs",
             "cli/front-door/verify.mjs",
-            "cli/init.mjs",
-            "site/src/site-config.ts"
+            "cli/init.mjs"
           ],
           "names": [
-            "site/src/content.config.ts"
+            "site/src/content.config.ts",
+            "site/src/site-config.ts"
           ],
           "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/typescript"
+            },
             {
               "manifest": "package.json",
               "purl": "pkg:npm/vitest"
@@ -3964,7 +3985,14 @@
         "vitest"
       ],
       "testedBy": 0,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "tests/dogfood-and-safety.test.mjs",
+          "specifier": null,
+          "why": "dynamic"
+        }
+      ],
+      "unresolvedSites": 1
     },
     {
       "dynamicReads": 0,
@@ -4022,10 +4050,7 @@
       "name": "types",
       "origin": "authored",
       "role": "code",
-      "testRunners": [
-        "vitest"
-      ],
-      "testedBy": 1,
+      "testedBy": 0,
       "unresolvedSites": 0
     }
   ],
@@ -4265,15 +4290,6 @@
           "enters": {
             "file": "lib/package-link.mjs",
             "from": "tests/fuzz.test.js"
-          },
-          "files": 1
-        },
-        {
-          "boundary": "site",
-          "depth": 1,
-          "enters": {
-            "file": "site/src/site-config.ts",
-            "from": "tests/dogfood-and-safety.test.mjs"
           },
           "files": 1
         }
@@ -5054,15 +5070,6 @@
             "from": "tests/fuzz.test.js"
           },
           "files": 1
-        },
-        {
-          "boundary": "site",
-          "depth": 1,
-          "enters": {
-            "file": "site/src/site-config.ts",
-            "from": "tests/dogfood-and-safety.test.mjs"
-          },
-          "files": 1
         }
       ],
       "readers": [],
@@ -5439,18 +5446,12 @@
       "fromTests": true,
       "kind": "file",
       "to": "lib"
-    },
-    {
-      "from": "tests",
-      "fromTests": true,
-      "kind": "file",
-      "to": "site"
     }
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "e7adfab37e5df4e040cbfb6400929ba8ab0478c5",
-    "tracked": 280
+    "commit": "038b568ca3c3aab0b2fdccacb27f4a3c668deef2",
+    "tracked": 282
   },
   "landings": [
     {
@@ -5891,6 +5892,12 @@
           "by": "site/src/site-config.ts",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "site/src/site-config.ts",

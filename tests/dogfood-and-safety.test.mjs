@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import ts from 'typescript';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { makeCommandAgent } from '../cli/front-door/ablation/agent.mjs';
 import { makeCommandExecutor } from '../cli/front-door/ablation/execute.mjs';
@@ -8,9 +9,18 @@ import { runAblationCli } from '../cli/front-door/ablation/index.mjs';
 import { parseFlags, main as runFrontDoorMain } from '../cli/front-door/index.mjs';
 import { verify } from '../cli/front-door/verify.mjs';
 import { runCli } from '../cli/init.mjs';
-import { config as dogfoodSiteConfig } from '../site/src/site-config.ts';
 
 const ROOT = join(import.meta.dirname, '..');
+
+async function loadDogfoodSiteConfig() {
+  const rawTs = readFileSync(join(ROOT, 'site', 'src', 'site-config.ts'), 'utf-8');
+  const { outputText } = ts.transpileModule(rawTs, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(outputText, 'utf-8').toString('base64')}`;
+  const mod = await import(dataUrl);
+  return mod.config;
+}
 
 function srgbToLinear(c8) {
   const s = c8 / 255;
@@ -107,7 +117,8 @@ describe('P2 — WCAG 1.4.11 interactive border token & dogfood site-config pari
     }
   });
 
-  it('dogfood site/src/site-config.ts stays in lockstep with all templates, components, tokens, and front-door', () => {
+  it('dogfood site/src/site-config.ts stays in lockstep with all templates, components, tokens, and front-door', async () => {
+    const dogfoodSiteConfig = await loadDogfoodSiteConfig();
     expect(dogfoodSiteConfig.packageUrl).toBe('https://www.npmjs.com/package/@mcptoolshop/site-theme');
 
     // 1. All auto-discovered templates appear in #templates DataTable
