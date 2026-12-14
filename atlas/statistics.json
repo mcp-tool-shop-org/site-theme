@@ -67,7 +67,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "cli",
-      "qualifyingSourceCommits": 16,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -161,9 +161,7 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": [
-          "tests"
-        ]
+        "importsOnly": []
       },
       "cohesion": null,
       "cohesionDropped": false,
@@ -218,7 +216,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 15,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -236,7 +234,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "types",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -244,14 +242,9 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 184,
-        "path": ".claude/design/site-theme-visual-os.md"
-      },
-      {
-        "commits": 2,
-        "lines": 204,
-        "path": ".claude/design/site-theme-visual-os.prompt.md"
+        "commits": 1,
+        "lines": 21,
+        "path": ".github/SECURITY-CONTROLS.md"
       },
       {
         "commits": 1,
@@ -259,13 +252,13 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 3,
-        "lines": 300,
+        "commits": 2,
+        "lines": 200,
         "path": ".github/workflows/ci-docs.yml"
       },
       {
-        "commits": 14,
-        "lines": 299,
+        "commits": 13,
+        "lines": 302,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -274,18 +267,13 @@
         "path": ".github/workflows/dogfood.yml"
       },
       {
-        "commits": 3,
+        "commits": 2,
         "lines": 21,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 1,
-        "lines": 48,
-        "path": ".github/workflows/publish.yml"
-      },
-      {
-        "commits": 3,
-        "lines": 409,
+        "commits": 2,
+        "lines": 317,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -294,78 +282,93 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 2,
-        "lines": 10,
+        "commits": 1,
+        "lines": 4,
         "path": ".gitignore"
       },
       {
-        "commits": 3,
-        "lines": 61,
+        "commits": 1,
+        "lines": 11,
+        "path": ".polyglot-pins.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
         "path": "AGENTS.md"
       },
       {
-        "commits": 10,
-        "lines": 99,
+        "commits": 1,
+        "lines": 41,
+        "path": "ARCHITECTURE.md"
+      },
+      {
+        "commits": 5,
+        "lines": 46,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 60,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 5,
-        "lines": 698,
+        "commits": 1,
+        "lines": 19,
+        "path": "MAINTAINERS.md"
+      },
+      {
+        "commits": 2,
+        "lines": 217,
         "path": "README.es.md"
       },
       {
-        "commits": 5,
-        "lines": 590,
+        "commits": 2,
+        "lines": 233,
         "path": "README.fr.md"
       },
       {
-        "commits": 5,
-        "lines": 862,
+        "commits": 2,
+        "lines": 285,
         "path": "README.hi.md"
       },
       {
-        "commits": 5,
-        "lines": 552,
+        "commits": 2,
+        "lines": 233,
         "path": "README.it.md"
       },
       {
-        "commits": 5,
-        "lines": 866,
+        "commits": 2,
+        "lines": 275,
         "path": "README.ja.md"
       },
       {
-        "commits": 10,
-        "lines": 140,
+        "commits": 6,
+        "lines": 55,
         "path": "README.md"
       },
       {
-        "commits": 5,
-        "lines": 560,
+        "commits": 2,
+        "lines": 329,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 5,
-        "lines": 586,
+        "commits": 2,
+        "lines": 221,
         "path": "README.zh.md"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 45,
         "path": "SCORECARD.md"
+      },
+      {
+        "commits": 3,
+        "lines": 40,
+        "path": "SECURITY.md"
       },
       {
         "commits": 2,
         "lines": 20,
-        "path": "SECURITY.md"
-      },
-      {
-        "commits": 1,
-        "lines": 16,
         "path": "SHIP_GATE.md"
       },
       {
@@ -374,8 +377,8 @@
         "path": "assets/favicon.svg"
       },
       {
-        "commits": 9,
-        "lines": 220,
+        "commits": 10,
+        "lines": 289,
         "path": "atlas/README.md"
       },
       {
@@ -384,18 +387,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 9,
-        "lines": 994,
+        "commits": 10,
+        "lines": 1509,
         "path": "atlas/page.json"
       },
       {
-        "commits": 9,
-        "lines": 1307,
+        "commits": 10,
+        "lines": 1468,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 9,
-        "lines": 6543,
+        "commits": 10,
+        "lines": 7594,
         "path": "atlas/structure.json"
       },
       {
@@ -404,143 +407,48 @@
         "path": "biome.json"
       },
       {
-        "commits": 3,
-        "lines": 510,
-        "path": "cli/front-door/ABLATION.md"
-      },
-      {
-        "commits": 13,
-        "lines": 246,
-        "path": "cli/front-door/DESIGN.md"
-      },
-      {
-        "commits": 5,
-        "lines": 160,
-        "path": "cli/front-door/EVAL.md"
-      },
-      {
-        "commits": 3,
-        "lines": 435,
-        "path": "cli/front-door/ablation/agent.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 289,
+        "commits": 1,
+        "lines": 22,
         "path": "cli/front-door/ablation/arms.mjs"
       },
       {
-        "commits": 3,
-        "lines": 570,
-        "path": "cli/front-door/ablation/corpus.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 384,
+        "commits": 1,
+        "lines": 12,
         "path": "cli/front-door/ablation/execute.mjs"
       },
       {
-        "commits": 3,
-        "lines": 114,
-        "path": "cli/front-door/ablation/grade.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 483,
-        "path": "cli/front-door/ablation/index.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 354,
-        "path": "cli/front-door/ablation/pin.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 621,
-        "path": "cli/front-door/ablation/runner.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 630,
-        "path": "cli/front-door/ablation/stats.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 178,
-        "path": "cli/front-door/attestation.mjs"
-      },
-      {
-        "commits": 6,
-        "lines": 1024,
-        "path": "cli/front-door/doctest.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 222,
-        "path": "cli/front-door/eval.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 454,
-        "path": "cli/front-door/extract.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 166,
-        "path": "cli/front-door/generate.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 212,
-        "path": "cli/front-door/gherkin.mjs"
-      },
-      {
-        "commits": 14,
-        "lines": 533,
+        "commits": 1,
+        "lines": 8,
         "path": "cli/front-door/index.mjs"
       },
       {
-        "commits": 5,
-        "lines": 628,
+        "commits": 3,
+        "lines": 209,
         "path": "cli/front-door/mcp.mjs"
       },
       {
-        "commits": 2,
-        "lines": 228,
-        "path": "cli/front-door/minimality.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 200,
+        "commits": 1,
+        "lines": 14,
         "path": "cli/front-door/model.mjs"
       },
       {
-        "commits": 3,
-        "lines": 339,
+        "commits": 1,
+        "lines": 11,
         "path": "cli/front-door/references.mjs"
       },
       {
-        "commits": 3,
-        "lines": 132,
+        "commits": 1,
+        "lines": 4,
         "path": "cli/front-door/report.mjs"
       },
       {
-        "commits": 3,
-        "lines": 100,
+        "commits": 1,
+        "lines": 16,
         "path": "cli/front-door/scorecard.mjs"
       },
       {
-        "commits": 3,
-        "lines": 188,
-        "path": "cli/front-door/standard.mjs"
-      },
-      {
-        "commits": 5,
-        "lines": 208,
-        "path": "cli/front-door/verify.mjs"
-      },
-      {
-        "commits": 5,
-        "lines": 215,
+        "commits": 4,
+        "lines": 175,
         "path": "cli/init.mjs"
       },
       {
@@ -549,24 +457,29 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 2,
-        "lines": 96,
+        "commits": 1,
+        "lines": 8,
+        "path": "components/ApiList.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
         "path": "components/BaseLayout.astro"
       },
       {
         "commits": 1,
-        "lines": 4,
-        "path": "components/Hero.astro"
+        "lines": 8,
+        "path": "components/CodeCardGrid.astro"
       },
       {
-        "commits": 5,
-        "lines": 243,
+        "commits": 1,
+        "lines": 6,
+        "path": "components/FilterBar.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
         "path": "docs/front-door.md"
-      },
-      {
-        "commits": 2,
-        "lines": 30,
-        "path": "docs/index.md"
       },
       {
         "commits": 1,
@@ -579,24 +492,14 @@
         "path": "lib/package-link.mjs"
       },
       {
-        "commits": 12,
-        "lines": 9888,
+        "commits": 11,
+        "lines": 9476,
         "path": "package-lock.json"
       },
       {
-        "commits": 16,
-        "lines": 66,
+        "commits": 8,
+        "lines": 39,
         "path": "package.json"
-      },
-      {
-        "commits": 3,
-        "lines": 6618,
-        "path": "receipts/front-door-ablation.json"
-      },
-      {
-        "commits": 3,
-        "lines": 189,
-        "path": "receipts/front-door-ablation.md"
       },
       {
         "commits": 1,
@@ -604,8 +507,8 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 8407,
+        "commits": 5,
+        "lines": 8421,
         "path": "site/package-lock.json"
       },
       {
@@ -624,23 +527,33 @@
         "path": "site/public/og.png"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 2,
+        "lines": 27,
         "path": "site/src/content/docs/handbook/components.md"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 60,
         "path": "site/src/content/docs/handbook/configuration.md"
       },
       {
         "commits": 1,
-        "lines": 2,
-        "path": "site/src/content/docs/handbook/getting-started.md"
+        "lines": 3,
+        "path": "site/src/content/docs/handbook/design-tokens.md"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 48,
+        "path": "site/src/content/docs/handbook/front-door.md"
+      },
+      {
+        "commits": 2,
+        "lines": 3,
+        "path": "site/src/content/docs/handbook/getting-started.md"
+      },
+      {
+        "commits": 2,
+        "lines": 3,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -654,14 +567,39 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 219,
         "path": "site/src/site-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "styles/theme.css"
       },
       {
         "commits": 2,
         "lines": 4,
         "path": "templates/app/site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "templates/app/site/src/components/app/FormField.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 3,
+        "path": "templates/app/site/src/components/app/Topbar.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "templates/app/site/src/components/app/UserMenu.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "templates/app/site/src/components/app/WorkspaceSwitcher.astro"
       },
       {
         "commits": 1,
@@ -704,44 +642,14 @@
         "path": "templates/product/package.json.tpl"
       },
       {
-        "commits": 2,
-        "lines": 26,
-        "path": "templates/tool/astro.config.mjs.tpl"
-      },
-      {
-        "commits": 2,
-        "lines": 6,
-        "path": "templates/tool/global.css.tpl"
-      },
-      {
-        "commits": 3,
-        "lines": 162,
+        "commits": 1,
+        "lines": 2,
         "path": "templates/tool/index.astro.tpl"
       },
       {
-        "commits": 4,
-        "lines": 38,
+        "commits": 2,
+        "lines": 4,
         "path": "templates/tool/package.json.tpl"
-      },
-      {
-        "commits": 2,
-        "lines": 100,
-        "path": "templates/tool/pages.yml.tpl"
-      },
-      {
-        "commits": 2,
-        "lines": 200,
-        "path": "templates/tool/site-config.ts.tpl"
-      },
-      {
-        "commits": 2,
-        "lines": 10,
-        "path": "templates/tool/template.json"
-      },
-      {
-        "commits": 2,
-        "lines": 10,
-        "path": "templates/tool/tsconfig.json.tpl"
       },
       {
         "commits": 1,
@@ -749,104 +657,19 @@
         "path": "tests/base-layout.test.mjs"
       },
       {
-        "commits": 4,
-        "lines": 42,
+        "commits": 2,
+        "lines": 10,
         "path": "tests/cli.test.mjs"
       },
       {
-        "commits": 3,
-        "lines": 180,
-        "path": "tests/front-door/ablation/agent.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 180,
-        "path": "tests/front-door/ablation/arms.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 150,
-        "path": "tests/front-door/ablation/cli.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 288,
-        "path": "tests/front-door/ablation/corpus.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 186,
-        "path": "tests/front-door/ablation/execute.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 96,
-        "path": "tests/front-door/ablation/grade.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 144,
-        "path": "tests/front-door/ablation/pin.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 231,
-        "path": "tests/front-door/ablation/runner.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 315,
-        "path": "tests/front-door/ablation/stats.test.mjs"
+        "commits": 1,
+        "lines": 282,
+        "path": "tests/dogfood-and-safety.test.mjs"
       },
       {
         "commits": 2,
-        "lines": 86,
-        "path": "tests/front-door/attestation.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 106,
-        "path": "tests/front-door/cli.test.mjs"
-      },
-      {
-        "commits": 5,
-        "lines": 299,
-        "path": "tests/front-door/doctest.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 36,
-        "path": "tests/front-door/eval.test.mjs"
-      },
-      {
-        "commits": 3,
-        "lines": 188,
-        "path": "tests/front-door/extract.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 120,
-        "path": "tests/front-door/generate.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 88,
-        "path": "tests/front-door/gherkin.test.mjs"
-      },
-      {
-        "commits": 4,
-        "lines": 375,
+        "lines": 155,
         "path": "tests/front-door/mcp.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 100,
-        "path": "tests/front-door/minimality.test.mjs"
-      },
-      {
-        "commits": 2,
-        "lines": 174,
-        "path": "tests/front-door/references.test.mjs"
       },
       {
         "commits": 1,
@@ -864,8 +687,8 @@
         "path": "tests/version-alignment.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 32,
+        "commits": 2,
+        "lines": 26,
         "path": "types/config.ts"
       },
       {
@@ -884,19 +707,24 @@
         "path": "types/product-config.ts"
       },
       {
-        "commits": 3,
-        "lines": 142,
+        "commits": 2,
+        "lines": 12,
         "path": "types/tool-config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "vitest.config.mjs"
       }
     ]
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 25 source files reach 10 revisions in the window"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-14T02:52:00.253Z",
+  "generatedAt": "2026-12-14T03:15:48.372Z",
   "generatedFrom": {
-    "commit": "e7adfab37e5df4e040cbfb6400929ba8ab0478c5"
+    "commit": "038b568ca3c3aab0b2fdccacb27f4a3c668deef2"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -907,6 +735,34 @@
     "namesLeftOutOmitted": 0
   },
   "pairs": [
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/README.md",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/page.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/statistics.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
+    {
+      "a": ".github/workflows/ci.yml",
+      "b": "atlas/structure.json",
+      "either": 10,
+      "shared": 5,
+      "strength": 0.5
+    },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
@@ -950,11 +806,11 @@
       "strength": 1
     },
     {
-      "a": "cli/front-door/DESIGN.md",
-      "b": "cli/front-door/index.mjs",
-      "either": 13,
-      "shared": 8,
-      "strength": 0.615385
+      "a": "package-lock.json",
+      "b": "package.json",
+      "either": 8,
+      "shared": 6,
+      "strength": 0.75
     }
   ],
   "parameters": {
@@ -966,17 +822,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T19:00:07-05:00",
-    "inScopeFiles": 285,
+    "floorTrigger": "both",
+    "headDate": "2026-12-13T21:55:07-05:00",
+    "inScopeFiles": 287,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 48,
+    "qualifyingCommits": 24,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-12T00:00:07.000Z",
+    "since": "2026-06-17T02:55:07.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -992,7 +848,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 1,
+    "sourceFilesReachingStrongFloor": 0,
     "strength": 0.5,
     "windowDays": 180
   },

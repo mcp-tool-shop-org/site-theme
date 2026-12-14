@@ -1,12 +1,12 @@
 # Security Policy
 
-## Supported Versions
+## Supported Versions & End-of-Life Policy
 
-| Version | Supported |
-|---------|-----------|
-| 2.x     | Yes       |
-| 1.x     | Security fixes only |
-| < 1.0   | No        |
+| Version Line | Support Status | Scope & End-of-Life (EOL) Window |
+|--------------|----------------|----------------------------------|
+| `2.x` (current) | **Active** | Full feature, bugfix, and security support. Guaranteed security support for at least **12 months** following any future `3.0.0` major release. |
+| `1.x` | **Maintenance (Security Only)** | Critical and high-severity security fixes backported on request through **2027-06-30** (EOL), after which `1.x` reaches end-of-life. See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the `1.x -> 2.x` upgrade guide. |
+| `< 1.0` | **End-of-Life (Unsupported)** | Reached EOL upon the `1.0.0` general availability release; upgrade to `2.x`. |
 
 ## Reporting a Vulnerability
 
