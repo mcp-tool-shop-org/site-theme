@@ -13,14 +13,14 @@
  *   front_door_verify   — verify({ root, runDoctests }) -> structured scorecard
  *   front_door_standard — the front-door spine (README + AGENTS.md)
  *
- * Launch: `site-theme front-door mcp`  (or `node cli/front-door/mcp.mjs`).
+ * Launch: `site-theme front-door mcp [--allow-doctests]`  (or `node cli/front-door/mcp.mjs`).
  *
  * --- Standards compliance (memory/workflow_standards.md) ---
  * PIN_PER_STEP              2 — deterministic dispatch; same request -> same response (verify is pure).
  * ANDON_AUTHORITY          2 — the scorecard gate (pass:false) is surfaced verbatim; the agent halts on it.
- * NAMED_COMPENSATORS       n/a — read-only by default (verify writes nothing to the repo; server holds no state).
- *                                The opt-in runDoctests path executes examples out-of-process and writes/unlinks
- *                                temp compile files, so front_door_verify honestly declares readOnlyHint:false.
+ * NAMED_COMPENSATORS       n/a — read-only by default (verify writes nothing to the repo; runDoctests is
+ *                                hard-disabled over MCP unless the operator starts with --allow-doctests,
+ *                                flipping readOnlyHint from true -> false truthfully).
  * DECOMPOSE_BY_SECRETS     3 — separate zero-dep module; hand-rolled stdio keeps the core dependency-light.
  * UNCERTAINTY_GATED_HUMANS 2 — UNVERIFIABLE findings pass through unchanged; the agent/human decides.
  * EXTERNAL_VERIFIER        2 — an out-of-process tool checks the agent's front-door claims, not the agent itself.
@@ -42,59 +42,55 @@ const VERSION = (() => {
   }
 })();
 
-export const TOOLS = [
-  {
-    name: 'front_door_verify',
-    description:
-      "Verify a repo's AI-native front door (README / AGENTS.md / llms.txt / CLAUDE.md) and return the " +
-      'structured scorecard: risk-ordered findings, four-bucket counts (verified/contradicted/missing/' +
-      'unverifiable), and a pass/fail gate. Read-only unless runDoctests is set.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        root: {
-          type: 'string',
-          description: 'Repo root to verify. Defaults to the server working directory.',
+export function buildTools({ allowDoctests = false } = {}) {
+  return [
+    {
+      name: 'front_door_verify',
+      description:
+        "Verify a repo's AI-native front door (README / AGENTS.md / llms.txt / CLAUDE.md) and return the " +
+        'structured scorecard: risk-ordered findings, four-bucket counts (verified/contradicted/missing/' +
+        'unverifiable), and a pass/fail gate. Strictly read-only by default (doctests require --allow-doctests at MCP server startup).',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          root: {
+            type: 'string',
+            description: 'Repo root to verify. Defaults to the server working directory.',
+          },
+          runDoctests: {
+            type: 'boolean',
+            description:
+              'Compile/run fenced JS examples in child processes (requires server startup flag --allow-doctests; rejected by default).',
+          },
         },
-        runDoctests: {
-          type: 'boolean',
-          description:
-            'Also compile/run fenced JS examples (rustdoc-style). Executes code in child processes; off by default.',
-        },
+        additionalProperties: false,
       },
-      additionalProperties: false,
+      // Behavior-accurate MCP hints: strictly read-only when --allow-doctests is
+      // NOT enabled at server startup; readOnlyHint:false when --allow-doctests
+      // permits child-process doctest execution and temp compile files.
+      annotations: {
+        readOnlyHint: !allowDoctests,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
-    // Behavior-accurate MCP hints (all four declared explicitly so clients need
-    // not fall back to the conservative "destructive, open-world" defaults).
-    // NOT read-only: with runDoctests the doctest channel spawns child processes
-    // (spawnSync) and writes/unlinks temp compile files. Non-destructive: it
-    // never deletes or overwrites repo data — the temp files are its own and are
-    // removed in `finally`. Idempotent: deterministic, same request -> same
-    // scorecard, no residual state. Closed-world: no network or install; runs
-    // only Node builtins + this package, offline.
-    annotations: {
-      readOnlyHint: false,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
+    {
+      name: 'front_door_standard',
+      description:
+        'Print the front-door standard spine — the minimal README + AGENTS.md structure the verifier scores against.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
-  },
-  {
-    name: 'front_door_standard',
-    description:
-      'Print the front-door standard spine — the minimal README + AGENTS.md structure the verifier scores against.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    // Behavior-accurate MCP hints. Pure read-only: renders a static in-memory
-    // string, with zero subprocess / filesystem-write / delete / network calls.
-    // Deterministic (idempotent) and closed-world.
-    annotations: {
-      readOnlyHint: true,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    },
-  },
-];
+  ];
+}
+
+export const TOOLS = buildTools({ allowDoctests: false });
 
 function result(id, res) {
   return { jsonrpc: '2.0', id: id ?? null, result: res };
@@ -109,7 +105,7 @@ function toolError(id, message) {
   return result(id, { content: [{ type: 'text', text: message }], isError: true });
 }
 
-function handleToolCall(id, params, cwd) {
+function handleToolCall(id, params, cwd, allowDoctests = false) {
   const name = params?.name;
   const rawArgs = params?.arguments;
   if (rawArgs !== undefined && (typeof rawArgs !== 'object' || rawArgs === null || Array.isArray(rawArgs))) {
@@ -118,6 +114,13 @@ function handleToolCall(id, params, cwd) {
   const args = rawArgs ?? {};
 
   if (name === 'front_door_verify') {
+    if (args.runDoctests === true && !allowDoctests) {
+      return toolError(
+        id,
+        'runDoctests is disabled over MCP by default to prevent untrusted child-process execution. ' +
+          'Launch the MCP server with `site-theme front-door mcp --allow-doctests` to opt in.',
+      );
+    }
     let scorecard;
     try {
       if (args.root !== undefined && typeof args.root !== 'string') {
@@ -127,7 +130,7 @@ function handleToolCall(id, params, cwd) {
         return toolError(id, 'Invalid root path: null byte not allowed');
       }
       const root = args.root ? resolve(cwd, args.root) : cwd;
-      scorecard = verify({ root, runDoctests: Boolean(args.runDoctests) });
+      scorecard = verify({ root, runDoctests: Boolean(args.runDoctests) && allowDoctests });
     } catch (e) {
       return toolError(id, `front_door_verify failed: ${e?.message ?? e}`);
     }
@@ -152,10 +155,11 @@ function handleToolCall(id, params, cwd) {
  * Pure JSON-RPC dispatch: a parsed request in, a response object out (or null
  * for notifications, which get no reply). Testable without spawning the loop.
  * @param {object} req parsed JSON-RPC request
- * @param {{cwd?: string}} [opts]
+ * @param {{cwd?: string, allowDoctests?: boolean}} [opts]
  */
 export function handleRequest(req, opts = {}) {
   const cwd = opts.cwd ?? process.cwd();
+  const allowDoctests = Boolean(opts.allowDoctests);
   if (!req || typeof req !== 'object' || Array.isArray(req)) return errorResp(null, -32600, 'Invalid Request');
   const { id, method, params } = req;
   if (typeof method !== 'string') return errorResp(id ?? null, -32600, 'Invalid Request: missing method');
@@ -171,19 +175,30 @@ export function handleRequest(req, opts = {}) {
     case 'ping':
       return result(id, {});
     case 'tools/list':
-      return result(id, { tools: TOOLS });
+      return result(id, { tools: buildTools({ allowDoctests }) });
     case 'tools/call':
-      return handleToolCall(id, params, cwd);
+      return handleToolCall(id, params, cwd, allowDoctests);
     default:
       return errorResp(id ?? null, -32601, `Method not found: ${method}`);
   }
 }
 
 /** Start the stdio JSON-RPC loop. Reads newline-delimited requests on stdin. */
-export function startServer() {
+export function startServer(opts = {}) {
+  const allowDoctests = Boolean(opts.allowDoctests);
+  const stdin = opts.stdin ?? process.stdin;
+  const stdout = opts.stdout ?? process.stdout;
+  const stderr = opts.stderr ?? process.stderr;
+  const exit = opts.exit ?? ((code) => process.exit(code));
+  const cwd = opts.cwd ?? process.cwd();
+
+  const writeOut = (obj) => {
+    stdout.write(`${JSON.stringify(obj)}\n`);
+  };
+
   let buf = '';
-  process.stdin.setEncoding('utf-8');
-  process.stdin.on('data', (chunk) => {
+  if (typeof stdin.setEncoding === 'function') stdin.setEncoding('utf-8');
+  stdin.on('data', (chunk) => {
     buf += chunk;
     let nl = buf.indexOf('\n');
     while (nl >= 0) {
@@ -194,37 +209,36 @@ export function startServer() {
         try {
           req = JSON.parse(line);
         } catch {
-          send(errorResp(null, -32700, 'Parse error'));
+          writeOut(errorResp(null, -32700, 'Parse error'));
           nl = buf.indexOf('\n');
           continue;
         }
         let resp;
         try {
-          resp = handleRequest(req, { cwd: process.cwd() });
+          resp = handleRequest(req, { cwd, allowDoctests });
         } catch (e) {
           resp = errorResp(req?.id ?? null, -32603, `Internal error: ${e?.message ?? e}`);
         }
-        if (resp) send(resp);
+        if (resp) writeOut(resp);
       }
       nl = buf.indexOf('\n');
     }
   });
-  process.stdin.on('end', () => {
+  stdin.on('end', () => {
     // Flush any buffered stdout before exiting (POSIX pipes are async).
-    if (process.stdout.writableLength === 0) process.exit(0);
-    else process.stdout.once('drain', () => process.exit(0));
+    if (!stdout.writableLength) exit(0);
+    else if (typeof stdout.once === 'function') stdout.once('drain', () => exit(0));
+    else exit(0);
   });
-  const shutdown = () => process.exit(0);
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
-  process.stderr.write(`front-door MCP server (v${VERSION}) running on stdio\n`);
-}
-
-function send(obj) {
-  process.stdout.write(`${JSON.stringify(obj)}\n`);
+  if (!opts.stdin) {
+    const shutdown = () => exit(0);
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
+  }
+  stderr.write(`front-door MCP server (v${VERSION}) running on stdio\n`);
 }
 
 // Auto-start only when invoked directly (not when imported by the CLI or tests).
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  startServer();
+  startServer({ allowDoctests: process.argv.includes('--allow-doctests') });
 }

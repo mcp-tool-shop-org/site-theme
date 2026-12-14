@@ -19,28 +19,32 @@
   <a href="https://www.npmjs.com/package/@mcptoolshop/site-theme"><img src="https://img.shields.io/npm/v/@mcptoolshop/site-theme" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/templates-default_·_docs_·_product_·_portfolio_·_app_·_tool-34d399" alt="Templates: default · docs · product · portfolio · app · tool" />
   <a href="https://mcp-tool-shop-org.github.io/site-theme/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/site-theme"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/site-theme/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17788"><img src="https://www.bestpractices.dev/projects/17788/badge" alt="OpenSSF Best Practices" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License" /></a>
 </p>
 
+[![M8ven स्कोर](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/site-theme)](https://m8ven.ai/mcp/mcp-tool-shop-org/site-theme?s=readme)
+
 <p align="center">
-  <a href="#templates">Templates</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#front-door">Front Door</a> &middot;
-  <a href="#design-tokens">Design Tokens</a> &middot;
-  <a href="#components">Components</a> &middot;
-  <a href="#deploy">Deploy</a> &middot;
-  <a href="#license">License</a>
+  <a href="#टेम्प्लेट">Templates</a> &middot;
+  <a href="#त्वरित-शुरुआत">Quick Start</a> &middot;
+  <a href="#फ्रंट-डोर">Front Door</a> &middot;
+  <a href="#डिजाइन-टोकन">Design Tokens</a> &middot;
+  <a href="#घटक">Components</a> &middot;
+  <a href="#तैनात-करें">Deploy</a> &middot;
+  <a href="#लाइसेंस">License</a>
 </p>
 
 ---
 
-## टेम्पलेट
+## टेम्प्लेट
 
-एक टेम्पलेट चुनें, ढांचा बनाएं, और निर्माण करें। प्रत्येक टेम्पलेट CI-परीक्षण के साथ और GitHub पेजों के लिए तैयार होकर आता है।
+एक टेम्प्लेट चुनें, ढांचा तैयार करें, बनाएं। प्रत्येक टेम्प्लेट CI-परीक्षण के साथ और GitHub पेजों के लिए तैयार होकर आता है।
 
-| टेम्पलेट | विवरण | पेज |
+| टेम्प्लेट | विवरण | पेज |
 |----------|-------------|-------|
-| **default** | मुख्य आकर्षण, विशेषताओं और कोड उदाहरणों के साथ प्रोजेक्ट लैंडिंग पेज | 1 |
+| **default** | मुख्य भाग, विशेषताओं और कोड उदाहरणों के साथ प्रोजेक्ट लैंडिंग पेज | 1 |
 | **docs** | साइडबार नेविगेशन और सामग्री अनुभागों के साथ दस्तावेज़ साइट | 1 |
 | **product** | मूल्य निर्धारण, प्रशंसापत्र और CTA के साथ मार्केटिंग लैंडिंग पेज | 1 |
 | **portfolio** | उपकरणों, परियोजनाओं या किसी भी संग्रह के लिए फ़िल्टर करने योग्य कैटलॉग ग्रिड | 1 |
@@ -67,11 +71,11 @@ cd site && npm install
 npm run dev
 ```
 
-यह Astro 7 + Tailwind + थीम के साथ एक `site/` निर्देशिका बनाता है, साथ ही एक GitHub पेजों का वर्कफ़्लो भी। CSS आयात, `@source` पथ और बेस पथ सभी पहले से कॉन्फ़िगर किए गए हैं - किसी मैन्युअल सेटअप की आवश्यकता नहीं है। Astro 5 या 6 पर मौजूदा उपयोगकर्ता काम करना जारी रख सकते हैं (`peerDependencies.astro` `>=5` है)।
+यह एस्ट्रो 7 + टेलविंड + थीम के साथ एक `site/` निर्देशिका बनाता है, साथ ही एक GitHub पेज वर्कफ़्लो भी। CSS आयात, `@source` पथ और बेस पथ सभी पहले से कॉन्फ़िगर किए गए हैं - किसी मैन्युअल सेटअप की आवश्यकता नहीं है। एस्ट्रो 5 या 6 पर मौजूदा उपयोगकर्ता काम करना जारी रख सकते हैं (`peerDependencies.astro`, `>=5` है)।
 
 ### अपनी सामग्री संपादित करें
 
-सभी पृष्ठ सामग्री `site/src/site-config.ts` में मौजूद है। अपने लैंडिंग पेज को अनुकूलित करने के लिए कॉन्फ़िगरेशन ऑब्जेक्ट को संपादित करें:
+सभी पेज सामग्री `site/src/site-config.ts` में मौजूद है। अपने लैंडिंग पेज को अनुकूलित करने के लिए कॉन्फ़िगरेशन ऑब्जेक्ट संपादित करें:
 
 ```typescript
 import type { SiteConfig } from '@mcptoolshop/site-theme';
@@ -94,7 +98,7 @@ export const config: SiteConfig = {
 
 ## फ्रंट डोर
 
-साइट-थीम एक रिपॉजिटरी के **मानवीय** फ्रंट डोर को प्रस्तुत करता है; **फ्रंट-डोर** इसके **एजेंट/मशीन** फ्रंट डोर को सत्यापित करता है - README, `AGENTS.md` और `llms.txt`, जिन्हें मनुष्य, एजेंट और उपकरण सबसे पहले पढ़ते हैं। यह पहले सत्यापित करता है: यह आपके लिए गद्य नहीं लिखता है, यह साबित करता है कि आपका गद्य सत्य और संक्षिप्त है।
+साइट-थीम एक रिपॉ का **मानवीय** फ्रंट डोर प्रस्तुत करता है; **फ्रंट-डोर** इसके **एजेंट/मशीन** फ्रंट डोर को सत्यापित करता है - README, `AGENTS.md` और `llms.txt`, जिन्हें मनुष्य, एजेंट और उपकरण सबसे पहले पढ़ते हैं। यह पहले सत्यापित करता है: यह आपके लिए गद्य नहीं लिखता है, बल्कि यह साबित करता है कि आपका गद्य सत्य और संक्षिप्त है।
 
 ```bash
 npx @mcptoolshop/site-theme front-door verify                  # audit; exits 1 if the gate fails
@@ -105,7 +109,7 @@ npx @mcptoolshop/site-theme front-door eval                    # the verifier's 
 npx @mcptoolshop/site-theme front-door mcp                     # start the MCP server (agents call verify)
 ```
 
-यह प्रत्येक प्रलेखित दावे को उस प्रमाण से जोड़ता है जो इसका समर्थन कर सकता है - मृत पथ / स्क्रिप्ट / लिंक, AGENTS.md↔README दोहराव, स्टेटस-बैज अविश्वास, उदाहरण आयात बनाम वास्तविक `exports` (और, `--run-doctests` के साथ, यह कि उदाहरण वास्तव में संकलित और चलते हैं), प्रामाणिक दावे बनाम वास्तविक सत्यापन, और अतिरेक (लंबाई / पठनीयता / `AGENTS.md` के लिए निर्देश बजट)। निष्कर्षों को चार श्रेणियों में जोखिम-आधारित क्रम में व्यवस्थित किया जाता है: सत्यापित / खंडित / गुम / अविश्वसनीय।
+यह प्रत्येक प्रलेखित दावे को उस प्रमाण से जोड़ता है जो इसका समर्थन कर सकता है - मृत पथ / स्क्रिप्ट / लिंक, AGENTS.md↔README दोहराव, स्टेटस-बैज अविश्वास, उदाहरण आयात बनाम वास्तविक `exports` (और, `--run-doctests` के साथ, यह कि उदाहरण वास्तव में संकलित और चलते हैं), प्रामाणिकता दावे बनाम वास्तविक सत्यापन, और सूजन (लंबाई / पठनीयता / `AGENTS.md` के लिए निर्देश बजट)। निष्कर्षों को चार श्रेणियों में जोखिम-क्रम में व्यवस्थित किया जाता है: सत्यापित / खंडित / गुम / अपरिवर्तनीय।
 
 इसे प्रोग्रामेटिक रूप से उपयोग करें (शिपचेक इसे उपयोग करता है):
 
@@ -116,15 +120,15 @@ const scorecard = verify({ root: process.cwd() });
 if (!scorecard.gate.pass) process.exit(1);
 ```
 
-या किसी एजेंट को इसे चलाने दें: `front-door mcp` एक शून्य-निर्भरता MCP सर्वर (stdio) शुरू करता है जो `front_door_verify` को उजागर करता है - एजेंट को समान संरचित स्कोरकार्ड प्राप्त होता है।
+या किसी एजेंट को इसे चलाने दें: `front-door mcp` एक शून्य-निर्भरता MCP सर्वर (stdio) शुरू करता है जो `front_door_verify` (डिफ़ॉल्ट रूप से केवल-पढ़ने के लिए; निष्पादन योग्य JS डॉकटैस्ट में ऑप्ट-इन करने के लिए सर्वर स्टार्टअप पर `--allow-doctests` पास करें) को उजागर करता है - एजेंट को समान संरचित स्कोरकार्ड प्राप्त होता है।
 
-पूरी चैनल सूची और मानक के लिए [फ्रंट डोर संदर्भ](docs/front-door.md) देखें।
+पूर्ण चैनल सूची, सीमाओं और `1.x → 2.x` माइग्रेशन नोट्स के लिए [फ्रंट डोर संदर्भ](docs/front-door.md) और [आर्किटेक्चर और अपग्रेड गाइड](ARCHITECTURE.md) देखें।
 
 ---
 
 ## डिजाइन टोकन
 
-थीम `styles/theme.css` के माध्यम से सिमेंटिक डिजाइन टोकन प्रदान करता है। घटक हार्डकोडेड रंगों के बजाय इन टोकन का संदर्भ देते हैं, इसलिए आप कुछ मानों को ओवरराइड करके पूरी थीम को फिर से डिज़ाइन कर सकते हैं।
+थीम `styles/theme.css` के माध्यम से सिमेंटिक डिज़ाइन टोकन प्रदान करता है। घटक हार्डकोडेड रंगों के बजाय इन टोकन का संदर्भ देते हैं, इसलिए आप कुछ मानों को ओवरराइड करके पूरी थीम को फिर से डिज़ाइन कर सकते हैं।
 
 ### डिफ़ॉल्ट टोकन
 
@@ -133,8 +137,9 @@ if (!scorecard.gate.pass) process.exit(1);
 | `--color-surface` | `#09090b` | पृष्ठ पृष्ठभूमि |
 | `--color-surface-raised` | `#18181b` | उन्नत तत्व, कोड ब्लॉक |
 | `--color-surface-strong` | `#27272a` | बैज, जोर वाली पृष्ठभूमि |
-| `--color-edge` | `#27272a` | प्राथमिक बॉर्डर |
-| `--color-edge-subtle` | `#18181b` | कार्ड / तालिका बॉर्डर |
+| `--color-edge` | `#27272a` | प्राथमिक सजावटी बॉर्डर |
+| `--color-edge-subtle` | `#18181b` | कार्ड / तालिका हेयरलाइन बॉर्डर |
+| `--color-edge-interactive` | `#71717a` | इंटरैक्टिव इनपुट और नियंत्रण (`>= 3.0:1` WCAG 1.4.11) |
 | `--color-heading` | `#fafafa` | शीर्षक, प्राथमिक पाठ |
 | `--color-body` | `#e4e4e7` | मुख्य / द्वितीयक पाठ |
 | `--color-muted` | `#d4d4d8` | मंद पाठ |
@@ -162,7 +167,7 @@ if (!scorecard.gate.pass) process.exit(1);
 }
 ```
 
-टोकन मानक Tailwind v4 उपयोगिताओं (`bg-surface`, `text-heading`, `border-edge`, आदि) उत्पन्न करते हैं, इसलिए आप उन्हें अपने स्वयं के घटकों में भी उपयोग कर सकते हैं।
+टोकन मानक टेलविंड v4 उपयोगिताओं (`bg-surface`, `text-heading`, `border-edge`, आदि) उत्पन्न करते हैं, इसलिए आप उन्हें अपने स्वयं के घटकों में भी उपयोग कर सकते हैं।
 
 ---
 
@@ -192,24 +197,24 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 ---
 ```
 
-थीम पांच श्रेणियों में 17 Astro घटक प्रदान करता है: लेआउट शैल, सामग्री अनुभाग, मार्केटिंग ब्लॉक, पोर्टफोलियो और दस्तावेज़।
+थीम पांच श्रेणियों में 17 एस्ट्रो घटक प्रदान करता है: लेआउट शैल, सामग्री अनुभाग, मार्केटिंग ब्लॉक, पोर्टफोलियो और दस्तावेज़।
 
-### बेसलेआउट
+### BaseLayout
 
 चिपचिपे हेडर (लोगो बैज, नेव लिंक, GitHub / पैकेज बटन) और फ़ुटर के साथ पूर्ण पृष्ठ शेल। नामित स्लॉट `head` अतिरिक्त `<head>` टैग (OG छवि, JSON-LD, प्रीकनेक्ट) के लिए विस्तार बिंदु है।
 
-| प्रोप | प्रकार | विवरण |
+| गुण | प्रकार | विवरण |
 |------|------|-------------|
 | `title` | `string` | पृष्ठ `<title>` |
 | `description` | `string` | मेटा विवरण |
 | `logoBadge` | `string` | 1-2 अक्षर का बैज (जैसे `"RS"`) |
 | `brandName` | `string` | हेडर में नाम |
 | `nav` | `{ href, label }[]` | एंकर नेव लिंक (वैकल्पिक, डिफ़ॉल्ट रूप से `[]`) |
-| `repoUrl` | `string` | GitHub रिपॉजिटरी URL |
+| `repoUrl` | `string` | GitHub रिपॉ URL |
 | `packageUrl?` | `string` | प्राथमिक रजिस्ट्री लिस्टिंग (npm, PyPI, crates.io, ...)। लेबल होस्ट से प्राप्त होता है। |
 | `packageLabel?` | `string` | `packageUrl` के लिए वैकल्पिक प्रदर्शन लेबल ओवरराइड |
 | `npmUrl?` | `string` | `packageUrl` के लिए अप्रचलित उपनाम |
-| `footerText` | `string` | फ़ुटर टेक्स्ट (HTML की अनुमति है) |
+| `footerText` | `string` | फ़ुटर पाठ (HTML की अनुमति है) |
 
 ```astro
 <BaseLayout {title} {description} {logoBadge} {brandName} {repoUrl} packageUrl={config.packageUrl} {footerText}>
@@ -224,11 +229,11 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### हीरो
 
-ग्रेडिएंट हीरो जिसमें स्टेटस बैज, शीर्षक, CTA और वैकल्पिक कोड पूर्वावलोकन कार्ड शामिल हैं।
+स्टेटस बैज, शीर्षक, CTA और वैकल्पिक कोड पूर्वावलोकन कार्ड के साथ ग्रेडिएंट हीरो।
 
-| प्रोप | प्रकार | विवरण |
+| गुण | प्रकार | विवरण |
 |------|------|-------------|
-| `badge` | `string` | स्टेटस बैज टेक्स्ट |
+| `badge` | `string` | स्टेटस बैज पाठ |
 | `headline` | `string` | मुख्य शीर्षक |
 | `headlineAccent` | `string` | मंद प्रत्यय |
 | `description` | `string` | विवरण (HTML की अनुमति है) |
@@ -236,65 +241,65 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | `secondaryCta` | `{ href, label }` | द्वितीयक बटन |
 | `previews` | `{ label, code }[]` | कोड पूर्वावलोकन कार्ड (वैकल्पिक) |
 
-### सेक्शन
+### अनुभाग
 
 एंकर `id`, शीर्षक और वैकल्पिक उपशीर्षक के साथ अनुभाग रैपर।
 
-### फीचरग्रिड
+### FeatureGrid
 
-3-कॉलम उत्तरदायी कार्ड ग्रिड। प्रॉप्स: `features: { title, desc }[]`
+3-स्तंभ उत्तरदायी कार्ड ग्रिड। गुण: `features: { title, desc }[]`
 
-### डेटाटेबल
+### DataTable
 
-ग्रिड-आधारित बॉर्डर वाली तालिका। प्रॉप्स: `columns: string[]`, `rows: string[][]`
+ग्रिड-आधारित बॉर्डर वाली तालिका। गुण: `columns: string[]`, `rows: string[][]`
 
-### कोडकार्डग्रिड
+### CodeCardGrid
 
-2-कॉलम का डार्क कोड ब्लॉक कार्ड ग्रिड। प्रॉप्स: `cards: { title, code }[]`
+2-स्तंभ ग्रिड जिसमें गहरे कोड ब्लॉक कार्ड हैं (`code` डिफ़ॉल्ट रूप से एस्केप किया गया है; सैनिटाइज़्ड HTML के लिए `rawHtml: true` सेट करें)। गुण: `cards: { title, code, rawHtml? }[]`
 
-### एपीआईलिस्ट
+### ApiList
 
-पूर्ण-चौड़ाई वाली स्टैक्ड API संदर्भ कार्ड। प्रॉप्स: `apis: { signature, description }[]`
+पूर्ण-चौड़ाई स्टैक्ड API संदर्भ कार्ड (`signature` डिफ़ॉल्ट रूप से एस्केप किया गया है; सैनिटाइज़्ड HTML के लिए `rawSignatureHtml: true` सेट करें)। गुण: `apis: { signature, description, rawSignatureHtml? }[]`
 
-### फ़िल्टरबार
+### FilterBar
 
-पोर्टफोलियो ग्रिड के लिए क्लाइंट-साइड खोज + टैग फ़िल्टरिंग बार। प्रॉप्स: `tags: string[]`, `searchable?: boolean`, `searchPlaceholder?: string`
+पोर्टफोलियो ग्रिड के लिए क्लाइंट-साइड खोज + टैग फ़िल्टरिंग बार। गुण: `tags: string[]`, `searchable?: boolean`, `searchPlaceholder?: string`
 
-### पोर्टफोलियोग्रिड
+### PortfolioGrid
 
-कॉन्फ़िगर करने योग्य कार्ड ग्रिड जिसमें स्टेटस बैज, श्रेणी समूहीकरण और छवि/बैज फ़ॉलबैक शामिल हैं। प्रॉप्स: `items: PortfolioItem[]`, `columns?: 2 | 3 | 4`, `groupByCategory?: boolean`
+कॉन्फ़िगर करने योग्य कार्ड ग्रिड जिसमें स्टेटस बैज, श्रेणी समूहीकरण और छवि/बैज फ़ॉलबैक शामिल हैं। गुण: `items: PortfolioItem[]`, `columns?: 2 | 3 | 4`, `groupByCategory?: boolean`
 
-### डॉक्लेआउट
+### DocLayout
 
-दो-कॉलम लेआउट जिसमें संकुचित साइडबार और मुख्य सामग्री क्षेत्र है। **डॉक्स** टेम्पलेट द्वारा उपयोग किया जाता है। प्रॉप्स: `sidebar: SidebarGroup[]`, `currentPath: string`
+चिपकने वाले साइडबार और मुख्य सामग्री क्षेत्र के साथ दो-स्तंभ लेआउट। **डॉक्स** टेम्प्लेट द्वारा उपयोग किया जाता है। गुण: `sidebar: SidebarGroup[]`, `currentPath: string`
 
 ### साइडबार
 
-सक्रिय-लिंक हाइलाइटिंग के साथ समूहीकृत नेविगेशन सूची। प्रॉप्स: `groups: SidebarGroup[]`, `currentPath?: string`
+सक्रिय लिंक को हाइलाइट करते हुए समूहीकृत नेविगेशन सूची। प्रॉप्स: `groups: SidebarGroup[]`, `currentPath?: string`
 
-### टेबलऑफकंटेंट्स
+### TableOfContents
 
-पृष्ठ पर हेडिंग नेविगेशन। प्रॉप्स: `headings?: { text, id, depth }[]`
+पेज पर हेडिंग नेविगेशन। प्रॉप्स: `headings?: { text, id, depth }[]`
 
-### सामग्री अनुभाग
+### ContentSection
 
 एंकर-लिंक्ड सामग्री ब्लॉक जो `set:html` के माध्यम से HTML प्रस्तुत करता है। प्रॉप्स: `id: string`, `title: string`, `content: string`
 
-### सोशल प्रूफ
+### SocialProof
 
-हेडलाइन और मान/लेबल युग्मों के साथ आँकड़े बार। प्रॉप्स: `headline?: string`, `stats?: { value, label }[]`
+हेडलाइन और मान/लेबल जोड़े के साथ आँकड़े बार। प्रॉप्स: `headline?: string`, `stats?: { value, label }[]`
 
-### मूल्य निर्धारण ग्रिड
+### PricingGrid
 
-हाइलाइट किए गए "लोकप्रिय" स्तर के साथ उत्तरदायी मूल्य निर्धारण स्तर कार्ड। प्रॉप्स: `tiers?: PricingTier[]`
+हाइलाइट किए गए "लोकप्रिय" टियर के साथ रिस्पॉन्सिव मूल्य निर्धारण टियर कार्ड। प्रॉप्स: `tiers?: PricingTier[]`
 
-### प्रशंसापत्र ग्रिड
+### TestimonialGrid
 
-अवतार फ़ॉलबैक इनिशियल्स के साथ दो-स्तंभ उद्धरण कार्ड। प्रॉप्स: `testimonials?: { quote, author, role, avatarUrl? }[]`
+अवतार फ़ॉलबैक इनिशियल्स के साथ दो-कॉलम उद्धरण कार्ड। प्रॉप्स: `testimonials?: { quote, author, role, avatarUrl? }[]`
 
-### सीटीए बैनर
+### CtaBanner
 
-पूरी चौड़ाई वाला ग्रेडिएंट कॉल-टू-एक्शन बैनर। प्रॉप्स: `headline: string`, `description?: string`, `cta: { href, label }`
+पूर्ण-चौड़ाई ग्रेडिएंट कॉल-टू-एक्शन बैनर। प्रॉप्स: `headline: string`, `description?: string`, `cta: { href, label }`
 
 ---
 
@@ -304,10 +309,10 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 | प्रकार | घटक | प्रॉप्स |
 |------|-----------|-------|
-| `features` | फीचरग्रिड | `features: { title, desc }[]` |
-| `data-table` | डेटाटेबल | `columns: string[]`, `rows: string[][]` |
-| `code-cards` | कोडकार्डग्रिड | `cards: { title, code }[]` |
-| `api` | एपीआईलिस्ट | `apis: { signature, description }[]` |
+| `features` | FeatureGrid | `features: { title, desc }[]` |
+| `data-table` | DataTable | `columns: string[]`, `rows: string[][]` |
+| `code-cards` | CodeCardGrid | `cards: { title, code }[]` |
+| `api` | ApiList | `apis: { signature, description }[]` |
 
 अनुभाग उस क्रम में प्रस्तुत किए जाते हैं जिसमें वे सरणी में दिखाई देते हैं।
 
@@ -317,8 +322,8 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 `init` CLI स्वचालित रूप से `.github/workflows/pages.yml` बनाता है। लाइव होने के लिए:
 
-1. अपनी रिपॉजिटरी को GitHub पर पुश करें
-2. अपनी रिपॉजिटरी पर जाएं → **सेटिंग्स → पेज**
+1. अपनी रिपो को GitHub पर पुश करें
+2. अपनी रिपो पर जाएं → **सेटिंग्स → पेज**
 3. **बिल्ड और परिनियोजन** के अंतर्गत, **स्रोत** को **GitHub क्रियाएं** पर सेट करें
 4. पहला बिल्ड शुरू करने के लिए `site/` में कोई भी परिवर्तन पुश करें
 
@@ -332,21 +337,21 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 |--------|--------|
 | **Data touched** | थीम: एस्ट्रो घटक, सीएसएस टोकन, बिल्ड समय पर साइट कॉन्फ़िग। फ्रंट-डोर: README / AGENTS.md / llms.txt / CLAUDE.md डिस्क पर। |
 | **Data NOT touched** | कोई उपयोगकर्ता खाते नहीं, कोई रनटाइम साइट स्थिति नहीं, कोई एनालिटिक्स नहीं, कोई तृतीय-पक्ष एपीआई नहीं |
-| **Permissions** | पढ़ें: परियोजना स्रोत। लिखें: `init` cwd (या `--out`) में `site/` लिखता है। जब तक `--run-doctests` न हो, सत्यापन केवल-पढ़ने योग्य है। |
+| **Permissions** | पढ़ें: प्रोजेक्ट स्रोत। लिखें: `init` cwd (या `--out`) में `site/` लिखता है। जब तक `--run-doctests` न हो, सत्यापन केवल-पढ़ने के लिए है। |
 | **Network** | डिफ़ॉल्ट रूप से बंद। MCP stdio है। `--run-doctests` एक वैकल्पिक चाइल्ड-प्रोसेस निष्पादन है; यह पैकेज स्थापित नहीं करता है या नेटवर्क नहीं खोलता है। |
 | **Telemetry** | कोई भी एकत्र या भेजा नहीं गया |
 
 ### HTML प्रॉप्स (सेट:html)
 
-कई घटक प्रॉप्स एस्ट्रो के `set:html` निर्देश के माध्यम से कच्चे HTML प्रस्तुत करते हैं। यदि आपका डेटा स्रोत अविश्वसनीय है (उपयोगकर्ता-जनित सामग्री, बाहरी एपीआई), तो [DOMPurify](https://github.com/cure53/DOMPurify) या [sanitize-html](https://github.com/apostrophecms/sanitize-html) जैसे पुस्तकालय का उपयोग करके इसे पास करने से पहले HTML को सैनिटाइज करें।
+कई घटक प्रॉप्स एस्ट्रो के `set:html` निर्देश के माध्यम से कच्चे HTML प्रस्तुत करते हैं। यदि आपका डेटा स्रोत अविश्वसनीय है (उपयोगकर्ता-जनित सामग्री, बाहरी एपीआई), तो [DOMPurify](https://github.com/cure53/DOMPurify) या [sanitize-html](https://github.com/apostrophecms/sanitize-html) जैसे लाइब्रेरी का उपयोग करके इसे पास करने से पहले **HTML को सैनिटाइज़ करें**।
 
 | घटक | सेट:html का उपयोग करने वाले प्रॉप्स |
 |-----------|---------------------|
-| बेसलेआउट | `footerText` |
+| BaseLayout | `footerText` |
 | हीरो | `badge`, `description` |
-| कोडकार्डग्रिड | `cards[].code` |
-| एपीआईलिस्ट | `apis[].signature`, `apis[].description` |
-| सामग्री अनुभाग | `content` |
+| CodeCardGrid | `cards[].code` (केवल जब `rawHtml: true`; डिफ़ॉल्ट रूप से एस्केप किया गया) |
+| ApiList | `apis[].description` (केवल `rawSignatureHtml: true` होने पर `apis[].signature`; डिफ़ॉल्ट रूप से सुरक्षित) |
+| ContentSection | `content` |
 
 भेद्यता रिपोर्टिंग के लिए [SECURITY.md](SECURITY.md) देखें।
 

@@ -18,7 +18,8 @@ const { workspace } = Astro.props;
       <input
         type="search"
         placeholder="Search..."
-        class="bg-surface border border-edge rounded-md px-3 py-1.5 text-sm text-body placeholder:text-dim focus:outline-none focus:border-accent w-48"
+        aria-label="Search workspace"
+        class="bg-surface border border-edge-interactive rounded-md px-3 py-1.5 text-sm text-body placeholder:text-dim focus:outline-none focus:border-accent w-48"
       />
     </div>
     <UserMenu workspace={workspace} />

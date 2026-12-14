@@ -120,9 +120,9 @@ const scorecard = verify({ root: process.cwd() });
 if (!scorecard.gate.pass) process.exit(1);
 ```
 
-Or let an agent call it: `front-door mcp` starts a zero-dependency MCP server (stdio) exposing `front_door_verify` — the agent receives the same structured scorecard.
+Or let an agent call it: `front-door mcp` starts a zero-dependency MCP server (stdio) exposing `front_door_verify` (read-only by default; pass `--allow-doctests` at server startup to opt into executable JS doctests) — the agent receives the same structured scorecard.
 
-See the [Front Door reference](docs/front-door.md) for the full channel list and the standard.
+See the [Front Door reference](docs/front-door.md) and [Architecture & Upgrade Guide](ARCHITECTURE.md) for the full channel list, boundaries, and `1.x → 2.x` migration notes.
 
 ---
 
@@ -137,8 +137,9 @@ The theme ships semantic design tokens via `styles/theme.css`. Components refere
 | `--color-surface` | `#09090b` | Page background |
 | `--color-surface-raised` | `#18181b` | Elevated elements, code blocks |
 | `--color-surface-strong` | `#27272a` | Badges, emphasized backgrounds |
-| `--color-edge` | `#27272a` | Primary borders |
-| `--color-edge-subtle` | `#18181b` | Card / table borders |
+| `--color-edge` | `#27272a` | Primary decorative borders |
+| `--color-edge-subtle` | `#18181b` | Card / table hairline borders |
+| `--color-edge-interactive` | `#71717a` | Interactive inputs & controls (`>= 3.0:1` WCAG 1.4.11) |
 | `--color-heading` | `#fafafa` | Headings, primary text |
 | `--color-body` | `#e4e4e7` | Body / secondary text |
 | `--color-muted` | `#d4d4d8` | Muted text |
@@ -254,11 +255,11 @@ Grid-based bordered table. Props: `columns: string[]`, `rows: string[][]`
 
 ### CodeCardGrid
 
-2-column grid of dark code block cards. Props: `cards: { title, code }[]`
+2-column grid of dark code block cards (`code` is escaped by default; set `rawHtml: true` for sanitized HTML). Props: `cards: { title, code, rawHtml? }[]`
 
 ### ApiList
 
-Full-width stacked API reference cards. Props: `apis: { signature, description }[]`
+Full-width stacked API reference cards (`signature` is escaped by default; set `rawSignatureHtml: true` for sanitized HTML). Props: `apis: { signature, description, rawSignatureHtml? }[]`
 
 ### FilterBar
 
@@ -348,8 +349,8 @@ Several component props render raw HTML via Astro's `set:html` directive. If you
 |-----------|---------------------|
 | BaseLayout | `footerText` |
 | Hero | `badge`, `description` |
-| CodeCardGrid | `cards[].code` |
-| ApiList | `apis[].signature`, `apis[].description` |
+| CodeCardGrid | `cards[].code` (only when `rawHtml: true`; escaped by default) |
+| ApiList | `apis[].description` (`apis[].signature` only when `rawSignatureHtml: true`; escaped by default) |
 | ContentSection | `content` |
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.

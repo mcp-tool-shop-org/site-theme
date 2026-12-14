@@ -50,7 +50,7 @@ jobs:
           node-version: 22
 
       - name: Atlas check
-        run: npx --yes @dogfood-lab/atlas@1.28.0 check
+        run: npx --yes @dogfood-lab/atlas@1.29.0 check
 
       - name: Install dependencies
         run: npm ci
@@ -60,6 +60,11 @@ jobs:
         # own lock (devDeps + overrides) so the theme's zero-runtime-dep
         # tarball is not blocked by upstream Astro XSS advisories.
         run: npm audit --audit-level=high --omit=peer
+
+      - name: Concrete site lockfile audit
+        # Ensure --omit=peer on the root manifest never masks high/critical
+        # advisories in the concrete Astro + Starlight dogfood site tree.
+        run: npm --prefix site audit --audit-level=high
 
       - name: Secret scan
         run: |

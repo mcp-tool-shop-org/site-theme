@@ -1,17 +1,17 @@
 ---
 interface Props {
-  /** Code cards — the `code` field accepts raw HTML. Sanitize if sourced from user input. */
-  cards: { title: string; code: string }[];
+  /** Code cards — `code` renders escaped text by default; set `rawHtml: true` only for sanitized pre-highlighted HTML. */
+  cards: { title: string; code: string; rawHtml?: boolean }[];
 }
 
 const { cards } = Astro.props;
 ---
 
 <div class="mt-6 grid gap-6 md:grid-cols-2">
-  {cards.map((c: { title: string; code: string }) => (
+  {cards.map((c: { title: string; code: string; rawHtml?: boolean }) => (
     <div class="rounded-2xl border border-edge-subtle bg-surface p-6">
       <h3 class="text-lg font-semibold">{c.title}</h3>
-      <pre class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body"><code set:html={c.code} /></pre>
+      <pre class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body">{c.rawHtml ? <code set:html={c.code} /> : <code>{c.code}</code>}</pre>
     </div>
   ))}
 </div>

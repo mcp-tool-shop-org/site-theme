@@ -19,17 +19,21 @@
   <a href="https://www.npmjs.com/package/@mcptoolshop/site-theme"><img src="https://img.shields.io/npm/v/@mcptoolshop/site-theme" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/templates-default_·_docs_·_product_·_portfolio_·_app_·_tool-34d399" alt="Templates: default · docs · product · portfolio · app · tool" />
   <a href="https://mcp-tool-shop-org.github.io/site-theme/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/site-theme"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/site-theme/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17788"><img src="https://www.bestpractices.dev/projects/17788/badge" alt="OpenSSF Best Practices" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License" /></a>
 </p>
 
+[![Puntuación M8ven](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/site-theme)](https://m8ven.ai/mcp/mcp-tool-shop-org/site-theme?s=readme)
+
 <p align="center">
-  <a href="#templates">Templates</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#front-door">Front Door</a> &middot;
-  <a href="#design-tokens">Design Tokens</a> &middot;
-  <a href="#components">Components</a> &middot;
-  <a href="#deploy">Deploy</a> &middot;
-  <a href="#license">License</a>
+  <a href="#plantillas">Templates</a> &middot;
+  <a href="#primeros-pasos">Quick Start</a> &middot;
+  <a href="#fachada">Front Door</a> &middot;
+  <a href="#tokens-de-diseño">Design Tokens</a> &middot;
+  <a href="#componentes">Components</a> &middot;
+  <a href="#implementación">Deploy</a> &middot;
+  <a href="#licencia">License</a>
 </p>
 
 ---
@@ -38,7 +42,7 @@
 
 Elige una plantilla, crea la estructura, construye. Cada plantilla se entrega con pruebas de CI y lista para GitHub Pages.
 
-| Plantilla | Descripción | Páginas |
+| Plantilla | Descripción | Pages |
 |----------|-------------|-------|
 | **default** | Página de inicio de proyecto con encabezado, características y ejemplos de código | 1 |
 | **docs** | Sitio de documentación con navegación en la barra lateral y secciones de contenido | 1 |
@@ -67,7 +71,7 @@ cd site && npm install
 npm run dev
 ```
 
-Esto crea un directorio `site/` con Astro 7 + Tailwind + tema configurado, además de un flujo de trabajo de GitHub Pages. La importación de CSS, la ruta `@source` y la ruta base están preconfiguradas; no se necesita configuración manual. Los usuarios existentes de Astro 5 o 6 pueden seguir utilizándolo (`peerDependencies.astro` es `>=5`).
+Esto crea un directorio `site/` con Astro 7 + Tailwind + tema configurado, además de un flujo de trabajo GitHub Pages. La importación de CSS, la ruta `@source` y la ruta base están preconfiguradas; no se necesita configuración manual. Los usuarios existentes con Astro 5 o 6 pueden seguir usándolo (`peerDependencies.astro` es `>=5`).
 
 ### Edita tu contenido
 
@@ -94,7 +98,7 @@ export const config: SiteConfig = {
 
 ## Fachada
 
-site-theme renderiza la **fachada** "humana" de un repositorio; **front-door** verifica su fachada de **agente/máquina** (el archivo README, `AGENTS.md` y `llms.txt`) que los humanos, los agentes y las herramientas leen primero. Primero verifica: no escribe prosa por ti, sino que demuestra que tu prosa es verdadera y concisa.
+site-theme renderiza la **fachada** "humana" de un repositorio; **front-door** verifica su fachada de **agente/máquina** (el archivo README, `AGENTS.md` y `llms.txt`) que los humanos, los agentes y las herramientas leen primero. Primero verifica: no escribe prosa por ti, sino que demuestra que tu prosa es verdadera y mínima.
 
 ```bash
 npx @mcptoolshop/site-theme front-door verify                  # audit; exits 1 if the gate fails
@@ -116,15 +120,15 @@ const scorecard = verify({ root: process.cwd() });
 if (!scorecard.gate.pass) process.exit(1);
 ```
 
-O permite que un agente lo invoque: `front-door mcp` inicia un servidor MCP sin dependencias que expone `front_door_verify`; el agente recibe la misma tarjeta de puntuación estructurada.
+O permite que un agente lo invoque: `front-door mcp` inicia un servidor MCP sin dependencias que expone `front_door_verify` (solo lectura de forma predeterminada; pasa `--allow-doctests` al inicio del servidor para optar por las pruebas de doctest de JS ejecutables); el agente recibe la misma tarjeta de puntuación estructurada.
 
-Consulta la [referencia de la fachada](docs/front-door.md) para obtener la lista completa de canales y el estándar.
+Consulta la [referencia de la fachada](docs/front-door.md) y la [guía de arquitectura y actualización](ARCHITECTURE.md) para obtener la lista completa de canales, límites y notas de migración `1.x → 2.x`.
 
 ---
 
 ## Tokens de diseño
 
-El tema incluye tokens de diseño semánticos a través de `styles/theme.css`. Los componentes hacen referencia a estos tokens en lugar de a colores codificados, por lo que puedes cambiar el aspecto de todo el tema modificando algunos valores.
+El tema incluye tokens de diseño semánticos a través de `styles/theme.css`. Los componentes hacen referencia a estos tokens en lugar de a colores codificados, por lo que puedes cambiar el aspecto de todo el tema anulando algunos valores.
 
 ### Tokens predeterminados
 
@@ -133,8 +137,9 @@ El tema incluye tokens de diseño semánticos a través de `styles/theme.css`. L
 | `--color-surface` | `#09090b` | Fondo de la página |
 | `--color-surface-raised` | `#18181b` | Elementos elevados, bloques de código |
 | `--color-surface-strong` | `#27272a` | Insignias, fondos resaltados |
-| `--color-edge` | `#27272a` | Bordes primarios |
-| `--color-edge-subtle` | `#18181b` | Bordes de tarjeta/tabla |
+| `--color-edge` | `#27272a` | Bordes decorativos primarios |
+| `--color-edge-subtle` | `#18181b` | Bordes finos de tarjetas/tablas |
+| `--color-edge-interactive` | `#71717a` | Entradas y controles interactivos (`>= 3.0:1` WCAG 1.4.11) |
 | `--color-heading` | `#fafafa` | Encabezados, texto principal |
 | `--color-body` | `#e4e4e7` | Texto del cuerpo/secundario |
 | `--color-muted` | `#d4d4d8` | Texto atenuado |
@@ -146,7 +151,7 @@ El tema incluye tokens de diseño semánticos a través de `styles/theme.css`. L
 
 ### Personalización
 
-Anula cualquier token en el archivo `global.css` de tu sitio agregando un bloque `@theme` después de las importaciones:
+Anula cualquier token en el `global.css` de tu sitio agregando un bloque `@theme` después de las importaciones:
 
 ```css
 @import "tailwindcss";
@@ -192,20 +197,20 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 ---
 ```
 
-El tema incluye 17 componentes de Astro en cinco categorías: diseños de página, secciones de contenido, bloques de marketing, portafolio y documentación.
+El tema incluye 17 componentes de Astro en cinco categorías: estructuras de diseño, secciones de contenido, bloques de marketing, portafolio y documentación.
 
 ### BaseLayout
 
-Diseño de página completo con encabezado fijo (insignia de logotipo, enlaces de navegación, botones de GitHub/paquete) y pie de página. La ranura con nombre `head` es el punto de extensión para etiquetas `<head>` adicionales (imagen OG, JSON-LD, preconexión).
+Estructura de página completa con encabezado fijo (insignia de logotipo, enlaces de navegación, botones GitHub/paquete) y pie de página. La ranura con nombre `head` es el punto de extensión para etiquetas `<head>` adicionales (imagen OG, JSON-LD, preconexión).
 
 | Propiedad | Tipo | Descripción |
 |------|------|-------------|
-| `title` | `string` | Título de la página `<title>` |
+| `title` | `string` | `<title>` de la página |
 | `description` | `string` | Meta descripción |
 | `logoBadge` | `string` | Insignia de 1 a 2 caracteres (por ejemplo, `"RS"`) |
 | `brandName` | `string` | Nombre en el encabezado |
-| `nav` | `{ href, label }[]` | Enlaces de navegación de anclaje (opcional, por defecto `[]`) |
-| `repoUrl` | `string` | URL del repositorio de GitHub |
+| `nav` | `{ href, label }[]` | Enlaces de navegación de anclaje (opcional, el valor predeterminado es `[]`) |
+| `repoUrl` | `string` | URL del repositorio GitHub |
 | `packageUrl?` | `string` | Listado principal del registro (npm, PyPI, crates.io, ...). La etiqueta se deriva del host. |
 | `packageLabel?` | `string` | Anulación opcional de la etiqueta de visualización para `packageUrl` |
 | `npmUrl?` | `string` | Alias obsoleto para `packageUrl` |
@@ -222,9 +227,9 @@ Diseño de página completo con encabezado fijo (insignia de logotipo, enlaces d
 </BaseLayout>
 ```
 
-### Hero
+### Encabezado
 
-Hero degradado con insignia de estado, título, llamadas a la acción y tarjetas de vista previa de código opcionales.
+Encabezado degradado con insignia de estado, título, llamadas a la acción y tarjetas de vista previa de código opcionales.
 
 | Propiedad | Tipo | Descripción |
 |------|------|-------------|
@@ -236,7 +241,7 @@ Hero degradado con insignia de estado, título, llamadas a la acción y tarjetas
 | `secondaryCta` | `{ href, label }` | Botón secundario |
 | `previews` | `{ label, code }[]` | Tarjetas de vista previa de código (opcional) |
 
-### Section
+### Sección
 
 Contenedor de sección con anclaje `id`, título y subtítulo opcional.
 
@@ -250,15 +255,15 @@ Tabla con bordes basada en cuadrícula. Propiedades: `columns: string[]`, `rows:
 
 ### CodeCardGrid
 
-Cuadrícula de 2 columnas de tarjetas de bloques de código oscuros. Propiedades: `cards: { title, code }[]`
+Cuadrícula de 2 columnas de tarjetas de bloques de código oscuros (`code` se escapa de forma predeterminada; establece `rawHtml: true` para HTML limpio). Propiedades: `cards: { title, code, rawHtml? }[]`
 
 ### ApiList
 
-Tarjetas de referencia de API apiladas de ancho completo. Propiedades: `apis: { signature, description }[]`
+Tarjetas de referencia de API apiladas de ancho completo (`signature` se escapa de forma predeterminada; establece `rawSignatureHtml: true` para HTML limpio). Propiedades: `apis: { signature, description, rawSignatureHtml? }[]`
 
 ### FilterBar
 
-Barra de búsqueda y filtrado por etiquetas para cuadrículas de portafolio. Propiedades: `tags: string[]`, `searchable?: boolean`, `searchPlaceholder?: string`
+Barra de búsqueda y filtrado de etiquetas del lado del cliente para cuadrículas de portafolio. Propiedades: `tags: string[]`, `searchable?: boolean`, `searchPlaceholder?: string`
 
 ### PortfolioGrid
 
@@ -268,17 +273,17 @@ Cuadrícula de tarjetas configurable con insignias de estado, agrupación por ca
 
 Diseño de dos columnas con barra lateral plegable y área de contenido principal. Se utiliza en la plantilla **docs**. Propiedades: `sidebar: SidebarGroup[]`, `currentPath: string`
 
-### Sidebar
+### Barra lateral
 
-Lista de navegación agrupada con resaltado de enlaces activos. Propiedades: `groups: SidebarGroup[]`, `currentPath?: string`
+Lista de navegación agrupada con resaltado de enlaces activos. Props: `groups: SidebarGroup[]`, `currentPath?: string`
 
 ### TableOfContents
 
-Navegación por encabezados dentro de la página. Props: `headings?: { text, id, depth }[]`
+Navegación de encabezados dentro de la página. Props: `headings?: { text, id, depth }[]`
 
 ### ContentSection
 
-Bloque de contenido vinculado a un ancla que renderiza HTML a través de `set:html`. Props: `id: string`, `title: string`, `content: string`
+Bloque de contenido vinculado a un ancla que renderiza HTML mediante `set:html`. Props: `id: string`, `title: string`, `content: string`
 
 ### SocialProof
 
@@ -286,15 +291,15 @@ Barra de estadísticas con un encabezado y pares de valor/etiqueta. Props: `head
 
 ### PricingGrid
 
-Tarjetas de precios responsivas con la opción "Popular" resaltada. Props: `tiers?: PricingTier[]`
+Tarjetas de precios responsivas con la categoría "Popular" resaltada. Props: `tiers?: PricingTier[]`
 
 ### TestimonialGrid
 
-Tarjetas de citas de dos columnas con iniciales como alternativa para el avatar. Props: `testimonials?: { quote, author, role, avatarUrl? }[]`
+Tarjetas de citas de dos columnas con iniciales como alternativa para la imagen de perfil. Propiedades: `testimonials?: { quote, author, role, avatarUrl? }[]`
 
 ### CtaBanner
 
-Banner de llamada a la acción de ancho completo con un degradado. Props: `headline: string`, `description?: string`, `cta: { href, label }`
+Banner de llamada a la acción de ancho completo con degradado. Props: `headline: string`, `description?: string`, `cta: { href, label }`
 
 ---
 
@@ -313,13 +318,13 @@ Las secciones se renderizan en el orden en que aparecen en el array.
 
 ---
 
-## Deploy
+## Implementación
 
 La CLI `init` crea `.github/workflows/pages.yml` automáticamente. Para ponerlo en funcionamiento:
 
 1. Suba su repositorio a GitHub
 2. Vaya a su repositorio → **Configuración → Páginas**
-3. En **Compilación y despliegue**, establezca **Origen** en **GitHub Actions**
+3. En **Compilación e implementación**, establezca **Origen** en **Acciones de GitHub**
 4. Realice cualquier cambio en `site/` para activar la primera compilación
 
 Su sitio estará en funcionamiento en `https://<org>.github.io/<repo>/`.
@@ -338,25 +343,25 @@ Su sitio estará en funcionamiento en `https://<org>.github.io/<repo>/`.
 
 ### Props de HTML (set:html)
 
-Varios props de componentes renderizan HTML sin formato a través de la directiva `set:html` de Astro. Si su fuente de datos no es de confianza (contenido generado por el usuario, API externas), **saneé el HTML antes de pasarlo** utilizando una biblioteca como [DOMPurify](https://github.com/cure53/DOMPurify) o [sanitize-html](https://github.com/apostrophecms/sanitize-html).
+Varios props de componentes renderizan HTML sin formato mediante la directiva `set:html` de Astro. Si su fuente de datos no es de confianza (contenido generado por el usuario, API externas), **sane el HTML antes de pasarlo** utilizando una biblioteca como [DOMPurify](https://github.com/cure53/DOMPurify) o [sanitize-html](https://github.com/apostrophecms/sanitize-html).
 
 | Componente | Props que utilizan set:html |
 |-----------|---------------------|
 | BaseLayout | `footerText` |
-| Hero | `badge`, `description` |
-| CodeCardGrid | `cards[].code` |
-| ApiList | `apis[].signature`, `apis[].description` |
+| Encabezado | `badge`, `description` |
+| CodeCardGrid | `cards[].code` (solo cuando `rawHtml: true`; escapado por defecto) |
+| ApiList | `apis[].description` (`apis[].signature` solo cuando `rawSignatureHtml: true`; escapado por defecto) |
 | ContentSection | `content` |
 
 Consulte [SECURITY.md](SECURITY.md) para informar sobre vulnerabilidades.
 
-## Scorecard
+## Evaluación
 
 | Categoría | Puntuación |
 |----------|-------|
 | A. Seguridad | 10 |
 | B. Manejo de errores | 10 |
-| C. Documentación para operadores | 10 |
+| C. Documentación del operador | 10 |
 | D. Buenas prácticas de envío | 10 |
 | E. Identidad (suave) | 10 |
 | **Overall** | **50/50** |

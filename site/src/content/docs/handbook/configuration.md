@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-All page content lives in a single `site-config.ts` file. The theme renders your site from this configuration object. The shape of the config depends on which template you are using.
+All landing-page content (`default`, `tool`, `docs`, `product`, `portfolio`) lives in `site/src/site-config.ts`. The theme renders your site from this typed configuration object. (The multi-page **app** template scaffolds a 31-page SaaS dashboard rooted at `site/src/data/mock.ts` and `site/src/lib/config.ts`.)
 
 ## DefaultSiteConfig
 
@@ -63,8 +63,8 @@ The `sections` array accepts objects with a `kind` field that determines which c
 |---------------|---------------|-----------------------------------------------|
 | `features`    | FeatureGrid   | `features: { title, desc }[]`                 |
 | `data-table`  | DataTable     | `columns: string[]`, `rows: string[][]`       |
-| `code-cards`  | CodeCardGrid  | `cards: { title, code }[]`                    |
-| `api`         | ApiList       | `apis: { signature, description }[]`          |
+| `code-cards`  | CodeCardGrid  | `cards: { title, code, rawHtml?: boolean }[]` (escaped text by default) |
+| `api`         | ApiList       | `apis: { signature, description, rawSignatureHtml?: boolean }[]` (signature escaped by default) |
 
 #### Common section fields
 
@@ -239,6 +239,50 @@ export const config: PortfolioSiteConfig = {
 | `ctaBanner`         | `CtaBannerDef`    | no       | Optional bottom CTA banner                       |
 
 See the [Components](/site-theme/handbook/components/#portfoliogrid) page for the full `PortfolioItem` shape.
+
+---
+
+## ToolSiteConfig
+
+Used by the **tool** template. Purpose-built for CLI binaries, MCP servers, and npm/PyPI/Cargo packages: hero, three-step quickstart, flat or grouped commands, end-to-end workflow, verification proof, and integration snippets.
+
+```typescript
+import type { ToolSiteConfig } from '@mcptoolshop/site-theme/types/tool-config';
+
+export const config: ToolSiteConfig = {
+  template: 'tool',
+  title: '@mcptoolshop/my-tool',
+  description: 'Fast, deterministic CLI and MCP server.',
+  logoBadge: 'MT',
+  brandName: 'my-tool',
+  repoUrl: 'https://github.com/mcp-tool-shop-org/my-tool',
+  packageUrl: 'https://www.npmjs.com/package/@mcptoolshop/my-tool',
+  footerText: 'MIT Licensed',
+  hero: { /* ... */ },
+  quickstart: [
+    { title: '1. Install', code: 'npm install -g @mcptoolshop/my-tool' },
+    { title: '2. Run', code: 'my-tool verify --out .' },
+    { title: '3. Inspect', code: 'my-tool verify --json' },
+  ],
+  commands: [
+    { name: 'verify', description: 'Run all verification checks.', usage: 'my-tool verify [options] <dir>' },
+  ],
+  proof: { tests: '249 passing', ci: 'GitHub Actions (Node 22)', version: 'v2.3.0' },
+};
+```
+
+### Tool-specific fields
+
+| Field           | Type                                         | Required | Description                                        |
+|-----------------|----------------------------------------------|----------|----------------------------------------------------|
+| `template`      | `'tool'`                                     | yes      | Template discriminant                              |
+| `hero`          | `HeroDef`                                    | yes      | Hero section                                       |
+| `quickstart`    | `{ title, code, rawHtml? }[]`                | yes      | 3-step install / run / verify cards                |
+| `commands`      | `ToolCommand[]`                              | no       | Flat command list (`name`, `description`, `usage?`)|
+| `commandGroups` | `ToolCommandGroup[]`                         | no       | Commands grouped by job-to-be-done                 |
+| `workflow`      | `{ title, description?, steps[] }`           | no       | Realistic end-to-end workflow steps                |
+| `proof`         | `{ tests?, ci?, dogfood?, version? }`        | no       | Verification & CI proof badges/stats               |
+| `integration`   | `{ title?, subtitle?, cards[] }`             | no       | npm, MCP config, or CI integration snippets        |
 
 ---
 

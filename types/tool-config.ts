@@ -39,7 +39,7 @@ export interface ToolSiteConfig extends PackageLinkFields {
   hero: HeroDef;
 
   /** 3-step quickstart: install, run, verify */
-  quickstart: { title: string; code: string }[];
+  quickstart: { title: string; code: string; rawHtml?: boolean }[];
 
   /** Flat command list (use when commands don't need grouping) */
   commands?: ToolCommand[];
@@ -51,7 +51,7 @@ export interface ToolSiteConfig extends PackageLinkFields {
   workflow?: {
     title: string;
     description?: string;
-    steps: { title: string; code: string }[];
+    steps: { title: string; code: string; rawHtml?: boolean }[];
   };
 
   /** Test, CI, and dogfood proof */
@@ -61,6 +61,6 @@ export interface ToolSiteConfig extends PackageLinkFields {
   integration?: {
     title?: string;
     subtitle?: string;
-    cards: { title: string; code: string }[];
+    cards: { title: string; code: string; rawHtml?: boolean }[];
   };
 }

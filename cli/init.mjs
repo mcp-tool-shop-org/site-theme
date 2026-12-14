@@ -699,32 +699,36 @@ function isDirectExecution() {
   }
 }
 
-if (isDirectExecution()) {
-  if (process.argv[2] === 'front-door') {
+export async function runCli(argv = process.argv) {
+  if (argv[2] === 'front-door') {
     // Delegate the front-door verifier (its own arg surface; astro-free module).
     const { main } = await import('./front-door/index.mjs');
-    main(process.argv.slice(3));
-  } else {
-    const { command, flags } = parseArgs(process.argv);
-
-    switch (command) {
-      case 'init':
-        runInit(flags);
-        break;
-      case 'list-templates':
-        runListTemplates(flags);
-        break;
-      case 'help':
-        runHelp();
-        break;
-      case 'version':
-        runVersion();
-        break;
-      case 'handbook':
-        runHandbook(flags);
-        break;
-      default:
-        die(`Unknown command: "${command}". Use "init", "handbook", "front-door", or "list-templates".`);
-    }
+    main(argv.slice(3));
+    return;
   }
+  const { command, flags } = parseArgs(argv);
+
+  switch (command) {
+    case 'init':
+      runInit(flags);
+      break;
+    case 'list-templates':
+      runListTemplates(flags);
+      break;
+    case 'help':
+      runHelp();
+      break;
+    case 'version':
+      runVersion();
+      break;
+    case 'handbook':
+      runHandbook(flags);
+      break;
+    default:
+      die(`Unknown command: "${command}". Use "init", "handbook", "front-door", or "list-templates".`);
+  }
+}
+
+if (isDirectExecution()) {
+  await runCli(process.argv);
 }

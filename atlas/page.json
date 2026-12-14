@@ -53,6 +53,16 @@
       "partLabel": "cli"
     },
     {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
+    },
+    {
       "doors": 2,
       "importedBy": [],
       "importedByTests": [],
@@ -63,36 +73,332 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 11,
       "assigned": 0,
-      "changed": 3,
+      "changed": 48,
       "moved": 0,
-      "parts": 3,
+      "parts": 11,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "tests now imports the site.",
+        "subjects": [
+          "tests",
+          "site"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages's push trigger now also names `components/**`, `layouts/**`, `styles/**` and `types/**`.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts when a tag matching `v*` is pushed.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release no longer starts when a release is published.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "AGENTS.md is now also read by tests/fuzz.test.js.",
+        "subjects": [
+          "AGENTS.md",
+          "tests/fuzz.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now also read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.md is now also read by tests/fuzz.test.js.",
+        "subjects": [
+          "README.md",
+          "tests/fuzz.test.js"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 9 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "sequence",
+        "sentence": "cli/init.mjs now starts at `runCli`; it started at `die`.",
+        "subjects": [
+          "cli/init.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 3 files changed content.",
+        "sentence": "11 files added and 48 changed content, across 11 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f7d102fd178586462cecb4f499acfc34f0999247",
-      "generatedAt": "2026-11-12T00:47:32.103Z"
+      "commit": "9684a4b1976d8714d87d77381d0c0cca861af815",
+      "generatedAt": "2026-12-05T18:22:34.396Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9684a4b1976d8714d87d77381d0c0cca861af815",
+  "commit": "e7adfab37e5df4e040cbfb6400929ba8ab0478c5",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (51 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 6 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; CI, Release and @mcptoolshop/site-theme each reach 5 parts, and CI is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
+    {
+      "checks": [
+        "types/"
+      ],
+      "checksCount": 1,
+      "checksMore": 0,
+      "file": ".github/workflows/ci.yml",
+      "id": ".github/workflows/ci.yml",
+      "landings": [],
+      "name": "CI",
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "cli",
+          "depth": 0,
+          "files": 25
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "types",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "lib",
+          "depth": 1,
+          "files": 1
+        },
+        {
+          "boundary": "site",
+          "depth": 1,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "cli/init.mjs",
+        "tests/"
+      ],
+      "runsCount": 2,
+      "runsMore": 0,
+      "sends": [
+        "uploads coverage to Codecov"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a push to main touching 12 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [
+        "types/"
+      ],
+      "checksCount": 1,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Release",
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "cli",
+          "depth": 0,
+          "files": 25
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 29
+        },
+        {
+          "boundary": "types",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "lib",
+          "depth": 1,
+          "files": 1
+        },
+        {
+          "boundary": "site",
+          "depth": 1,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "cli/init.mjs",
+        "tests/"
+      ],
+      "runsCount": 2,
+      "runsMore": 0,
+      "sends": [
+        "uploads dist-tarballs/* and files named at run time to the release",
+        "publishes to npm and creates a GitHub release (on a run by hand, only with dry_run false)"
+      ],
+      "stages": [],
+      "triggers": [
+        "when a tag matching `v*` is pushed",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/pages.yml",
+      "id": ".github/workflows/pages.yml",
+      "landings": [],
+      "name": "Deploy site to GitHub Pages",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        },
+        {
+          "boundary": "components",
+          "depth": 1,
+          "files": 7
+        },
+        {
+          "boundary": "types",
+          "depth": 1,
+          "files": 5
+        },
+        {
+          "boundary": "lib",
+          "depth": 2,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "site/astro.config.mjs",
+        "site/src/"
+      ],
+      "runsCount": 2,
+      "runsMore": 0,
+      "sends": [
+        "deploys the site"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a push to main touching 6 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/dogfood.yml",
+      "held": [
+        {
+          "checks": [],
+          "checksMore": 0,
+          "lead": "on main",
+          "runs": [
+            "cli/init.mjs"
+          ],
+          "runsMore": 0,
+          "when": "on main"
+        }
+      ],
+      "id": ".github/workflows/dogfood.yml",
+      "landings": [],
+      "name": "Dogfood",
+      "programs": [
+        "git"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "cli",
+          "depth": 0,
+          "files": 25
+        }
+      ],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "sends a dispatch to dogfood-lab/testing-os on main"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a push to main touching 4 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`47 16 * * 5`), Friday at 16:47 UTC",
+        "or by hand"
+      ]
+    },
     {
       "checks": [],
       "checksCount": 0,
@@ -163,194 +469,6 @@
       "triggers": []
     },
     {
-      "checks": [
-        "types/"
-      ],
-      "checksCount": 1,
-      "checksMore": 0,
-      "file": ".github/workflows/ci.yml",
-      "id": ".github/workflows/ci.yml",
-      "landings": [],
-      "name": "CI",
-      "programs": [
-        "git"
-      ],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "cli",
-          "depth": 0,
-          "files": 25
-        },
-        {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 27
-        },
-        {
-          "boundary": "types",
-          "depth": 0,
-          "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 1,
-          "files": 1
-        }
-      ],
-      "runs": [
-        "cli/init.mjs",
-        "tests/"
-      ],
-      "runsCount": 2,
-      "runsMore": 0,
-      "sends": [
-        "uploads coverage to Codecov"
-      ],
-      "stages": [],
-      "triggers": [
-        "on a pull request to main",
-        "on a push to main touching 12 paths",
-        "or by hand"
-      ]
-    },
-    {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "file": ".github/workflows/pages.yml",
-      "id": ".github/workflows/pages.yml",
-      "landings": [],
-      "name": "Deploy site to GitHub Pages",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "site",
-          "depth": 0,
-          "files": 5
-        },
-        {
-          "boundary": "components",
-          "depth": 1,
-          "files": 7
-        },
-        {
-          "boundary": "types",
-          "depth": 1,
-          "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 2,
-          "files": 1
-        }
-      ],
-      "runs": [
-        "site/astro.config.mjs",
-        "site/src/"
-      ],
-      "runsCount": 2,
-      "runsMore": 0,
-      "sends": [
-        "deploys the site"
-      ],
-      "stages": [],
-      "triggers": [
-        "on a push to main touching 2 paths",
-        "or by hand"
-      ]
-    },
-    {
-      "checks": [
-        "types/"
-      ],
-      "checksCount": 1,
-      "checksMore": 0,
-      "file": ".github/workflows/release.yml",
-      "id": ".github/workflows/release.yml",
-      "landings": [],
-      "name": "Release",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 27
-        },
-        {
-          "boundary": "types",
-          "depth": 0,
-          "files": 5
-        },
-        {
-          "boundary": "cli",
-          "depth": 1,
-          "files": 24
-        },
-        {
-          "boundary": "lib",
-          "depth": 1,
-          "files": 1
-        }
-      ],
-      "runs": [
-        "tests/"
-      ],
-      "runsCount": 1,
-      "runsMore": 0,
-      "sends": [
-        "publishes to npm"
-      ],
-      "stages": [],
-      "triggers": [
-        "when a release is published",
-        "or by hand"
-      ]
-    },
-    {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "file": ".github/workflows/dogfood.yml",
-      "held": [
-        {
-          "checks": [],
-          "checksMore": 0,
-          "lead": "on main",
-          "runs": [
-            "cli/init.mjs"
-          ],
-          "runsMore": 0,
-          "when": "on main"
-        }
-      ],
-      "id": ".github/workflows/dogfood.yml",
-      "landings": [],
-      "name": "Dogfood",
-      "programs": [
-        "git"
-      ],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "cli",
-          "depth": 0,
-          "files": 25
-        }
-      ],
-      "runs": [],
-      "runsCount": 0,
-      "runsMore": 0,
-      "sends": [
-        "sends a dispatch to dogfood-lab/testing-os on main"
-      ],
-      "stages": [],
-      "triggers": [
-        "on a push to main touching 4 paths",
-        "or by hand"
-      ]
-    },
-    {
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
@@ -390,6 +508,16 @@
       "to": "lib"
     },
     {
+      "from": "site",
+      "fromTests": false,
+      "to": "components"
+    },
+    {
+      "from": "site",
+      "fromTests": false,
+      "to": "types"
+    },
+    {
       "from": "tests",
       "fromTests": true,
       "to": "cli"
@@ -398,11 +526,16 @@
       "from": "tests",
       "fromTests": true,
       "to": "lib"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "site"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:22:34.396Z",
+  "generatedAt": "2026-12-14T02:52:00.253Z",
   "limits": [
     "5 writes and 2 reads use paths built at run time and are not named here.",
     "12 writes and 44 reads go to the directory the command is run in, not to this repository.",
@@ -410,10 +543,10 @@
     "6 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
     "5 reads go to the directory the command is run in or a temporary directory, not to this repository.",
     "2 writes and 2 reads go to a path their caller passes, not to this repository.",
-    "7 commands are built at run time and not followed, 2 of them in tests.",
+    "8 commands are built at run time and not followed, 3 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
-  "mainDoor": "package.json#@mcptoolshop/site-theme",
+  "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
     ".claude": ".claude",
     ".github": ".github",
@@ -433,151 +566,7 @@
   "parts": 14,
   "readers": [],
   "repo": "mcp-tool-shop-org/site-theme",
-  "sequences": [
-    {
-      "entry": "main",
-      "file": "cli/front-door/index.mjs",
-      "inner": [
-        {
-          "file": "cli/front-door/verify.mjs",
-          "name": "verify",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`verify`",
-          "steps": [
-            {
-              "name": "finding",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`finding`"
-            },
-            {
-              "name": "checkReferences",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`checkReferences`"
-            },
-            {
-              "name": "checkMinimality",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`checkMinimality`"
-            },
-            {
-              "name": "checkDoctest",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`checkDoctest`"
-            },
-            {
-              "name": "checkAttestation",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`checkAttestation`"
-            },
-            {
-              "name": "checkGherkin",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`checkGherkin`"
-            },
-            {
-              "name": "buildScorecard",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`buildScorecard`"
-            }
-          ]
-        },
-        {
-          "file": "cli/front-door/ablation/index.mjs",
-          "name": "runAblationCli",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`runAblationCli`",
-          "steps": [
-            {
-              "name": "syntheticCorpus",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`syntheticCorpus`"
-            },
-            {
-              "name": "definePin",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`definePin`"
-            },
-            {
-              "name": "makeNodeExecutor",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`makeNodeExecutor`"
-            },
-            {
-              "name": "runAblation",
-              "part": "cli",
-              "partLabel": "cli",
-              "phrase": "`runAblation`"
-            }
-          ]
-        }
-      ],
-      "part": "cli",
-      "partLabel": "cli",
-      "phrase": "`main`",
-      "steps": [
-        {
-          "name": "verify",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`verify`"
-        },
-        {
-          "name": "renderJson",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`renderJson`"
-        },
-        {
-          "name": "renderHuman",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`renderHuman`"
-        },
-        {
-          "name": "generate",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`generate`"
-        },
-        {
-          "name": "renderStandard",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`renderStandard`"
-        },
-        {
-          "name": "runEval",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`runEval`"
-        },
-        {
-          "name": "runAblationCli",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`runAblationCli`"
-        },
-        {
-          "name": "startServer",
-          "part": "cli",
-          "partLabel": "cli",
-          "phrase": "`startServer`"
-        }
-      ]
-    }
-  ],
+  "sequences": [],
   "startBeside": [
     {
       "files": [
@@ -613,11 +602,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 27,
+  "testFiles": 29,
   "testedBy": {
-    "cli": 20,
-    "lib": 1,
-    "types": 0
+    "cli": 22,
+    "lib": 2,
+    "types": 1
   },
   "testedCodeParts": 3,
   "unnamedWrites": 5,
@@ -628,13 +617,7 @@
   "unreadCodeUses": "styles holds only CSS files, which this map does not read, so what uses it cannot be seen.",
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [
-    {
-      "part": "types",
-      "partLabel": "types",
-      "testedBy": 0
-    }
-  ],
+  "untested": [],
   "untestedNote": [
     "styles holds only CSS files, which this map does not read, so whether a test touches it cannot be seen."
   ],

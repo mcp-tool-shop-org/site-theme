@@ -19,33 +19,37 @@
   <a href="https://www.npmjs.com/package/@mcptoolshop/site-theme"><img src="https://img.shields.io/npm/v/@mcptoolshop/site-theme" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/templates-default_·_docs_·_product_·_portfolio_·_app_·_tool-34d399" alt="Templates: default · docs · product · portfolio · app · tool" />
   <a href="https://mcp-tool-shop-org.github.io/site-theme/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/site-theme"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/site-theme/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17788"><img src="https://www.bestpractices.dev/projects/17788/badge" alt="OpenSSF Best Practices" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License" /></a>
 </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/site-theme)](https://m8ven.ai/mcp/mcp-tool-shop-org/site-theme?s=readme)
+
 <p align="center">
-  <a href="#templates">Templates</a> &middot;
-  <a href="#quick-start">Quick Start</a> &middot;
-  <a href="#front-door">Front Door</a> &middot;
-  <a href="#design-tokens">Design Tokens</a> &middot;
-  <a href="#components">Components</a> &middot;
-  <a href="#deploy">Deploy</a> &middot;
-  <a href="#license">License</a>
+  <a href="#模板">Templates</a> &middot;
+  <a href="#快速入门">Quick Start</a> &middot;
+  <a href="#前端门户">Front Door</a> &middot;
+  <a href="#设计令牌">Design Tokens</a> &middot;
+  <a href="#组件">Components</a> &middot;
+  <a href="#部署">Deploy</a> &middot;
+  <a href="#许可证">License</a>
 </p>
 
 ---
 
 ## 模板
 
-选择一个模板，搭建框架，开始构建。每个模板都经过 CI 测试，并可以直接用于 GitHub Pages。
+选择一个模板，搭建框架，然后构建。每个模板都经过 CI 测试，并已准备好用于 GitHub Pages。
 
-| 模板 | 描述 | 页面 |
+| 模板 | 描述 | Pages |
 |----------|-------------|-------|
 | **default** | 带有醒目标题、特色内容和代码示例的项目着陆页 | 1 |
 | **docs** | 带有侧边栏导航和内容区域的文档站点 | 1 |
-| **product** | 带有定价、用户评价和行动号召的营销着陆页 | 1 |
+| **product** | 带有定价、推荐和行动号召的营销着陆页 | 1 |
 | **portfolio** | 用于工具、项目或任何集合的可筛选目录网格 | 1 |
 | **app** | 具有 RBAC、功能标志和工作区路由的多租户 SaaS 仪表板 | 31 |
-| **tool** | 带有命令、工作流程和证明的 CLI / MCP / npm 包着陆页 | 1 |
+| **tool** | CLI / MCP / npm 包着陆页，包含命令、工作流程和证明 | 1 |
 
 ```bash
 npx @mcptoolshop/site-theme list-templates            # see all options
@@ -67,7 +71,7 @@ cd site && npm install
 npm run dev
 ```
 
-这将创建一个 `site/` 目录，其中包含 Astro 7 + Tailwind + 主题，以及一个 GitHub Pages 工作流程。CSS 导入、`@source` 路径和基本路径都已预配置——无需手动设置。现有用户在使用 Astro 5 或 6 时，其功能将继续可用（`peerDependencies.astro` 等于 `>=5`）。
+这将创建一个 `site/` 目录，其中包含 Astro 7 + Tailwind + 主题，以及一个 GitHub Pages 工作流程。CSS 导入、`@source` 路径和基本路径都已预配置——无需手动设置。现有用户在使用 Astro 5 或 6 时，其项目仍然可以正常工作（`peerDependencies.astro` 等于 `>=5`）。
 
 ### 编辑您的内容
 
@@ -94,7 +98,7 @@ export const config: SiteConfig = {
 
 ## 前端门户
 
-site-theme 渲染仓库的**人类**可见的前端门户；**front-door** 验证其**代理/机器**前端门户——即 README、`AGENTS.md` 和 `llms.txt`，这是人类、代理和工具首先读取的内容。它采用“先验证”的原则：它不会为您编写散文，而是证明您的散文是真实且简洁的。
+site-theme 渲染仓库的**人类**可见的前端门户；**front-door** 验证其**代理/机器**前端门户——即 README、`AGENTS.md` 和 `llms.txt`，这是人类、代理和工具首先读取的内容。它采用“先验证”的原则：它不会为您编写散文，而是证明您的散文是真实且精简的。
 
 ```bash
 npx @mcptoolshop/site-theme front-door verify                  # audit; exits 1 if the gate fails
@@ -105,7 +109,7 @@ npx @mcptoolshop/site-theme front-door eval                    # the verifier's 
 npx @mcptoolshop/site-theme front-door mcp                     # start the MCP server (agents call verify)
 ```
 
-它将每个已记录的声明路由到可以支持该声明的证据——无效的路径/脚本/链接、AGENTS.md↔README 重复、状态徽章不可信、示例导入与实际 `exports` 的对比（并且，通过 `--run-doctests`，确保示例可以实际编译和运行）、来源声明与实际证明的对比，以及冗余（`AGENTS.md` 的长度/可读性/指令预算）。结果按风险级别排序，分为四个类别：已验证/已驳斥/缺失/无法验证。
+它将每个已记录的声明路由到可以支持该声明的证据——无效的路径/脚本/链接、AGENTS.md↔README 重复、状态徽章不可信、示例导入与实际 `exports` 的对比（以及，通过 `--run-doctests`，确保示例确实可以编译和运行）、来源声明与实际证明的对比，以及冗余（长度/可读性/指令预算，用于 `AGENTS.md`）。结果按风险级别排序，分为四个类别：已验证/已驳斥/缺失/无法验证。
 
 以编程方式使用它（shipcheck 使用此功能）：
 
@@ -116,9 +120,9 @@ const scorecard = verify({ root: process.cwd() });
 if (!scorecard.gate.pass) process.exit(1);
 ```
 
-或者让代理调用它：`front-door mcp` 启动一个零依赖的 MCP 服务器（stdio），公开 `front_door_verify`——代理接收相同的结构化评分。
+或者让代理调用它：`front-door mcp` 启动一个零依赖的 MCP 服务器（通过标准输入/输出），公开 `front_door_verify`（默认情况下为只读；在服务器启动时传递 `--allow-doctests` 以选择执行 JavaScript 文档测试），代理接收相同的结构化评分卡。
 
-请参阅 [前端门户参考](docs/front-door.md)，了解完整的通道列表和标准。
+请参阅[前端门户参考](docs/front-door.md)和[架构与升级指南](ARCHITECTURE.md)，以获取完整的通道列表、边界和 `1.x → 2.x` 迁移说明。
 
 ---
 
@@ -133,8 +137,9 @@ if (!scorecard.gate.pass) process.exit(1);
 | `--color-surface` | `#09090b` | 页面背景 |
 | `--color-surface-raised` | `#18181b` | 高亮元素、代码块 |
 | `--color-surface-strong` | `#27272a` | 徽章、强调背景 |
-| `--color-edge` | `#27272a` | 主要边框 |
-| `--color-edge-subtle` | `#18181b` | 卡片/表格边框 |
+| `--color-edge` | `#27272a` | 主要装饰边框 |
+| `--color-edge-subtle` | `#18181b` | 卡片/表格细线边框 |
+| `--color-edge-interactive` | `#71717a` | 交互式输入和控件（`>= 3.0:1` WCAG 1.4.11） |
 | `--color-heading` | `#fafafa` | 标题、主要文本 |
 | `--color-body` | `#e4e4e7` | 正文/辅助文本 |
 | `--color-muted` | `#d4d4d8` | 柔和的文本 |
@@ -146,7 +151,7 @@ if (!scorecard.gate.pass) process.exit(1);
 
 ### 自定义
 
-通过在您的站点 `global.css` 中添加 `@theme` 块来覆盖任何令牌：
+通过在站点的 `global.css` 中添加一个 `@theme` 块来覆盖任何令牌：
 
 ```css
 @import "tailwindcss";
@@ -196,18 +201,18 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### BaseLayout
 
-带有固定标题（徽标徽章、导航链接、GitHub/包按钮）和页脚的完整页面框架。命名插槽 `head` 是用于附加额外 `<head>` 标签（OG 图像、JSON-LD、preconnect）的扩展点。
+带有固定页眉（徽标徽章、导航链接、GitHub/包按钮）和页脚的完整页面框架。命名的插槽 `head` 是用于附加额外 `<head>` 标签（OG 图像、JSON-LD、preconnect）的扩展点。
 
 | 属性 | 类型 | 描述 |
 |------|------|-------------|
 | `title` | `string` | 页面 `<title>` |
 | `description` | `string` | 元描述 |
-| `logoBadge` | `string` | 1-2 个字符的徽章（例如 `"RS"`） |
-| `brandName` | `string` | 标题中的名称 |
+| `logoBadge` | `string` | 1-2 个字符的徽章（例如，`"RS"`） |
+| `brandName` | `string` | 页眉中的名称 |
 | `nav` | `{ href, label }[]` | 锚导航链接（可选，默认为 `[]`） |
 | `repoUrl` | `string` | GitHub 仓库 URL |
 | `packageUrl?` | `string` | 主要的注册表列表（npm、PyPI、crates.io 等）。标签是从主机派生的。 |
-| `packageLabel?` | `string` | 可选的 `packageUrl` 显示标签覆盖 |
+| `packageLabel?` | `string` | 可选的显示标签覆盖，用于 `packageUrl` |
 | `npmUrl?` | `string` | `packageUrl` 的已弃用别名 |
 | `footerText` | `string` | 页脚文本（允许 HTML） |
 
@@ -222,7 +227,7 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 </BaseLayout>
 ```
 
-### Hero
+### 醒目标题
 
 带有状态徽章、标题、行动号召和可选代码预览卡片的渐变醒目标题。
 
@@ -236,7 +241,7 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | `secondaryCta` | `{ href, label }` | 次要按钮 |
 | `previews` | `{ label, code }[]` | 代码预览卡片（可选） |
 
-### Section
+### 区域
 
 带有锚 `id`、标题和可选副标题的区域包装器。
 
@@ -250,11 +255,11 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### CodeCardGrid
 
-2 列深色代码块卡片网格。属性：`cards: { title, code }[]`
+2 列深色代码块卡片网格（`code` 默认情况下会被转义；设置为 `rawHtml: true` 以获取经过清理的 HTML）。属性：`cards: { title, code, rawHtml? }[]`
 
 ### ApiList
 
-全宽堆叠的 API 参考卡片。属性：`apis: { signature, description }[]`
+全宽堆叠的 API 参考卡片（`signature` 默认情况下会被转义；设置为 `rawSignatureHtml: true` 以获取经过清理的 HTML）。属性：`apis: { signature, description, rawSignatureHtml? }[]`
 
 ### FilterBar
 
@@ -262,39 +267,39 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 ### PortfolioGrid
 
-可配置的卡片网格，带有状态徽章、类别分组以及图像/徽章回退。属性：`items: PortfolioItem[]`、`columns?: 2 | 3 | 4`、`groupByCategory?: boolean`
+可配置的卡片网格，带有状态徽章、类别分组和图像/徽章回退。属性：`items: PortfolioItem[]`、`columns?: 2 | 3 | 4`、`groupByCategory?: boolean`
 
 ### DocLayout
 
 带有可折叠侧边栏和主要内容区域的两栏布局。由 **docs** 模板使用。属性：`sidebar: SidebarGroup[]`、`currentPath: string`
 
-### Sidebar
+### 侧边栏
 
-带有活动链接高亮的组导航列表。属性：`groups: SidebarGroup[]`、`currentPath?: string`
+带有活动链接高亮的分组导航列表。属性：`groups: SidebarGroup[]`、`currentPath?: string`
 
 ### TableOfContents
 
 页面内标题导航。属性：`headings?: { text, id, depth }[]`
 
-### 内容区块
+### ContentSection
 
-通过 `set:html` 渲染 HTML 的锚链接内容区块。属性：`id: string`、`title: string`、`content: string`
+通过 `set:html` 渲染 HTML 的锚链接内容块。属性：`id: string`、`title: string`、`content: string`
 
-### 社交证明
+### SocialProof
 
 带有标题和值/标签对的统计栏。属性：`headline?: string`、`stats?: { value, label }[]`
 
-### 定价网格
+### PricingGrid
 
 带有突出显示的“热门”层级的响应式定价层级卡。属性：`tiers?: PricingTier[]`
 
-### 推荐语网格
+### TestimonialGrid
 
-带有头像回退初始字母的两列引用卡。属性：`testimonials?: { quote, author, role, avatarUrl? }[]`
+带有头像回退首字母的双列引用卡。属性：`testimonials?: { quote, author, role, avatarUrl? }[]`
 
-### 行动号召横幅
+### CtaBanner
 
-全宽渐变行动号召横幅。属性：`headline: string`、`description?: string`、`cta: { href, label }`
+全宽渐变号召性行动横幅。属性：`headline: string`、`description?: string`、`cta: { href, label }`
 
 ---
 
@@ -320,19 +325,19 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 1. 将您的仓库推送到 GitHub
 2. 转到您的仓库 → **设置 → 页面**
 3. 在“构建和部署”下，将“来源”设置为“GitHub Actions”
-4. 推送任何更改到 `site/`，以触发第一次构建
+4. 推送任何更改到 `site/` 以触发第一次构建
 
 您的网站将在 `https://<org>.github.io/<repo>/` 上线。
 
 ---
 
-## 安全性和数据范围
+## 安全与数据范围
 
 | 方面 | 详情 |
 |--------|--------|
 | **Data touched** | 主题：Astro 组件、CSS 令牌、构建时的站点配置。前端：README / AGENTS.md / llms.txt / CLAUDE.md（位于磁盘上）。 |
 | **Data NOT touched** | 没有用户帐户，没有运行时站点状态，没有分析，没有第三方 API |
-| **Permissions** | 读取：项目源代码。写入：`init` 在 cwd（或 `--out`）中写入 `site/`。除非 `--run-doctests`，否则验证是只读的。 |
+| **Permissions** | 读取：项目源代码。写入：`init` 在 cwd（或 `--out`）中写入 `site/`。验证是只读的，除非 `--run-doctests`。 |
 | **Network** | 默认情况下禁用。MCP 是 stdio。`--run-doctests` 是可选的子进程执行；它不会安装软件包或打开网络。 |
 | **Telemetry** | 不收集或发送任何数据 |
 
@@ -343,10 +348,10 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 | 组件 | 使用 set:html 的属性 |
 |-----------|---------------------|
 | BaseLayout | `footerText` |
-| Hero | `badge`, `description` |
-| CodeCardGrid | `cards[].code` |
-| ApiList | `apis[].signature`, `apis[].description` |
-| 内容区块 | `content` |
+| 醒目标题 | `badge`, `description` |
+| CodeCardGrid | `cards[].code`（仅当 `rawHtml: true` 时；默认情况下已转义） |
+| ApiList | `apis[].description`（仅当 `rawSignatureHtml: true` 时 `apis[].signature`；默认情况下已转义） |
+| ContentSection | `content` |
 
 有关漏洞报告，请参阅 [SECURITY.md](SECURITY.md)。
 
@@ -354,7 +359,7 @@ import FilterBar from '@mcptoolshop/site-theme/components/FilterBar.astro';
 
 | 类别 | 分数 |
 |----------|-------|
-| A. 安全性 | 10 |
+| A. 安全 | 10 |
 | B. 错误处理 | 10 |
 | C. 操作文档 | 10 |
 | D. 发布规范 | 10 |

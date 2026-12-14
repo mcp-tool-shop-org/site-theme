@@ -1,9 +1,10 @@
 import { spawnSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { handleRequest, TOOLS } from '../../cli/front-door/mcp.mjs';
+import { buildTools, handleRequest, startServer, TOOLS } from '../../cli/front-door/mcp.mjs';
 
 const CLI = join(import.meta.dirname, '..', '..', 'cli', 'init.mjs');
 
@@ -84,29 +85,56 @@ describe('front-door MCP — handleRequest', () => {
     }
   });
 
-  it('hints are behavior-accurate per tool (anti-false-read-only)', () => {
-    const r = handleRequest({ jsonrpc: '2.0', id: 43, method: 'tools/list' });
-    const byName = Object.fromEntries(r.result.tools.map((t) => [t.name, t.annotations]));
+  it('hints are behavior-accurate per tool (read-only default vs --allow-doctests)', () => {
+    const rDefault = handleRequest({ jsonrpc: '2.0', id: 43, method: 'tools/list' });
+    const byNameDefault = Object.fromEntries(rDefault.result.tools.map((t) => [t.name, t.annotations]));
 
-    // verify runs doctests in child processes + writes/unlinks temp files when
-    // runDoctests is set -> NOT read-only. It never mutates repo data (so not
-    // destructive), is deterministic (idempotent), and never hits the network
-    // or installs (closed world).
-    expect(byName.front_door_verify).toMatchObject({
-      readOnlyHint: false,
-      destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false,
-    });
-
-    // standard is a pure render of a static in-memory string -> fully read-only,
-    // non-destructive, idempotent, closed world.
-    expect(byName.front_door_standard).toMatchObject({
+    // Default MCP mode hard-disables runDoctests -> genuinely 100% read-only.
+    expect(byNameDefault.front_door_verify).toMatchObject({
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: false,
     });
+    expect(byNameDefault.front_door_standard).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+
+    // When started with --allow-doctests, child-process doctests are permitted -> readOnlyHint: false.
+    const rOptIn = handleRequest({ jsonrpc: '2.0', id: 44, method: 'tools/list' }, { allowDoctests: true });
+    const byNameOptIn = Object.fromEntries(rOptIn.result.tools.map((t) => [t.name, t.annotations]));
+    expect(byNameOptIn.front_door_verify.readOnlyHint).toBe(false);
+    expect(buildTools({ allowDoctests: true })[0].annotations.readOnlyHint).toBe(false);
+  });
+
+  it('rejects runDoctests: true by default and allows it only when allowDoctests: true', () => {
+    const dir = makeRepo(CLEAN);
+    const blocked = handleRequest(
+      {
+        jsonrpc: '2.0',
+        id: 50,
+        method: 'tools/call',
+        params: { name: 'front_door_verify', arguments: { root: dir, runDoctests: true } },
+      },
+      { cwd: dir },
+    );
+    expect(blocked.result.isError).toBe(true);
+    expect(blocked.result.content[0].text).toContain('--allow-doctests');
+
+    const allowed = handleRequest(
+      {
+        jsonrpc: '2.0',
+        id: 51,
+        method: 'tools/call',
+        params: { name: 'front_door_verify', arguments: { root: dir, runDoctests: true } },
+      },
+      { cwd: dir, allowDoctests: true },
+    );
+    expect(allowed.result.isError).toBe(false);
+    expect(allowed.result.structuredContent.gate.pass).toBe(true);
   });
 
   it('tools/call front_door_verify returns the structured scorecard (gate PASS) on a clean repo', () => {
@@ -159,5 +187,47 @@ describe('front-door MCP — stdio loop (spawn smoke test)', () => {
     const line = res.stdout.trim().split('\n').filter(Boolean)[0];
     const parsed = JSON.parse(line);
     expect(parsed.result.serverInfo.name).toBe('front-door');
+  });
+
+  it('startServer handles chunked JSON-RPC lines, parse errors, ping, and EOF in-process', () => {
+    const stdin = new EventEmitter();
+    stdin.setEncoding = () => {};
+    const outChunks = [];
+    const errChunks = [];
+    let exitCode = null;
+    const stdout = {
+      writableLength: 0,
+      write(s) {
+        outChunks.push(s);
+      },
+    };
+    const stderr = {
+      write(s) {
+        errChunks.push(s);
+      },
+    };
+    startServer({
+      stdin,
+      stdout,
+      stderr,
+      exit: (code) => {
+        exitCode = code;
+      },
+    });
+    expect(errChunks.join('')).toContain('running on stdio');
+
+    stdin.emit('data', 'not-json\n{"jsonrpc":"2.0","id":7,"method":"pi');
+    stdin.emit('data', 'ng"}\n{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
+    stdin.emit('end');
+
+    expect(exitCode).toBe(0);
+    const lines = outChunks
+      .join('')
+      .trim()
+      .split('\n')
+      .map((l) => JSON.parse(l));
+    expect(lines[0].error.code).toBe(-32700);
+    expect(lines[1].id).toBe(7);
+    expect(lines[1].result).toEqual({});
   });
 });

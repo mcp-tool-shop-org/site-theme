@@ -48,6 +48,7 @@ Options:
   --out <dir|file>  Repo root (verify/init) or receipt path (eval/ablation)
   --json            Machine-readable output (verify, eval, ablation)
   --run-doctests    Compile/run fenced JS examples (verify); executes code, opt-in
+  --allow-doctests  Permit runDoctests over front-door mcp (disabled by default)
   --force           Overwrite existing files (init)
   --dry-run         Preview without writing (init)
   --instances <n>   Synthetic instance count (ablation; default 60)
@@ -58,14 +59,15 @@ verify exits 1 when the gate fails (contradicted / unbacked / stale).
 `);
 }
 
-function parseFlags(argv) {
-  const flags = { out: '', json: false, force: false, dryRun: false, runDoctests: false };
+export function parseFlags(argv) {
+  const flags = { out: '', json: false, force: false, dryRun: false, runDoctests: false, allowDoctests: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--out' && argv[i + 1]) flags.out = argv[++i];
     else if (argv[i] === '--json') flags.json = true;
     else if (argv[i] === '--force') flags.force = true;
     else if (argv[i] === '--dry-run') flags.dryRun = true;
     else if (argv[i] === '--run-doctests') flags.runDoctests = true;
+    else if (argv[i] === '--allow-doctests') flags.allowDoctests = true;
   }
   return flags;
 }
@@ -128,7 +130,7 @@ export function main(argv) {
   } else if (action === 'ablation') {
     runAblationCli(argv.slice(1));
   } else if (action === 'mcp') {
-    startServer();
+    startServer({ allowDoctests: flags.allowDoctests });
   } else if (action === '' || action === 'help') {
     printHelp();
   } else {

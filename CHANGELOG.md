@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-13
+
+### Added
+- **WCAG 1.4.11 Interactive Border Token (`--color-edge-interactive: #71717a`):** Added `--color-edge-interactive` (`3.08:1`–`4.12:1` contrast across all three dark Zinc surface tiers) to `styles/theme.css` and applied `border-edge-interactive` across `FilterBar` and `app`-template interactive controls (`FormField`, `Topbar`, `UserMenu`, `WorkspaceSwitcher`).
+- **Optional UI Peer Dependencies (`peerDependenciesMeta`):** Marked `astro`, `tailwindcss`, and `@tailwindcss/vite` as `"optional": true` in `package.json` so non-Astro repositories and zero-dependency CLIs (such as `@mcptoolshop/shipcheck`) can install and run `front-door` without pulling the Astro/Vite toolchain under npm v7+.
+- **Architecture, Upgrade & Governance Docs:** Added `ARCHITECTURE.md` (linking `atlas/README.md` with a `1.x → 2.x` upgrade guide), `MAINTAINERS.md`, `.github/SECURITY-CONTROLS.md`, DCO + coding-standard rules in `CONTRIBUTING.md`, a `Front Door & MCP` handbook page, Vitest V8 `>= 80%` statement/branch coverage thresholds (`vitest.config.mjs`), and a concrete `site/` lockfile audit step in CI.
+- **Dogfood & Safety Parity Suite (`tests/dogfood-and-safety.test.mjs`):** Automatically verifies `site/src/site-config.ts` stays synchronized with all 6 templates, all 17 `.astro` components, all 14 `styles/theme.css` tokens, and `front-door`, alongside WCAG luminance contrast and HTML-escaping assertions.
+
+### Changed & Fixed
+- **Safe-by-Default Code & API Escaping (`CodeCardGrid.astro`, `ApiList.astro`):** `CodeCardGrid` (`cards[].code`) and `ApiList` (`apis[].signature`) now render escaped text (`<code>{...}</code>`) by default so TypeScript generics (`<T>`) and CLI placeholders (`<input>`, `<name>`) never corrupt DOM output or inject unintended HTML; added opt-in `rawHtml?: boolean` and `rawSignatureHtml?: boolean` fields for callers intentionally passing sanitized HTML.
+- **MCP Doctest Startup Gate (`cli/front-door/mcp.mjs`, `cli/front-door/index.mjs`):** `site-theme front-door mcp` now hard-disables child-process `runDoctests` execution by default (`readOnlyHint: true`), requiring an explicit `--allow-doctests` flag at MCP server startup (`readOnlyHint: false`).
+- **Vulnerability Reporting & Dogfood Site Sync (`SECURITY.md`, `site/src/site-config.ts`):** Removed bouncing `@users.noreply.github.com` email from `SECURITY.md` in favor of GitHub Private Vulnerability Reporting, documented untrusted-PR `--run-doctests` boundaries, and updated the live dogfood landing page to document all 6 templates, 17 components, 14 design tokens, and `front-door`.
+
 ## [2.2.2] - 2026-12-08
 
 ### Security & Verification

@@ -114,10 +114,10 @@ export interface DataTableSectionDef extends BaseSectionDef {
 
 export interface CodeCardSectionDef extends BaseSectionDef {
   kind: 'code-cards';
-  cards: { title: string; code: string }[];
+  cards: { title: string; code: string; rawHtml?: boolean }[];
 }
 
 export interface ApiSectionDef extends BaseSectionDef {
   kind: 'api';
-  apis: { signature: string; description: string }[];
+  apis: { signature: string; description: string; rawSignatureHtml?: boolean }[];
 }
