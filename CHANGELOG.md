@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-27
+
+### Added
+- **First-Class Optional `Handbook` Links (`BaseLayout.astro`, `lib/package-link.mjs`, `types/*-config.ts`, `templates/*/index.astro.tpl`, `cli/init.mjs`):** Added optional `handbookUrl` and `handbookLabel` (defaults to `"Handbook"`) across every `SiteConfig` variant and single-page template, rendering cleanly in desktop navigation (deduplicated against manual `nav` entries), mobile menu, and footer navigation. `site-theme handbook` now auto-wires `handbookUrl: 'handbook/'` alongside `secondaryCta` ([#45](https://github.com/mcp-tool-shop-org/site-theme/pull/45)).
+- **Built-In Accessible `Copy` / `Copied!` Controls (`lib/copy-button.mjs`, `components/Hero.astro`, `components/CodeCardGrid.astro`):** Added one-click copy buttons (`border-edge-interactive` >= 3.0:1 WCAG 1.4.11 contrast, `focus-visible` ring, `aria-label`, `sr-only` polite live-region announcement, and per-card `copyable?: boolean` opt-out) wired through a single-bind delegated module with Clipboard API + textarea fallback while keeping safe-by-default `<code>{c.code}</code>` escaping ([#45](https://github.com/mcp-tool-shop-org/site-theme/pull/45)).
+- **Starlight Dark/Light + Expressive Code Parity Tokens (`cli/init.mjs`, `site/src/styles/starlight-custom.css`):** Expanded `buildStarlightCustomCss` and the dogfood Starlight stylesheet to emit WCAG AA-checked dark and light accent/surface ramps across all 7 accents plus Expressive Code Carbon Raised tokens (`--ec-codeBg: #18181b`, `--ec-brdCol: #27272a`, `--ec-brdRad: 12px`, light parity `#f4f4f5` / `#d4d4d8`) ([#45](https://github.com/mcp-tool-shop-org/site-theme/pull/45)).
+
+### Changed & Fixed
+- **Monogram Accessibility (`components/BaseLayout.astro`):** Marked the decorative `logoBadge` monogram `aria-hidden="true"` so screen readers announce `brandName` cleanly instead of concatenating badge initials ([#45](https://github.com/mcp-tool-shop-org/site-theme/pull/45)).
+- **Dogfood `site/` Audit Hygiene (`site/package.json`, `site/package-lock.json`):** Pinned `css-what@^8.1.0` and `domutils@^4.1.2` overrides so `npm --prefix site audit --audit-level=high` clears with zero advisories ([#45](https://github.com/mcp-tool-shop-org/site-theme/pull/45)).
+
 ## [2.3.0] - 2026-12-13
 
 ### Added
