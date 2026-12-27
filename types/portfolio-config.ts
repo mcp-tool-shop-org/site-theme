@@ -1,4 +1,4 @@
-import type { CtaDef, HeroDef, PackageLinkFields } from './config';
+import type { CtaDef, HandbookLinkFields, HeroDef, PackageLinkFields } from './config';
 
 export interface PortfolioItem {
   /** Display title */
@@ -23,7 +23,7 @@ export interface PortfolioItem {
   secondaryAction?: CtaDef;
 }
 
-export interface PortfolioSiteConfig extends PackageLinkFields {
+export interface PortfolioSiteConfig extends PackageLinkFields, HandbookLinkFields {
   template: 'portfolio';
   /** Page <title> */
   title: string;

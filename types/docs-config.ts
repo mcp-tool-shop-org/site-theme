@@ -1,4 +1,4 @@
-import type { PackageLinkFields } from './config';
+import type { HandbookLinkFields, PackageLinkFields } from './config';
 
 export interface SidebarGroup {
   title: string;
@@ -19,7 +19,7 @@ export interface DocsSection {
   headings?: { text: string; id: string; depth: 2 | 3 }[];
 }
 
-export interface DocsSiteConfig extends PackageLinkFields {
+export interface DocsSiteConfig extends PackageLinkFields, HandbookLinkFields {
   template: 'docs';
   /** Page <title> */
   title: string;

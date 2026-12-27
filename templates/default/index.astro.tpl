@@ -16,6 +16,8 @@ import { config } from '../site-config';
   logoBadge={config.logoBadge}
   brandName={config.brandName}
   repoUrl={config.repoUrl}
+  handbookUrl={config.handbookUrl}
+  handbookLabel={config.handbookLabel}
   packageUrl={config.packageUrl}
   packageLabel={config.packageLabel}
   npmUrl={config.npmUrl}
