@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { labelForPackageHost, resolvePackageLink } from '../lib/package-link.mjs';
+import { labelForPackageHost, resolveHandbookLink, resolvePackageLink } from '../lib/package-link.mjs';
 
 describe('labelForPackageHost', () => {
   it('maps known registries', () => {
@@ -55,5 +55,34 @@ describe('resolvePackageLink', () => {
 
   it('labels an unparseable URL as Package', () => {
     expect(resolvePackageLink({ packageUrl: 'not a url' })).toEqual({ url: 'not a url', label: 'Package' });
+  });
+});
+
+describe('resolveHandbookLink', () => {
+  it('returns null when handbookUrl is absent or blank', () => {
+    expect(resolveHandbookLink()).toBeNull();
+    expect(resolveHandbookLink({})).toBeNull();
+    expect(resolveHandbookLink({ handbookUrl: '   ' })).toBeNull();
+  });
+
+  it('defaults label to Handbook and marks relative links as internal', () => {
+    expect(resolveHandbookLink({ handbookUrl: 'handbook/' })).toEqual({
+      url: 'handbook/',
+      label: 'Handbook',
+      isExternal: false,
+    });
+  });
+
+  it('honours custom handbookLabel and marks https URLs as external', () => {
+    expect(
+      resolveHandbookLink({
+        handbookUrl: 'https://docs.example.com/guide/',
+        handbookLabel: 'Docs',
+      }),
+    ).toEqual({
+      url: 'https://docs.example.com/guide/',
+      label: 'Docs',
+      isExternal: true,
+    });
   });
 });

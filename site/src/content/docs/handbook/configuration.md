@@ -38,6 +38,8 @@ export const config: SiteConfig = {
 | `logoBadge`   | `string` | yes      | 1-2 character header badge         |
 | `brandName`   | `string` | yes      | Name in header                     |
 | `repoUrl`     | `string` | yes      | GitHub repo URL                    |
+| `handbookUrl` | `string` | no       | Optional handbook link surfaced in header nav, mobile menu, and footer (e.g. `"handbook/"`) |
+| `handbookLabel`| `string`| no       | Optional handbook link label (defaults to `"Handbook"`) |
 | `packageUrl`  | `string` | no       | Primary registry listing (npm, PyPI, crates.io, …) |
 | `packageLabel`| `string` | no       | Optional package-button label      |
 | `npmUrl`      | `string` | no       | Deprecated alias for `packageUrl`  |
@@ -53,7 +55,7 @@ export const config: SiteConfig = {
 | `description`     | `string`            | yes      | Description (HTML allowed)   |
 | `primaryCta`      | `{ href, label }`   | yes      | Primary button               |
 | `secondaryCta`    | `{ href, label }`   | yes      | Secondary button             |
-| `previews`        | `{ label, code }[]` | no       | Code preview cards           |
+| `previews`        | `{ label, code, copyable?: boolean }[]` | no | Code preview cards (Copy button enabled by default) |
 
 ### Section types
 
@@ -63,7 +65,7 @@ The `sections` array accepts objects with a `kind` field that determines which c
 |---------------|---------------|-----------------------------------------------|
 | `features`    | FeatureGrid   | `features: { title, desc }[]`                 |
 | `data-table`  | DataTable     | `columns: string[]`, `rows: string[][]`       |
-| `code-cards`  | CodeCardGrid  | `cards: { title, code, rawHtml?: boolean }[]` (escaped text by default) |
+| `code-cards`  | CodeCardGrid  | `cards: { title, code, rawHtml?: boolean, copyable?: boolean }[]` (escaped text + Copy button by default) |
 | `api`         | ApiList       | `apis: { signature, description, rawSignatureHtml?: boolean }[]` (signature escaped by default) |
 
 #### Common section fields

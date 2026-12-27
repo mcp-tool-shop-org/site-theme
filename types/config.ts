@@ -21,7 +21,15 @@ export interface PackageLinkFields {
   npmUrl?: string;
 }
 
-export interface DefaultSiteConfig extends PackageLinkFields {
+/** Optional handbook documentation link — shared by every SiteConfig variant. */
+export interface HandbookLinkFields {
+  /** Optional URL or relative path to the site's handbook (e.g. "handbook/"). */
+  handbookUrl?: string;
+  /** Optional display label for the handbook link (defaults to "Handbook"). */
+  handbookLabel?: string;
+}
+
+export interface DefaultSiteConfig extends PackageLinkFields, HandbookLinkFields {
   /** Template discriminant (optional for backward compat) */
   template?: 'default';
   /** Page <title>, e.g. "@mcptoolshop/registry-stats" */
@@ -84,6 +92,8 @@ export interface CtaDef {
 export interface PreviewDef {
   label: string;
   code: string;
+  /** Show a one-click Copy button on this preview card (defaults to true). */
+  copyable?: boolean;
 }
 
 export interface NavItem {
@@ -114,7 +124,7 @@ export interface DataTableSectionDef extends BaseSectionDef {
 
 export interface CodeCardSectionDef extends BaseSectionDef {
   kind: 'code-cards';
-  cards: { title: string; code: string; rawHtml?: boolean }[];
+  cards: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[];
 }
 
 export interface ApiSectionDef extends BaseSectionDef {

@@ -1,5 +1,5 @@
 ---
-import { resolvePackageLink } from '../lib/package-link.mjs';
+import { resolveHandbookLink, resolvePackageLink } from '../lib/package-link.mjs';
 
 interface Props {
   title: string;
@@ -7,6 +7,10 @@ interface Props {
   logoBadge: string;
   brandName: string;
   nav?: { href: string; label: string }[];
+  /** Optional link to the site's handbook (e.g. "handbook/"). */
+  handbookUrl?: string;
+  /** Optional display label for the handbook link (defaults to "Handbook"). */
+  handbookLabel?: string;
   repoUrl: string;
   /** Primary registry listing URL (npm, PyPI, crates.io, ...). */
   packageUrl?: string;
@@ -24,6 +28,8 @@ const {
   logoBadge,
   brandName,
   nav = [],
+  handbookUrl,
+  handbookLabel,
   repoUrl,
   packageUrl,
   packageLabel,
@@ -32,6 +38,12 @@ const {
 } = Astro.props;
 
 const packageLink = resolvePackageLink({ packageUrl, npmUrl, packageLabel });
+const handbookLink = resolveHandbookLink({ handbookUrl, handbookLabel });
+const hasHandbookInNav = handbookLink
+  ? nav.some((item: { href: string; label: string }) => item.href === handbookLink.url)
+  : false;
+const navItems =
+  handbookLink && !hasHandbookInNav ? [...nav, { href: handbookLink.url, label: handbookLink.label }] : nav;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 
@@ -60,20 +72,30 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <div class="mx-auto max-w-6xl px-4">
       <header class="flex items-center justify-between py-6">
         <a href={base} class="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-strong">
+          <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-strong">
             {logoBadge}
           </span>
           <span>{brandName}</span>
         </a>
 
         <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm text-muted md:flex">
-          {nav.map((item: { href: string; label: string }) => (
-            <a href={item.href} class="rounded-sm hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">{item.label}</a>
-          ))}
+          {navItems.map((item: { href: string; label: string }) => {
+            const isExternal = /^https?:\/\//i.test(item.href);
+            return (
+              <a
+                href={item.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noreferrer' : undefined}
+                class="rounded-sm hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              >
+                {item.label}{isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
+            );
+          })}
         </nav>
 
         <div class="flex items-center gap-3">
-          {(nav.length > 0 || packageLink) && (
+          {(navItems.length > 0 || packageLink) && (
             <details class="relative md:hidden">
               <summary
                 class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -89,14 +111,19 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                 aria-label="Mobile navigation"
                 class="absolute right-0 z-50 mt-2 flex w-48 flex-col gap-1 rounded-xl border border-edge bg-surface-raised p-2 shadow-lg"
               >
-                {nav.map((item: { href: string; label: string }) => (
-                  <a
-                    href={item.href}
-                    class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                {navItems.map((item: { href: string; label: string }) => {
+                  const isExternal = /^https?:\/\//i.test(item.href);
+                  return (
+                    <a
+                      href={item.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noreferrer' : undefined}
+                      class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    >
+                      {item.label}{isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  );
+                })}
                 {packageLink && (
                   <a
                     href={packageLink.url}
@@ -139,6 +166,16 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <div class="flex flex-col justify-between gap-4 md:flex-row">
           <p set:html={footerText} />
           <nav aria-label="Footer links" class="flex gap-4">
+            {handbookLink && (
+              <a
+                class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                href={handbookLink.url}
+                target={handbookLink.isExternal ? '_blank' : undefined}
+                rel={handbookLink.isExternal ? 'noreferrer' : undefined}
+              >
+                {handbookLink.label}{handbookLink.isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+              </a>
+            )}
             {packageLink && (
               <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={packageLink.url} target="_blank" rel="noreferrer">{packageLink.label}<span class="sr-only"> (opens in a new tab)</span></a>
             )}

@@ -33,4 +33,38 @@ describe('BaseLayout.astro', () => {
   it('does not hardcode the package button as npm', () => {
     expect(SRC).not.toMatch(/>npm</);
   });
+
+  it('marks the decorative logoBadge monogram aria-hidden so screen readers read brandName cleanly', () => {
+    expect(SRC).toMatch(/<span\s+aria-hidden="true"[^>]*>\s*\{logoBadge\}\s*<\/span>/);
+  });
+
+  it('resolves optional handbookUrl and handbookLabel in nav, mobile nav, and footer', () => {
+    expect(SRC).toContain('resolveHandbookLink');
+    expect(SRC).toContain('handbookUrl');
+    expect(SRC).toContain('handbookLabel');
+    expect(SRC).toContain('hasHandbookInNav');
+    expect(SRC).toContain('handbookLink.url');
+    expect(SRC).toContain('handbookLink.label');
+  });
+});
+
+describe('Copy buttons & template Handbook forwarding', () => {
+  it('Hero and CodeCardGrid render accessible Copy buttons wired through lib/copy-button.mjs', () => {
+    for (const file of ['Hero.astro', 'CodeCardGrid.astro']) {
+      const src = readFileSync(join(import.meta.dirname, '..', 'components', file), 'utf-8');
+      expect(src, file).toContain('data-copy-card');
+      expect(src, file).toContain('data-site-theme-copy');
+      expect(src, file).toContain('border-edge-interactive');
+      expect(src, file).toContain("from '../lib/copy-button.mjs'");
+      expect(src, file).toContain('bindCopyButtons()');
+    }
+  });
+
+  it('every single-page template forwards handbookUrl and handbookLabel to BaseLayout', () => {
+    for (const tpl of ['default', 'docs', 'portfolio', 'product', 'tool']) {
+      const src = readFileSync(join(import.meta.dirname, '..', 'templates', tpl, 'index.astro.tpl'), 'utf-8');
+      expect(src, tpl).toContain('handbookUrl={config.handbookUrl}');
+      expect(src, tpl).toContain('handbookLabel={config.handbookLabel}');
+    }
+  });
 });

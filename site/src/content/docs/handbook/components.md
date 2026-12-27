@@ -34,6 +34,8 @@ import BaseLayout from '@mcptoolshop/site-theme/components/BaseLayout.astro';
 | `logoBadge`  | `string`           | yes      | 1-2 character badge (e.g. `"RS"`)  |
 | `brandName`  | `string`           | yes      | Name displayed in header           |
 | `nav`        | `{ href, label }[]`| no       | Anchor nav links (defaults to `[]`) |
+| `handbookUrl`| `string`           | no       | Optional handbook link shown in nav and footer (e.g. `"handbook/"`) |
+| `handbookLabel`| `string`         | no       | Optional handbook link label (defaults to `"Handbook"`) |
 | `repoUrl`    | `string`           | yes      | GitHub repo URL                    |
 | `packageUrl` | `string`           | no       | Primary registry listing (npm, PyPI, crates.io, …) |
 | `packageLabel` | `string`         | no       | Optional label override            |
@@ -76,7 +78,7 @@ Gradient hero section with a status badge, large headline, call-to-action button
 | `description`    | `string`                | yes      | Description (HTML allowed)   |
 | `primaryCta`     | `{ href, label }`       | yes      | Primary button               |
 | `secondaryCta`   | `{ href, label }`       | yes      | Secondary button             |
-| `previews`       | `{ label, code }[]`     | no       | Code preview cards           |
+| `previews`       | `{ label, code, copyable?: boolean }[]` | no | Code preview cards (one-click Copy button on by default) |
 
 ### Section
 
@@ -113,13 +115,13 @@ Grid-based bordered table. The first cell in each row is styled as a row header.
 
 ### CodeCardGrid
 
-Two-column grid of dark code block cards. Escapes `code` text by default so TypeScript `<T>` generics and `<BaseLayout>` tags render safely; set `rawHtml: true` on a card only when passing sanitized pre-highlighted HTML.
+Two-column grid of dark code block cards with built-in one-click Copy buttons (`copyable: false` disables per card). Escapes `code` text by default so TypeScript `<T>` generics and `<BaseLayout>` tags render safely; set `rawHtml: true` on a card only when passing sanitized pre-highlighted HTML.
 
 #### Props
 
-| Prop    | Type                                      | Required | Description           |
-|---------|-------------------------------------------|----------|-----------------------|
-| `cards` | `{ title, code, rawHtml?: boolean }[]`    | yes      | Array of code cards   |
+| Prop    | Type                                                       | Required | Description           |
+|---------|------------------------------------------------------------|----------|-----------------------|
+| `cards` | `{ title, code, rawHtml?: boolean, copyable?: boolean }[]` | yes      | Array of code cards   |
 
 ### ApiList
 

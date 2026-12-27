@@ -85,14 +85,130 @@ function writeFile(path, content) {
 // --- Accent color lookup for Starlight handbook ---
 
 const ACCENT_MAP = {
-  emerald: { low: '#022c22', mid: '#34d399', high: '#6ee7b7' },
-  amber: { low: '#451a03', mid: '#d97706', high: '#fbbf24' },
-  blue: { low: '#1e1b4b', mid: '#3b82f6', high: '#93c5fd' },
-  rose: { low: '#4c0519', mid: '#f43f5e', high: '#fb7185' },
-  violet: { low: '#2e1065', mid: '#8b5cf6', high: '#a78bfa' },
-  cyan: { low: '#083344', mid: '#06b6d4', high: '#67e8f9' },
-  pink: { low: '#500724', mid: '#ec4899', high: '#f9a8d4' },
+  emerald: {
+    low: '#022c22',
+    mid: '#34d399',
+    high: '#6ee7b7',
+    lightLow: '#d1fae5',
+    lightMid: '#047857',
+    lightHigh: '#065f46',
+  },
+  amber: {
+    low: '#451a03',
+    mid: '#d97706',
+    high: '#fbbf24',
+    lightLow: '#fef3c7',
+    lightMid: '#b45309',
+    lightHigh: '#78350f',
+  },
+  blue: {
+    low: '#1e1b4b',
+    mid: '#3b82f6',
+    high: '#93c5fd',
+    lightLow: '#dbeafe',
+    lightMid: '#1d4ed8',
+    lightHigh: '#1e3a8a',
+  },
+  rose: {
+    low: '#4c0519',
+    mid: '#f43f5e',
+    high: '#fb7185',
+    lightLow: '#ffe4e6',
+    lightMid: '#be123c',
+    lightHigh: '#881337',
+  },
+  violet: {
+    low: '#2e1065',
+    mid: '#8b5cf6',
+    high: '#a78bfa',
+    lightLow: '#ede9fe',
+    lightMid: '#6d28d9',
+    lightHigh: '#4c1d95',
+  },
+  cyan: {
+    low: '#083344',
+    mid: '#06b6d4',
+    high: '#67e8f9',
+    lightLow: '#cffafe',
+    lightMid: '#0e7490',
+    lightHigh: '#155e75',
+  },
+  pink: {
+    low: '#500724',
+    mid: '#ec4899',
+    high: '#f9a8d4',
+    lightLow: '#fce7f3',
+    lightMid: '#be185d',
+    lightHigh: '#831843',
+  },
 };
+
+export function buildStarlightCustomCss(accentName) {
+  const accent = resolveAccent(accentName);
+  if (!accent) return null;
+  return `/* Align Starlight & Expressive Code with @mcptoolshop/site-theme palette */
+/* Accent: ${accent.mid} (${accentName}) */
+:root,
+:root[data-theme='dark'] {
+  --sl-color-accent-low: ${accent.low};
+  --sl-color-accent: ${accent.mid};
+  --sl-color-accent-high: ${accent.high};
+  --sl-color-bg: #09090b;
+  --sl-color-bg-nav: #09090b;
+  --sl-color-bg-sidebar: #09090b;
+  --sl-color-black: #09090b;
+  --sl-color-gray-6: #18181b;
+  --sl-color-gray-5: #27272a;
+  --sl-color-hairline-light: #27272a;
+  --sl-color-hairline: #27272a;
+  --sl-color-white: #fafafa;
+  --sl-color-text: #e4e4e7;
+  --sl-color-text-accent: ${accent.high};
+
+  /* Expressive Code — Carbon Raised parity */
+  --ec-codeBg: #18181b;
+  --ec-frm-edBg: #18181b;
+  --ec-frm-trmBg: #18181b;
+  --ec-frm-trmTtbBg: #111114;
+  --ec-frm-edTabBarBg: #111114;
+  --ec-brdCol: #27272a;
+  --ec-brdRad: 12px;
+  --ec-frm-frameBoxShdCssVal: none;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: ${accent.lightLow};
+  --sl-color-accent: ${accent.lightMid};
+  --sl-color-accent-high: ${accent.lightHigh};
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #fafafa;
+  --sl-color-bg-sidebar: #fafafa;
+  --sl-color-black: #ffffff;
+  --sl-color-gray-6: #f4f4f5;
+  --sl-color-gray-5: #e4e4e7;
+  --sl-color-hairline-light: #e4e4e7;
+  --sl-color-hairline: #d4d4d8;
+  --sl-color-white: #09090b;
+  --sl-color-text: #18181b;
+  --sl-color-text-accent: ${accent.lightHigh};
+
+  /* Expressive Code — Light parity */
+  --ec-codeBg: #f4f4f5;
+  --ec-frm-edBg: #f4f4f5;
+  --ec-frm-trmBg: #f4f4f5;
+  --ec-frm-trmTtbBg: #e4e4e7;
+  --ec-frm-edTabBarBg: #e4e4e7;
+  --ec-brdCol: #d4d4d8;
+  --ec-brdRad: 12px;
+  --ec-frm-frameBoxShdCssVal: none;
+}
+
+.expressive-code .frame {
+  border-radius: var(--ec-brdRad);
+  overflow: hidden;
+}
+`;
+}
 
 const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', '.turbo', '.astro']);
 const IGNORE_FILES = new Set(['.DS_Store', 'Thumbs.db']);
@@ -487,12 +603,7 @@ export const collections = {
   plan.push({
     dest: 'site/src/styles/starlight-custom.css',
     target: join(siteDir, 'src', 'styles', 'starlight-custom.css'),
-    content: `:root {
-  --sl-color-accent-low: ${accent.low};
-  --sl-color-accent: ${accent.mid};
-  --sl-color-accent-high: ${accent.high};
-}
-`,
+    content: buildStarlightCustomCss(accentName),
   });
 
   // 3. astro.config.mjs with Starlight integration
@@ -624,7 +735,7 @@ sidebar:
       console.log(`  ${f.dest}`);
     }
     console.log('  site/package.json (patched: @astrojs/starlight added)');
-    console.log('  site/src/site-config.ts (patched: secondaryCta → handbook)');
+    console.log('  site/src/site-config.ts (patched: handbookUrl + secondaryCta → handbook)');
     console.log('');
     console.log('Variables:');
     for (const [k, v] of Object.entries(vars)) {
@@ -664,18 +775,32 @@ sidebar:
     }
   }
 
-  // Patch site-config.ts — update secondaryCta to handbook link
+  // Patch site-config.ts — add handbookUrl and update secondaryCta to handbook link
   const siteConfigPath = join(siteDir, 'src', 'site-config.ts');
   if (existsSync(siteConfigPath)) {
     let configContent = readFileSync(siteConfigPath, 'utf-8');
+    let patched = false;
+
+    if (!/\bhandbookUrl\s*:/.test(configContent)) {
+      const repoLinePattern = /^(\s*repoUrl:[^\r\n]+)(\r?\n)/m;
+      if (repoLinePattern.test(configContent)) {
+        configContent = configContent.replace(repoLinePattern, "$1$2  handbookUrl: 'handbook/',$2");
+        patched = true;
+      }
+    }
+
     const ctaPattern = /secondaryCta:\s*\{[^}]+\}/;
     if (ctaPattern.test(configContent)) {
       configContent = configContent.replace(
         ctaPattern,
         "secondaryCta: { href: 'handbook/', label: 'Read the Handbook' }",
       );
+      patched = true;
+    }
+
+    if (patched) {
       writeFileSync(siteConfigPath, configContent, 'utf-8');
-      info('Patched site/src/site-config.ts (secondaryCta → handbook)');
+      info('Patched site/src/site-config.ts (handbookUrl + secondaryCta → handbook)');
     }
   }
 

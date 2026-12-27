@@ -159,12 +159,19 @@ describe('handbook', () => {
     expect(content).toContain('docsSchema');
   });
 
-  it('creates starlight-custom.css with accent colors', () => {
+  it('creates starlight-custom.css with accent colors, light/dark parity, and Expressive Code tokens', () => {
     run('handbook --accent amber');
     const css = readFileSync(join(TMP, 'site', 'src', 'styles', 'starlight-custom.css'), 'utf-8');
     expect(css).toContain('#d97706');
     expect(css).toContain('#fbbf24');
     expect(css).toContain('#451a03');
+    expect(css).toContain(":root[data-theme='dark']");
+    expect(css).toContain(":root[data-theme='light']");
+    expect(css).toContain('--ec-codeBg: #18181b');
+    expect(css).toContain('--ec-brdCol: #27272a');
+    expect(css).toContain('--ec-brdRad: 12px');
+    expect(css).toContain('--ec-codeBg: #f4f4f5');
+    expect(css).toContain('.expressive-code .frame');
   });
 
   it('creates 3 handbook pages', () => {
@@ -190,9 +197,10 @@ describe('handbook', () => {
     expect(pkg.dependencies['@astrojs/starlight']).toBe('^0.42.0');
   });
 
-  it('patches secondaryCta in site-config.ts', () => {
+  it('patches handbookUrl and secondaryCta in site-config.ts', () => {
     run('handbook');
     const config = readFileSync(join(TMP, 'site', 'src', 'site-config.ts'), 'utf-8');
+    expect(config).toContain("handbookUrl: 'handbook/'");
     expect(config).toContain("href: 'handbook/'");
     expect(config).toContain('Read the Handbook');
   });

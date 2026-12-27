@@ -8,7 +8,7 @@ import { makeCommandExecutor } from '../cli/front-door/ablation/execute.mjs';
 import { runAblationCli } from '../cli/front-door/ablation/index.mjs';
 import { parseFlags, main as runFrontDoorMain } from '../cli/front-door/index.mjs';
 import { verify } from '../cli/front-door/verify.mjs';
-import { runCli } from '../cli/init.mjs';
+import { buildStarlightCustomCss, resolveAccent, runCli } from '../cli/init.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -147,9 +147,39 @@ describe('P2 — WCAG 1.4.11 interactive border token & dogfood site-config pari
     const documentedTokens = tokensSection.rows.map((r) => r[0]).sort();
     expect(documentedTokens).toEqual(Object.keys(tokens).sort());
 
-    // 4. Front-door second pillar is documented on the homepage
+    // 4. Front-door second pillar and handbookUrl are wired on the homepage
     const frontDoorSection = dogfoodSiteConfig.sections.find((s) => s.id === 'front-door');
     expect(frontDoorSection).toBeDefined();
+    expect(dogfoodSiteConfig.handbookUrl).toBe('handbook/');
+  });
+
+  it('Starlight handbook custom CSS clears WCAG AA contrast in dark and light modes for all 7 accents', () => {
+    const accents = ['emerald', 'amber', 'blue', 'rose', 'violet', 'cyan', 'pink'];
+    expect(buildStarlightCustomCss('unknown')).toBeNull();
+
+    for (const name of accents) {
+      const accent = resolveAccent(name);
+      expect(accent, name).not.toBeNull();
+
+      // Dark mode text accent on #09090b and #18181b
+      expect(contrastRatio(accent.high, '#09090b'), `${name} dark high on #09090b`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accent.high, '#18181b'), `${name} dark high on #18181b`).toBeGreaterThanOrEqual(4.5);
+
+      // Light mode accents on #ffffff and #f4f4f5
+      expect(contrastRatio(accent.lightMid, '#ffffff'), `${name} lightMid on #ffffff`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accent.lightHigh, '#ffffff'), `${name} lightHigh on #ffffff`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accent.lightHigh, '#f4f4f5'), `${name} lightHigh on #f4f4f5`).toBeGreaterThanOrEqual(4.5);
+
+      const css = buildStarlightCustomCss(name);
+      expect(css).toContain('--ec-codeBg: #18181b');
+      expect(css).toContain('--ec-brdRad: 12px');
+      expect(css).toContain('--ec-codeBg: #f4f4f5');
+    }
+
+    const dogfoodStarlightCss = readFileSync(join(ROOT, 'site', 'src', 'styles', 'starlight-custom.css'), 'utf-8');
+    expect(dogfoodStarlightCss).toContain('--ec-codeBg: #18181b');
+    expect(dogfoodStarlightCss).toContain(":root[data-theme='light']");
+    expect(dogfoodStarlightCss).toContain('.expressive-code .frame');
   });
 });
 

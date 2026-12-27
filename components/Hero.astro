@@ -8,7 +8,7 @@ interface Props {
   description: string;
   primaryCta: { href: string; label: string };
   secondaryCta: { href: string; label: string };
-  previews?: { label: string; code: string }[];
+  previews?: { label: string; code: string; copyable?: boolean }[];
 }
 
 const {
@@ -55,13 +55,31 @@ const {
 
     {previews.length > 0 && (
       <div class="mt-10 grid gap-4 md:grid-cols-3">
-        {previews.map((p: { label: string; code: string }) => (
-          <div class="rounded-2xl border border-edge bg-surface/60 p-5">
-            <p class="text-xs text-dim">{p.label}</p>
-            <p class="mt-2 text-sm text-body"><code>{p.code}</code></p>
+        {previews.map((p: { label: string; code: string; copyable?: boolean }) => (
+          <div class="rounded-2xl border border-edge bg-surface/60 p-5" data-copy-card>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs text-dim">{p.label}</p>
+              {p.copyable !== false && (
+                <button
+                  type="button"
+                  data-site-theme-copy
+                  data-copy-title={p.label}
+                  aria-label={`Copy ${p.label}`}
+                  class="shrink-0 cursor-pointer rounded-lg border border-edge-interactive px-2 py-0.5 text-xs text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                >
+                  Copy
+                </button>
+              )}
+            </div>
+            <p class="mt-2 overflow-x-auto text-sm text-body"><code>{p.code}</code></p>
           </div>
         ))}
       </div>
     )}
   </div>
 </section>
+
+<script>
+  import { bindCopyButtons } from '../lib/copy-button.mjs';
+  bindCopyButtons();
+</script>

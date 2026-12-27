@@ -1,4 +1,4 @@
-import type { HeroDef, PackageLinkFields } from './config';
+import type { HandbookLinkFields, HeroDef, PackageLinkFields } from './config';
 
 export interface ToolCommand {
   name: string;
@@ -20,7 +20,7 @@ export interface ToolProof {
   version?: string;
 }
 
-export interface ToolSiteConfig extends PackageLinkFields {
+export interface ToolSiteConfig extends PackageLinkFields, HandbookLinkFields {
   template: 'tool';
   /** Page <title> */
   title: string;
@@ -39,7 +39,7 @@ export interface ToolSiteConfig extends PackageLinkFields {
   hero: HeroDef;
 
   /** 3-step quickstart: install, run, verify */
-  quickstart: { title: string; code: string; rawHtml?: boolean }[];
+  quickstart: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[];
 
   /** Flat command list (use when commands don't need grouping) */
   commands?: ToolCommand[];
@@ -51,7 +51,7 @@ export interface ToolSiteConfig extends PackageLinkFields {
   workflow?: {
     title: string;
     description?: string;
-    steps: { title: string; code: string; rawHtml?: boolean }[];
+    steps: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[];
   };
 
   /** Test, CI, and dogfood proof */
@@ -61,6 +61,6 @@ export interface ToolSiteConfig extends PackageLinkFields {
   integration?: {
     title?: string;
     subtitle?: string;
-    cards: { title: string; code: string; rawHtml?: boolean }[];
+    cards: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[];
   };
 }

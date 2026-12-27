@@ -7,6 +7,7 @@ export const config: SiteConfig = {
   logoBadge: 'ST',
   brandName: 'site-theme',
   repoUrl: 'https://github.com/mcp-tool-shop-org/site-theme',
+  handbookUrl: 'handbook/',
   packageUrl: 'https://www.npmjs.com/package/@mcptoolshop/site-theme',
   footerText: 'MIT Licensed',
 
@@ -177,8 +178,8 @@ gherkin      -> behavioral claim verification & risk buckets`,
       subtitle: 'All 17 uncompiled Astro components, individually importable via @mcptoolshop/site-theme/components/<Name>.astro.',
       apis: [
         {
-          signature: 'BaseLayout(title, description, logoBadge, brandName, nav?, repoUrl, packageUrl?, packageLabel?, footerText, slot:head)',
-          description: 'Full page shell with skip link, sticky header, mobile <details> menu, default OG tags, and footer.',
+          signature: 'BaseLayout(title, description, logoBadge, brandName, nav?, handbookUrl?, handbookLabel?, repoUrl, packageUrl?, packageLabel?, footerText, slot:head)',
+          description: 'Full page shell with skip link, decorative aria-hidden logo badge, optional Handbook nav/footer link, mobile <details> menu, default OG tags, and footer.',
         },
         {
           signature: 'DocLayout(sidebar: SidebarGroup[], currentPath: string)',
@@ -186,7 +187,7 @@ gherkin      -> behavioral claim verification & risk buckets`,
         },
         {
           signature: 'Hero(badge, headline, headlineAccent, description, primaryCta, secondaryCta, previews?)',
-          description: 'Gradient hero with status badge, headline, dual CTAs, and optional code preview cards.',
+          description: 'Gradient hero with status badge, headline, dual CTAs, and optional copyable code preview cards.',
         },
         {
           signature: 'Section(id: string, title: string, subtitle?: string)',
@@ -201,8 +202,8 @@ gherkin      -> behavioral claim verification & risk buckets`,
           description: 'Bordered semantic table with emphasized first-column row headers.',
         },
         {
-          signature: 'CodeCardGrid(cards: { title: string; code: string; rawHtml?: boolean }[])',
-          description: '2-column dark code card grid. Escapes <T> and <arg> text by default; set rawHtml: true for sanitized HTML.',
+          signature: 'CodeCardGrid(cards: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[])',
+          description: '2-column dark code card grid with built-in Copy controls. Escapes <T> and <arg> text by default; set rawHtml: true for sanitized HTML.',
         },
         {
           signature: 'ApiList(apis: { signature: string; description: string; rawSignatureHtml?: boolean }[])',

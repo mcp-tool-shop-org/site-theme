@@ -1,4 +1,4 @@
-import type { CtaDef, HeroDef, PackageLinkFields } from './config';
+import type { CtaDef, HandbookLinkFields, HeroDef, PackageLinkFields } from './config';
 
 export interface SocialProofDef {
   headline?: string;
@@ -33,7 +33,7 @@ export interface CtaBannerDef {
   cta: CtaDef;
 }
 
-export interface ProductSiteConfig extends PackageLinkFields {
+export interface ProductSiteConfig extends PackageLinkFields, HandbookLinkFields {
   template: 'product';
   /** Page <title> */
   title: string;
