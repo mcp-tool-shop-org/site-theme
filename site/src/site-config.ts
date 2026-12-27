@@ -12,7 +12,7 @@ export const config: SiteConfig = {
   footerText: 'MIT Licensed',
 
   hero: {
-    badge: 'v2.3 · Astro Toolkit + Front-Door Verifier',
+    badge: 'v2.4 · Astro Toolkit + Front-Door Verifier',
     headline: 'Human & agent front doors,',
     headlineAccent: 'zero fuss.',
     description:
