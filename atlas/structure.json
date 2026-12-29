@@ -1580,34 +1580,38 @@
       "externals": 0,
       "files": [
         {
-          "hash": "20bb93424d58fda233639f80390dd1c6ea7a4a788fd7d943a1090f09b92a3d55",
+          "hash": "69a0aa9b97f69fbe098f3c3ef1ce48b4896f109fd0a5bb209148d10f79a17e9c",
           "path": "components/ApiList.astro"
         },
         {
-          "hash": "f42275942e83245809723a4784f18d5c99ff4f4a345c197d04951ef21d6c5266",
+          "hash": "a3aae4a7abe379668212a01f518a160839d4825d3fa66ce2459bdbf49e9e5bb2",
           "importsFiles": [
-            "lib/package-link.mjs"
+            "lib/package-link.mjs",
+            "lib/safe-href.mjs"
           ],
           "path": "components/BaseLayout.astro"
         },
         {
-          "hash": "5ee54a5c166b47e0b06ee6fe5862e81d3aed98fa655072456fba0087c16aad44",
+          "hash": "07abd85d150134e1a0b150ed03ab81db8c5f25af4c5a06fed784228de24035bf",
           "path": "components/CodeCardGrid.astro"
         },
         {
-          "hash": "07eef8e66a2aca6bea8d553047d3ee389d0b746524f14c4ac5b7e27eef380547",
+          "hash": "68193f288f830313ed0e2f78dfe8b7312069b4821a988d7265a3f7de12ee2904",
           "path": "components/ContentSection.astro"
         },
         {
-          "hash": "6861c3bf2860014d1e90485a4c03e73ee2907d12397079766b210cc777dc9db3",
+          "hash": "71d06245effc1d9c6faf6fb230a679f148b859f88f5f34851a3ed1486c419c5c",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
           "path": "components/CtaBanner.astro"
         },
         {
-          "hash": "72856d7dd008ced752e1361bf606fc9c9bb61555ed3cfbc6459db8f30f2dbef2",
+          "hash": "29717f8a6cacacb34151efcab967745edeceffcd1ccdaf2a385eec484dedd872",
           "path": "components/DataTable.astro"
         },
         {
-          "hash": "8c978fb628eaa9a8ad6c748692865e018c940cb27dca8ccf66878b8916121d11",
+          "hash": "fba3dab25c017bfdad7d51132943eacde723fb92dcffbd2919efa90495a6fb0b",
           "importsFiles": [
             "components/Sidebar.astro"
           ],
@@ -1618,19 +1622,28 @@
           "path": "components/FeatureGrid.astro"
         },
         {
-          "hash": "831bcb39c6c6a97bc7233d3bd718787c3d91ffd9c0f6e8ccbbf041f458cb9b4a",
+          "hash": "0a57c0037d0d0d57d347262db2bac0563e4ca8f7024c002f6773af5092a66129",
           "path": "components/FilterBar.astro"
         },
         {
-          "hash": "f1e6162b9b7bbbcfb6c0b016e92c595732b642d7e18283cfd91e2eb68be14330",
+          "hash": "9924fa0dae1a6b9fccdec6fb18c8951cc282374fe2e2d68f31cff657311db2c2",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
           "path": "components/Hero.astro"
         },
         {
-          "hash": "a0832ed8c7c0203d3df112e823f5184455ca1a2d44132622a075770f7e4b06ce",
+          "hash": "77f49fe32c85383d420e261fd5397e75ef631df087276405d97fe37829cb5947",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
           "path": "components/PortfolioGrid.astro"
         },
         {
-          "hash": "1cebb50bc4ba8ea2d695e16dc4389503500b2da289986bd58c9614ab2ff4ac92",
+          "hash": "a99ccd757c3477af864b961f986688362764a38e86f2e3eb462a986dbf2bc57b",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
           "path": "components/PricingGrid.astro"
         },
         {
@@ -1638,7 +1651,10 @@
           "path": "components/Section.astro"
         },
         {
-          "hash": "8becae8c44580a2227e7ec392a50e1fa3d0da5c95e8630ccfe9ae03f3af1c38c",
+          "hash": "6422cc7ff2a6fd0ca30fb0e6b3e4d753f248b0182447cc74d51c3902e87f3cc0",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
           "path": "components/Sidebar.astro"
         },
         {
@@ -1646,11 +1662,11 @@
           "path": "components/SocialProof.astro"
         },
         {
-          "hash": "23d8046d9d478e01bab312509a222328a8360e2daa6e06b42453e276ed673aad",
+          "hash": "3d7209abf8aa66204c810b64147ae8f8006e4ceac95ebce77e7c2928346aae86",
           "path": "components/TableOfContents.astro"
         },
         {
-          "hash": "99c719e6478f812ed2ef0046dec3d1e7c500f5f902d443acb7a7fffff2b29c59",
+          "hash": "49bc8c26b64ae539cc6687fbc7bb06ba4c757242d2b6f6aa65463086e73546b2",
           "path": "components/TestimonialGrid.astro"
         }
       ],
@@ -1730,7 +1746,7 @@
               "line": 40
             }
           ],
-          "hash": "84f94eb4774e5e6018e024d4239c848fde5d2a96f75a67fdc7743aba9e177829",
+          "hash": "982afc6bac6492b1a6e8bea0cde0388ce7614725139b86da3256f1b9a27ef03d",
           "path": "lib/copy-button.mjs"
         },
         {
@@ -1739,15 +1755,25 @@
             "resolveHandbookLink",
             "resolvePackageLink"
           ],
+          "hash": "fa14c42410b0d4c33ec7e6e248f506a2de8a1782692b810b041439354db43d03",
+          "importsFiles": [
+            "lib/safe-href.mjs"
+          ],
+          "path": "lib/package-link.mjs"
+        },
+        {
+          "exports": [
+            "safeHref"
+          ],
           "failurePaths": [
             {
-              "in": "resolvePackageLink",
+              "in": "safeHref",
               "kind": "catch",
-              "line": 49
+              "line": 63
             }
           ],
-          "hash": "8030bf604c09a9d06a39bae7ef67eab560aa5bfcf211702fc2b872cb7ed5bbf8",
-          "path": "lib/package-link.mjs"
+          "hash": "e38b3cb39480e1cdae8998d2b3b9d303382c3162771ab62889df42932fb5bd7d",
+          "path": "lib/safe-href.mjs"
         }
       ],
       "globs": [
@@ -2211,7 +2237,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b1565a22edcfdd99a8de4dc6c80ddcff0404d08a7bd7ebaafc7522cf7e48ea9e",
+          "hash": "44092735e350bfa17a06cb09ad1bd31bd9cf3aa9ffa9d07c225881e35962051a",
           "importNames": [
             {
               "form": "import",
@@ -3057,7 +3083,41 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "dbc2a78c9326a213c0eb7529b242ca0dadd7cb84a66fd28a0e646ac058133f2a",
+          "hash": "93776954fbb81fe994d800d56fc080d80404481a8f567f0845bd86c75280495c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "names": [
+            "lib/safe-href.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/components-a11y.test.mjs",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "390d770275d111e91dea9494696a2a296bb1260c7b96d4805bdb3c52c15a414b",
           "importNames": [
             {
               "form": "import",
@@ -3094,7 +3154,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "01c4896d588a8eb4ef9b65ddde8a8888ac89f637c927d9ae305537a8d2de1e9c",
+          "hash": "735e7821366d200b05ccb0b8f9cfa63dd4176066ec0018574adb781aa1700c89",
           "importNames": [
             {
               "form": "import",
@@ -3977,7 +4037,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "3b0f3b56d690ba4cb26af3482445bb4b9d6b23c67b28ee5577437de625861c7d",
+          "hash": "cf09379e694420090a64d3902f353d13bba12e7f374482c9f2377bc45a6de68e",
           "importNames": [
             {
               "form": "import",
@@ -3999,7 +4059,8 @@
             }
           ],
           "importsFiles": [
-            "lib/package-link.mjs"
+            "lib/package-link.mjs",
+            "lib/safe-href.mjs"
           ],
           "packages": [
             {
@@ -4140,7 +4201,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "aaef49036b1e607305be7e3c2231e42619f1626d40088cd94be897193bd415e7",
+          "hash": "99ba4a6cc91481445d502719cb282c353fb75bb197e7e36b751599ddb44a447b",
           "importsFiles": [
             "types/docs-config.ts",
             "types/portfolio-config.ts",
@@ -4157,7 +4218,7 @@
           "path": "types/docs-config.ts"
         },
         {
-          "hash": "ca0ab993610bb9b94fa6aa28bc9ec5a11318896663706c7961aabeb735ed634a",
+          "hash": "8ba391ece05a2742b5d3e855f5eacf8ef333c3150b6a4397777da0da21a64a09",
           "importsFiles": [
             "types/config.ts"
           ],
@@ -4412,7 +4473,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "types",
@@ -4426,7 +4487,7 @@
             "file": "lib/copy-button.mjs",
             "from": "tests/copy-button.test.mjs"
           },
-          "files": 2
+          "files": 3
         }
       ],
       "readers": [],
@@ -4470,7 +4531,7 @@
         {
           "config": "vitest.config.mjs",
           "coverage": true,
-          "files": 31,
+          "files": 32,
           "job": "lint-and-test",
           "junit": true,
           "runner": "vitest",
@@ -4829,7 +4890,7 @@
             "file": "lib/package-link.mjs",
             "from": "components/BaseLayout.astro"
           },
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -5190,7 +5251,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "types",
@@ -5204,7 +5265,7 @@
             "file": "lib/copy-button.mjs",
             "from": "tests/copy-button.test.mjs"
           },
-          "files": 2
+          "files": 3
         }
       ],
       "readers": [],
@@ -5251,7 +5312,7 @@
       "tests": [
         {
           "config": "vitest.config.mjs",
-          "files": 31,
+          "files": 32,
           "job": "verify",
           "runner": "vitest",
           "step": "Typecheck + test + lint + front-door verify",
@@ -5389,7 +5450,7 @@
             "file": "lib/package-link.mjs",
             "from": "components/BaseLayout.astro"
           },
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -5585,8 +5646,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "aa6eaaeeeb54a814917ee45ea1f7582ca5f738fa",
-    "tracked": 285
+    "commit": "ecdec955784403c88c04a2bca47b875d7823a2d9",
+    "tracked": 287
   },
   "landings": [
     {
@@ -6444,6 +6505,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 31,
+  "testFiles": 32,
   "unassigned": []
 }
