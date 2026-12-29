@@ -19,19 +19,29 @@ const navItems = Object.entries(nav)
   .map(([key, item]) => ({ key, ...item }));
 ---
 
-<aside class="w-56 bg-surface-raised border-r border-edge flex flex-col shrink-0">
-  <div class="p-4 border-b border-edge">
-    <a href={import.meta.env.BASE_URL} class="font-bold text-heading text-lg hover:text-accent transition-colors">
+<aside class="w-full md:w-56 bg-surface-raised border-b md:border-b-0 md:border-r border-edge flex flex-col shrink-0">
+  <div class="p-4 border-b border-edge flex items-center justify-between gap-2">
+    <a href={import.meta.env.BASE_URL} class="font-bold text-heading text-lg hover:text-accent transition-colors truncate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
       {siteConfig.brand}
     </a>
+    <button
+      type="button"
+      id="sidebar-nav-toggle"
+      aria-expanded="false"
+      aria-controls="sidebar-primary-nav"
+      aria-label="Toggle primary navigation"
+      class="md:hidden inline-flex items-center justify-center rounded-md border border-edge-interactive px-2.5 py-1.5 text-xs font-medium text-heading hover:bg-surface-strong transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      Menu
+    </button>
   </div>
-  <nav aria-label="Primary navigation" class="flex-1 p-3 space-y-1">
+  <nav id="sidebar-primary-nav" aria-label="Primary navigation" class="hidden md:block flex-1 p-3 space-y-1">
     {navItems.map((item) => (
       <a
         href={item.href}
         aria-current={activeNav === item.key ? 'page' : undefined}
         class:list={[
-          'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors',
+          'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
           activeNav === item.key
             ? 'bg-surface-strong text-heading font-medium'
             : 'text-muted hover:text-heading hover:bg-surface-strong/50',
@@ -43,3 +53,28 @@ const navItems = Object.entries(nav)
     ))}
   </nav>
 </aside>
+
+<script>
+  const toggleBtn = document.getElementById('sidebar-nav-toggle');
+  const primaryNav = document.getElementById('sidebar-primary-nav');
+
+  if (toggleBtn && primaryNav) {
+    const closeNav = (restoreFocus = false) => {
+      primaryNav.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) toggleBtn.focus();
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      primaryNav.classList.toggle('hidden', expanded);
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeNav(true);
+      }
+    });
+  }
+</script>

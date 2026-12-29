@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkAttestation } from './attestation.mjs';
-import { checkDoctest } from './doctest.mjs';
+import { checkDoctest, checkDoctestAsync } from './doctest.mjs';
 import { checkGherkin } from './gherkin.mjs';
 import { checkMinimality } from './minimality.mjs';
 import { BUCKET, CHANNEL, finding, SEVERITY } from './model.mjs';
@@ -38,16 +38,7 @@ function readPkg(root) {
   }
 }
 
-/**
- * Verify the front door of the repo rooted at `root`. Returns a scorecard.
- * This is the programmatic API consumed by shipcheck's AI-native gate.
- *
- * Pure + read-only by default. When `runDoctests` is set, the doctest channel
- * additionally compiles/runs fenced JS examples in child processes (opt-in; see
- * doctest.mjs for the safety contract). It still writes nothing to `root`.
- * @param {{root: string, runDoctests?: boolean}} opts
- */
-export function verify({ root, runDoctests = false }) {
+function loadVerificationContext(root) {
   const loaded = FRONT_DOOR_FILES.map((name) => loadFile(root, name));
   const files = loaded.filter(Boolean);
   const pkg = readPkg(root);
@@ -83,7 +74,43 @@ export function verify({ root, runDoctests = false }) {
 
   findings.push(...checkReferences({ files, repoRoot: root, pkg }));
   findings.push(...checkMinimality({ files }));
+  return { files, pkg, findings };
+}
+
+/**
+ * Verify the front door of the repo rooted at `root`. Returns a scorecard.
+ * This is the programmatic API consumed by shipcheck's AI-native gate.
+ *
+ * Pure + read-only by default. When `runDoctests` is set, the doctest channel
+ * additionally compiles/runs fenced JS examples in child processes (opt-in; see
+ * doctest.mjs for the safety contract). It still writes nothing to `root`.
+ * @param {{root: string, runDoctests?: boolean}} opts
+ */
+export function verify({ root, runDoctests = false }) {
+  const { files, pkg, findings } = loadVerificationContext(root);
   findings.push(...checkDoctest({ files, pkg, repoRoot: root, exec: runDoctests }));
+  findings.push(...checkAttestation({ files, repoRoot: root }));
+  findings.push(...checkGherkin({ repoRoot: root }));
+  return buildScorecard(findings);
+}
+
+/**
+ * Async variant of `verify` that runs independent executable doctest child
+ * processes in parallel with bounded concurrency while preserving exact
+ * deterministic finding order.
+ *
+ * @param {{root: string, runDoctests?: boolean, concurrency?: number}} opts
+ */
+export async function verifyAsync({ root, runDoctests = false, concurrency }) {
+  const { files, pkg, findings } = loadVerificationContext(root);
+  const doctestFindings = await checkDoctestAsync({
+    files,
+    pkg,
+    repoRoot: root,
+    exec: runDoctests,
+    concurrency,
+  });
+  findings.push(...doctestFindings);
   findings.push(...checkAttestation({ files, repoRoot: root }));
   findings.push(...checkGherkin({ repoRoot: root }));
   return buildScorecard(findings);

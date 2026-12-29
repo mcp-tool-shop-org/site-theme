@@ -156,6 +156,7 @@ export function buildStarlightCustomCss(accentName) {
   --sl-color-bg: #09090b;
   --sl-color-bg-nav: #09090b;
   --sl-color-bg-sidebar: #09090b;
+  --sl-color-bg-inline-code: #27272a;
   --sl-color-black: #09090b;
   --sl-color-gray-6: #18181b;
   --sl-color-gray-5: #27272a;
@@ -183,6 +184,7 @@ export function buildStarlightCustomCss(accentName) {
   --sl-color-bg: #ffffff;
   --sl-color-bg-nav: #fafafa;
   --sl-color-bg-sidebar: #fafafa;
+  --sl-color-bg-inline-code: #f4f4f5;
   --sl-color-black: #ffffff;
   --sl-color-gray-6: #f4f4f5;
   --sl-color-gray-5: #e4e4e7;
@@ -203,10 +205,105 @@ export function buildStarlightCustomCss(accentName) {
   --ec-frm-frameBoxShdCssVal: none;
 }
 
+/* WCAG 2.2 AA (>= 4.5:1) contrast for 13px linked inline code in light mode */
+:root[data-theme='light'] .sl-markdown-content a code:not(:where(.not-content *)),
+:root[data-theme='light'] a code {
+  color: var(--sl-color-accent-high);
+  background-color: var(--sl-color-bg-inline-code, #f4f4f5);
+}
+
+:root[data-theme='light'] .sl-markdown-content a:hover code:not(:where(.not-content *)),
+:root[data-theme='light'] a:hover code {
+  color: var(--sl-color-white);
+  background-color: var(--sl-color-gray-5, #e4e4e7);
+}
+
+/* WCAG 2.2 SC 2.5.3 Label in Name: keep shortcut keycaps out of search button visible label */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}
+
+/* WCAG 2.2 SC 2.1.1 / 1.4.10: keyboard-focusable horizontal scroll for handbook tables */
+.sl-markdown-content .st-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.5rem;
+}
+
+.sl-markdown-content .st-table-wrap:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+.sl-markdown-content .st-table-wrap > table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  margin-top: 0;
+}
+
 .expressive-code .frame {
   border-radius: var(--ec-brdRad);
   overflow: hidden;
 }
+`;
+}
+
+export function buildStarlightSearchOverride() {
+  return `---
+/**
+ * WCAG 2.2 SC 2.5.3 (Label in Name) compliant Starlight Search override.
+ *
+ * Starlight's default Search trigger sets \`aria-label="Search"\` while revealing
+ * a visual \`<kbd>Ctrl K</kbd>\` shortcut inside the button via an inline script.
+ * Removing the inline \`<kbd>\` after Starlight's platform \`aria-keyshortcuts\`
+ * update keeps visible text ("Search") aligned with the accessible name while
+ * preserving Ctrl+K / Cmd+K and \`aria-keyshortcuts\`.
+ */
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+<DefaultSearch {...Astro.props}><slot /></DefaultSearch>
+
+<script is:inline>
+  (() => {
+    const openBtn = document.querySelector('site-search button[data-open-modal]');
+    if (!openBtn) return;
+    const shortcut = openBtn.querySelector('kbd');
+    if (shortcut) {
+      shortcut.setAttribute('aria-hidden', 'true');
+      shortcut.remove();
+    }
+  })();
+</script>
+
+<style is:global>
+  site-search button[data-open-modal] > kbd {
+    display: none !important;
+  }
+</style>
+`;
+}
+
+export function buildStarlightMarkdownContentOverride() {
+  return `---
+/**
+ * Accessible Starlight MarkdownContent override.
+ *
+ * Wraps Markdown \`<table>\` elements at build time in keyboard-focusable
+ * \`.st-table-wrap\` group containers with unique heading-derived \`aria-label\`
+ * attributes and \`scope="col"\` column headers (WCAG 2.2 SC 2.1.1 / 1.4.10 / 1.3.1),
+ * working natively with Astro 7 Sätteri without \`@astrojs/markdown-remark\`.
+ */
+import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import { wrapAccessibleTablesHtml } from '@mcptoolshop/site-theme/accessible-tables';
+
+const rawHtml = await Astro.slots.render('default');
+const html = wrapAccessibleTablesHtml(rawHtml);
+---
+
+<DefaultMarkdownContent {...Astro.props}><Fragment set:html={html} /></DefaultMarkdownContent>
 `;
 }
 
@@ -606,6 +703,18 @@ export const collections = {
     content: buildStarlightCustomCss(accentName),
   });
 
+  // 2b. Accessible Starlight Search & MarkdownContent overrides
+  plan.push({
+    dest: 'site/src/components/Search.astro',
+    target: join(siteDir, 'src', 'components', 'Search.astro'),
+    content: buildStarlightSearchOverride(),
+  });
+  plan.push({
+    dest: 'site/src/components/MarkdownContent.astro',
+    target: join(siteDir, 'src', 'components', 'MarkdownContent.astro'),
+    content: buildStarlightMarkdownContentOverride(),
+  });
+
   // 3. astro.config.mjs with Starlight integration
   plan.push({
     dest: 'site/astro.config.mjs',
@@ -625,6 +734,10 @@ export default defineConfig({
       title: '{{BRAND_NAME}}',
       description: '{{DESCRIPTION}}',
       disable404Route: true,
+      components: {
+        Search: './src/components/Search.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: '{{REPO_URL}}' },
       ],

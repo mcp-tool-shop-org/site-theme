@@ -1,18 +1,24 @@
 # site-theme: how it works
 
-Mapped at 2026-12-29 from commit 472d567 by Atlas 1.29.0.
+Mapped at 2026-12-29 from commit 217d729 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (60 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (64 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-29 (ecdec95)
+## What changed since 2026-12-29 (472d567)
 
-Nothing structural changed since 2026-12-29; 1 file added and 16 changed content.
+- the site now imports lib.
+- @mcptoolshop/site-theme now also runs lib/accessible-tables.mjs.
+- site/astro.config.mjs is now read by tests/dogfood-and-safety.test.mjs.
+- site/src/components/MarkdownContent.astro is now read by tests/dogfood-and-safety.test.mjs.
+- site/src/components/Search.astro is now read by tests/dogfood-and-safety.test.mjs.
+- And 2 more new writers and readers of places.
+- 6 files added and 47 changed content, across 8 parts.
 
 ## What comes in
 
-1. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 21 more.
+1. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 22 more.
 2. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs cli/init.mjs and tests/; checks types/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Release.** When a tag matching `v*` is pushed; or by hand. Runs cli/init.mjs and tests/; checks types/.
@@ -22,7 +28,7 @@ Nothing structural changed since 2026-12-29; 1 file added and 16 changed content
 
 ## What happens through @mcptoolshop/site-theme
 
-1. The package loads cli/front-door/index.mjs and cli/front-door/mcp.mjs in cli, 17 files in components, styles/theme.css in styles, and 4 files in types.
+1. The package loads cli/front-door/index.mjs and cli/front-door/mcp.mjs in cli, 17 files in components, lib/accessible-tables.mjs in lib, styles/theme.css in styles, and 4 files in types.
    1. Inside cli/front-door/index.mjs, `main` does, in order:
       1. `verify`
       2. `renderJson`
@@ -34,7 +40,6 @@ Nothing structural changed since 2026-12-29; 1 file added and 16 changed content
       8. `startServer`
    2. **`verify`** runs, in order: `finding`, `checkReferences`, `checkMinimality`, `checkDoctest`, `checkAttestation`, `checkGherkin` and `buildScorecard`.
    3. **`runAblationCli`** runs, in order: `syntheticCorpus`, `definePin`, `makeNodeExecutor` and `runAblation`.
-2. That reaches lib (2 files).
 
 ## Who reads the results
 
@@ -56,7 +61,7 @@ Nothing structural changed since 2026-12-29; 1 file added and 16 changed content
 
 ## What breaks what
 
-- **lib** is imported by 1 part (components), and by 1 more only from tests; it sits on the path of 4 doors.
+- **lib** is imported by 2 parts (components, the site), and by 1 more only from tests; it sits on the path of 4 doors.
 - **types** is imported by 1 part (the site) and sits on the path of 4 doors.
 - **components** is imported by 1 part (the site) and sits on the path of 2 doors.
 - **cli** is imported only from tests, by 1 part (tests), and sits on the path of 5 doors.
@@ -94,21 +99,21 @@ People write .claude/, .github/, docs/, receipts/, the repository root and site/
 
 ## Where to start
 
-.github/workflows/ci.yml → cli/init.mjs → cli/front-door/index.mjs → cli/front-door/ablation/index.mjs → cli/front-door/ablation/runner.mjs → cli/front-door/ablation/agent.mjs → cli/front-door/ablation/execute.mjs
+.github/workflows/ci.yml → cli/init.mjs → cli/front-door/index.mjs → cli/front-door/verify.mjs → cli/front-door/references.mjs → cli/front-door/extract.mjs
 
 Read those in order to follow one pull request end to end.
 
-Beside the path, cli/front-door/index.mjs also calls cli/front-door/verify.mjs, cli/front-door/report.mjs, cli/front-door/generate.mjs, cli/front-door/standard.mjs and 2 more files. Beside the path, cli/front-door/ablation/index.mjs also calls cli/front-door/ablation/corpus.mjs and cli/front-door/ablation/pin.mjs.
+Beside the path, cli/front-door/index.mjs also calls cli/front-door/report.mjs, cli/front-door/ablation/index.mjs, cli/front-door/generate.mjs, cli/front-door/standard.mjs and 2 more files. Beside the path, cli/front-door/verify.mjs also calls cli/front-door/model.mjs, cli/front-door/minimality.mjs, cli/front-door/doctest.mjs, cli/front-door/attestation.mjs and 2 more files.
 
 ## What this map cannot see
 
 - 2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
 - 5 writes and 5 reads use paths built at run time and are not named here.
-- 12 writes and 45 reads go to the directory the command is run in, not to this repository.
-- 11 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.
-- 7 writes go to a temporary directory, not to this repository.
-- 2 writes and 3 reads go to a path their caller passes, not to this repository.
-- 8 commands are built at run time and not followed, 3 of them in tests.
+- 12 writes and 47 reads go to the directory the command is run in, not to this repository.
+- 10 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.
+- 8 writes go to a temporary directory, not to this repository.
+- 2 writes and 4 reads go to a path their caller passes, not to this repository.
+- 11 commands are built at run time and not followed, 3 of them in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

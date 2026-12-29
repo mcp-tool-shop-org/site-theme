@@ -28,11 +28,11 @@ const secondaryHref = safeHref(secondaryCta.href);
 ---
 
 <section class="relative overflow-hidden rounded-3xl border border-edge bg-gradient-to-b from-surface-raised/60 to-surface px-6 py-16 md:px-12">
-  <div class="absolute inset-0 opacity-40 [background:radial-gradient(900px_circle_at_20%_20%,rgba(255,255,255,0.10),transparent_60%),radial-gradient(700px_circle_at_80%_30%,rgba(255,255,255,0.06),transparent_60%)]"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(900px_circle_at_20%_20%,rgba(255,255,255,0.10),transparent_60%),radial-gradient(700px_circle_at_80%_30%,rgba(255,255,255,0.06),transparent_60%)]"></div>
 
   <div class="relative">
     <div class="inline-flex items-center gap-2 rounded-full border border-edge bg-surface/60 px-3 py-1 text-xs text-muted">
-      <span class="h-2 w-2 rounded-full bg-accent"></span>
+      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-accent"></span>
       <span set:html={badge} />
     </div>
 
@@ -65,7 +65,7 @@ const secondaryHref = safeHref(secondaryCta.href);
     {previews.length > 0 && (
       <div class="mt-10 grid gap-4 md:grid-cols-3">
         {previews.map((p: { label: string; code: string; copyable?: boolean }) => (
-          <div class="rounded-2xl border border-edge bg-surface/60 p-5" data-copy-card>
+          <div class="min-w-0 rounded-2xl border border-edge bg-surface/60 p-5" data-copy-card>
             <div class="flex items-center justify-between gap-2">
               <p class="text-xs text-dim">{p.label}</p>
               {p.copyable !== false && (
@@ -80,7 +80,7 @@ const secondaryHref = safeHref(secondaryCta.href);
                 </button>
               )}
             </div>
-            <p tabindex="0" role="region" aria-label={`${p.label} code`} class="mt-2 overflow-x-auto rounded-md text-sm text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"><code>{p.code}</code></p>
+            <pre tabindex="0" role="region" aria-label={`${p.label} code`} class="mt-2 overflow-x-auto whitespace-pre rounded-md text-sm text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"><code>{p.code}</code></pre>
           </div>
         ))}
       </div>

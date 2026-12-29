@@ -9,17 +9,26 @@ interface Props {
   columns: Column[];
   rows: Record<string, string>[];
   emptyMessage?: string;
+  /** Unique accessible label for the scrollable table region; when omitted, region role is omitted. */
+  label?: string;
 }
 
-const { columns, rows, emptyMessage = 'No data yet.' } = Astro.props;
+const { columns, rows, emptyMessage = 'No data yet.', label } = Astro.props;
+const resolvedLabel = typeof label === 'string' && label.trim() ? label.trim() : undefined;
 ---
 
-<div class="bg-surface-raised border border-edge rounded-lg overflow-hidden">
+<div
+  tabindex="0"
+  role={resolvedLabel ? 'region' : undefined}
+  aria-label={resolvedLabel}
+  class="bg-surface-raised border border-edge rounded-lg overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+>
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-edge">
         {columns.map((col) => (
           <th
+            scope="col"
             class:list={[
               'px-4 py-3 font-medium text-dim',
               col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
@@ -34,16 +43,28 @@ const { columns, rows, emptyMessage = 'No data yet.' } = Astro.props;
       {rows.length > 0 ? (
         rows.map((row) => (
           <tr class="border-b border-edge/50 last:border-0 hover:bg-surface-strong/30 transition-colors">
-            {columns.map((col) => (
-              <td
-                class:list={[
-                  'px-4 py-3 text-body',
-                  col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
-                ]}
-              >
-                {row[col.key]}
-              </td>
-            ))}
+            {columns.map((col, i) =>
+              i === 0 ? (
+                <th
+                  scope="row"
+                  class:list={[
+                    'px-4 py-3 font-medium text-heading',
+                    col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
+                  ]}
+                >
+                  {row[col.key]}
+                </th>
+              ) : (
+                <td
+                  class:list={[
+                    'px-4 py-3 text-body',
+                    col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
+                  ]}
+                >
+                  {row[col.key]}
+                </td>
+              ),
+            )}
           </tr>
         ))
       ) : (

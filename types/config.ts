@@ -120,7 +120,7 @@ export interface DataTableSectionDef extends BaseSectionDef {
   kind: 'data-table';
   columns: string[];
   rows: string[][];
-  /** Accessible label for the scrollable table region (defaults to "Data table"). */
+  /** Unique accessible label for the scrollable table region (when omitted, region role is omitted to prevent duplicate landmarks). */
   label?: string;
 }
 

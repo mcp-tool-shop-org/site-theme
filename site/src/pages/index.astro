@@ -37,7 +37,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? Astro.url).href;
   {config.sections.map((s) => (
     <Section id={s.id} title={s.title} subtitle={s.subtitle}>
       {s.kind === 'features' && <FeatureGrid features={s.features} />}
-      {s.kind === 'data-table' && <DataTable columns={s.columns} rows={s.rows} />}
+      {s.kind === 'data-table' && <DataTable columns={s.columns} rows={s.rows} label={s.label ?? s.title} />}
       {s.kind === 'code-cards' && <CodeCardGrid cards={s.cards} />}
       {s.kind === 'api' && <ApiList apis={s.apis} />}
     </Section>

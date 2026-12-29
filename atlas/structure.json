@@ -319,7 +319,7 @@
     },
     {
       "dynamicReads": 5,
-      "dynamicSpawns": 5,
+      "dynamicSpawns": 8,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 5,
       "entryPoints": [
@@ -695,16 +695,38 @@
         },
         {
           "exports": [
-            "checkDoctest"
+            "checkDoctest",
+            "checkDoctestAsync",
+            "defaultDoctestConcurrency"
           ],
           "failurePaths": [
             {
+              "in": "resolveConcurrency",
+              "kind": "throw",
+              "line": 71
+            },
+            {
               "in": "compileCheck",
               "kind": "catch",
-              "line": 184
+              "line": 242
+            },
+            {
+              "in": "spawnAsync",
+              "kind": "catch",
+              "line": 273
+            },
+            {
+              "in": "spawnAsync",
+              "kind": "catch",
+              "line": 279
+            },
+            {
+              "in": "compileCheckAsync",
+              "kind": "catch",
+              "line": 324
             }
           ],
-          "hash": "006bc94693a2890c288f929191a9289f4df34f6db191d33028b385a6bd79a46e",
+          "hash": "b9db58e137353ce2084482ab7173c19d367624d96b718fbe674cd0da62d8a8c9",
           "importsFiles": [
             "cli/front-door/extract.mjs",
             "cli/front-door/model.mjs"
@@ -839,7 +861,7 @@
             "mainAsync",
             "parseFlags"
           ],
-          "hash": "40dfa9ec78e0cf560c03ba7f0b0e97243f930db9619c451d48b4bb1bc6afc74c",
+          "hash": "5a1519b069dfe737a1b69ef8023f958ba75696e5268e4df74b4623c48cfe63bd",
           "importsFiles": [
             "cli/front-door/ablation/index.mjs",
             "cli/front-door/eval.mjs",
@@ -884,6 +906,35 @@
               "calls": [
                 {
                   "line": 85,
+                  "name": "verifyAsync",
+                  "target": {
+                    "file": "cli/front-door/verify.mjs"
+                  }
+                },
+                {
+                  "line": 86,
+                  "name": "renderJson",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  }
+                },
+                {
+                  "line": 86,
+                  "name": "renderHuman",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "runVerifyAsync"
+            },
+            {
+              "calls": [
+                {
+                  "line": 92,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -898,7 +949,7 @@
             {
               "calls": [
                 {
-                  "line": 96,
+                  "line": 103,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -915,49 +966,52 @@
                 {
                   "inner": [
                     {
-                      "line": 58,
+                      "line": 49,
                       "name": "finding",
                       "target": {
                         "file": "cli/front-door/model.mjs"
-                      }
+                      },
+                      "via": "loadVerificationContext"
                     },
                     {
-                      "line": 84,
+                      "line": 75,
                       "name": "checkReferences",
                       "target": {
                         "file": "cli/front-door/references.mjs"
-                      }
+                      },
+                      "via": "loadVerificationContext"
                     },
                     {
-                      "line": 85,
+                      "line": 76,
                       "name": "checkMinimality",
                       "target": {
                         "file": "cli/front-door/minimality.mjs"
-                      }
+                      },
+                      "via": "loadVerificationContext"
                     },
                     {
-                      "line": 86,
+                      "line": 91,
                       "name": "checkDoctest",
                       "target": {
                         "file": "cli/front-door/doctest.mjs"
                       }
                     },
                     {
-                      "line": 87,
+                      "line": 92,
                       "name": "checkAttestation",
                       "target": {
                         "file": "cli/front-door/attestation.mjs"
                       }
                     },
                     {
-                      "line": 88,
+                      "line": 93,
                       "name": "checkGherkin",
                       "target": {
                         "file": "cli/front-door/gherkin.mjs"
                       }
                     },
                     {
-                      "line": 89,
+                      "line": 94,
                       "name": "buildScorecard",
                       "target": {
                         "file": "cli/front-door/scorecard.mjs"
@@ -1007,7 +1061,7 @@
                       "via": "planScaffold"
                     }
                   ],
-                  "line": 85,
+                  "line": 92,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -1015,14 +1069,14 @@
                   "via": "runInit"
                 },
                 {
-                  "line": 128,
+                  "line": 135,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
                   }
                 },
                 {
-                  "line": 96,
+                  "line": 103,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -1063,7 +1117,7 @@
                       }
                     }
                   ],
-                  "line": 132,
+                  "line": 139,
                   "name": "runAblationCli",
                   "target": {
                     "file": "cli/front-door/ablation/index.mjs"
@@ -1082,7 +1136,7 @@
                       "target": null
                     }
                   ],
-                  "line": 134,
+                  "line": 141,
                   "name": "startServer",
                   "target": {
                     "file": "cli/front-door/mcp.mjs"
@@ -1097,8 +1151,35 @@
             {
               "calls": [
                 {
+                  "branch": "action === 'verify'",
+                  "line": 85,
+                  "name": "verifyAsync",
+                  "target": {
+                    "file": "cli/front-door/verify.mjs"
+                  },
+                  "via": "runVerifyAsync"
+                },
+                {
+                  "branch": "action === 'verify'",
+                  "line": 86,
+                  "name": "renderJson",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  },
+                  "via": "runVerifyAsync"
+                },
+                {
+                  "branch": "action === 'verify'",
+                  "line": 86,
+                  "name": "renderHuman",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  },
+                  "via": "runVerifyAsync"
+                },
+                {
                   "branch": "action === 'ablation'",
-                  "line": 147,
+                  "line": 159,
                   "name": "runAblationCliAsync",
                   "target": {
                     "file": "cli/front-door/ablation/index.mjs"
@@ -1129,7 +1210,7 @@
                   "via": "runVerify"
                 },
                 {
-                  "line": 85,
+                  "line": 92,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -1137,7 +1218,7 @@
                   "via": "runInit"
                 },
                 {
-                  "line": 128,
+                  "line": 135,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1145,7 +1226,7 @@
                   "via": "main"
                 },
                 {
-                  "line": 96,
+                  "line": 103,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -1153,7 +1234,7 @@
                   "via": "runEvalCli"
                 },
                 {
-                  "line": 132,
+                  "line": 139,
                   "name": "runAblationCli",
                   "target": {
                     "file": "cli/front-door/ablation/index.mjs"
@@ -1161,7 +1242,7 @@
                   "via": "main"
                 },
                 {
-                  "line": 134,
+                  "line": 141,
                   "name": "startServer",
                   "target": {
                     "file": "cli/front-door/mcp.mjs"
@@ -1404,7 +1485,8 @@
           "entry": "verify",
           "entryRule": 3,
           "exports": [
-            "verify"
+            "verify",
+            "verifyAsync"
           ],
           "failurePaths": [
             {
@@ -1418,7 +1500,7 @@
               "line": 36
             }
           ],
-          "hash": "aada9b90d9dd3c06836785b04f94fd27237e591a900cedb4158e6c094adcd1bc",
+          "hash": "35553e2b9036fa646f89abdcd53a7a2bc95ea03e210309465d224c4021776655",
           "importsFiles": [
             "cli/front-door/attestation.mjs",
             "cli/front-door/doctest.mjs",
@@ -1433,49 +1515,81 @@
             {
               "calls": [
                 {
-                  "line": 58,
+                  "line": 49,
                   "name": "finding",
                   "target": {
                     "file": "cli/front-door/model.mjs"
                   }
                 },
                 {
-                  "line": 84,
+                  "line": 75,
                   "name": "checkReferences",
                   "target": {
                     "file": "cli/front-door/references.mjs"
                   }
                 },
                 {
-                  "line": 85,
+                  "line": 76,
                   "name": "checkMinimality",
                   "target": {
                     "file": "cli/front-door/minimality.mjs"
                   }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "loadVerificationContext"
+            },
+            {
+              "calls": [
+                {
+                  "line": 49,
+                  "name": "finding",
+                  "target": {
+                    "file": "cli/front-door/model.mjs"
+                  },
+                  "via": "loadVerificationContext"
                 },
                 {
-                  "line": 86,
+                  "line": 75,
+                  "name": "checkReferences",
+                  "target": {
+                    "file": "cli/front-door/references.mjs"
+                  },
+                  "via": "loadVerificationContext"
+                },
+                {
+                  "line": 76,
+                  "name": "checkMinimality",
+                  "target": {
+                    "file": "cli/front-door/minimality.mjs"
+                  },
+                  "via": "loadVerificationContext"
+                },
+                {
+                  "line": 91,
                   "name": "checkDoctest",
                   "target": {
                     "file": "cli/front-door/doctest.mjs"
                   }
                 },
                 {
-                  "line": 87,
+                  "line": 92,
                   "name": "checkAttestation",
                   "target": {
                     "file": "cli/front-door/attestation.mjs"
                   }
                 },
                 {
-                  "line": 88,
+                  "line": 93,
                   "name": "checkGherkin",
                   "target": {
                     "file": "cli/front-door/gherkin.mjs"
                   }
                 },
                 {
-                  "line": 89,
+                  "line": 94,
                   "name": "buildScorecard",
                   "target": {
                     "file": "cli/front-door/scorecard.mjs"
@@ -1486,6 +1600,66 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "verify"
+            },
+            {
+              "calls": [
+                {
+                  "line": 49,
+                  "name": "finding",
+                  "target": {
+                    "file": "cli/front-door/model.mjs"
+                  },
+                  "via": "loadVerificationContext"
+                },
+                {
+                  "line": 75,
+                  "name": "checkReferences",
+                  "target": {
+                    "file": "cli/front-door/references.mjs"
+                  },
+                  "via": "loadVerificationContext"
+                },
+                {
+                  "line": 76,
+                  "name": "checkMinimality",
+                  "target": {
+                    "file": "cli/front-door/minimality.mjs"
+                  },
+                  "via": "loadVerificationContext"
+                },
+                {
+                  "line": 106,
+                  "name": "checkDoctestAsync",
+                  "target": {
+                    "file": "cli/front-door/doctest.mjs"
+                  }
+                },
+                {
+                  "line": 114,
+                  "name": "checkAttestation",
+                  "target": {
+                    "file": "cli/front-door/attestation.mjs"
+                  }
+                },
+                {
+                  "line": 115,
+                  "name": "checkGherkin",
+                  "target": {
+                    "file": "cli/front-door/gherkin.mjs"
+                  }
+                },
+                {
+                  "line": 116,
+                  "name": "buildScorecard",
+                  "target": {
+                    "file": "cli/front-door/scorecard.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "verifyAsync"
             }
           ]
         },
@@ -1495,6 +1669,8 @@
           "exports": [
             "applyVars",
             "buildStarlightCustomCss",
+            "buildStarlightMarkdownContentOverride",
+            "buildStarlightSearchOverride",
             "deriveBadge",
             "extractRepoName",
             "parseArgs",
@@ -1512,35 +1688,35 @@
             {
               "in": "shouldTokenReplace",
               "kind": "catch",
-              "line": 241
+              "line": 338
             },
             {
               "in": "getAvailableTemplates",
               "kind": "catch",
-              "line": 311
+              "line": 408
             },
             {
               "in": "runInit",
               "kind": "catch",
-              "line": 374
+              "line": 471
             },
             {
               "in": "readRepoVars",
               "kind": "catch",
-              "line": 542
+              "line": 639
             },
             {
               "in": "runHandbook",
               "kind": "catch",
-              "line": 773
+              "line": 886
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 822
+              "line": 935
             }
           ],
-          "hash": "1c031498f21f4ef78782f4b414544eb46d3ee96bd2ec126f388b1d040f046722",
+          "hash": "cdfbea2fb115ab7168e4a3f10b7966536bd5f43dda3bd10302ddd534d49acc43",
           "importsFiles": [
             "cli/front-door/index.mjs"
           ],
@@ -1552,8 +1728,35 @@
                   "branch": "argv[2] === 'front-door'",
                   "inner": [
                     {
+                      "branch": "action === 'verify'",
+                      "line": 85,
+                      "name": "verifyAsync",
+                      "target": {
+                        "file": "cli/front-door/verify.mjs"
+                      },
+                      "via": "runVerifyAsync"
+                    },
+                    {
+                      "branch": "action === 'verify'",
+                      "line": 86,
+                      "name": "renderJson",
+                      "target": {
+                        "file": "cli/front-door/report.mjs"
+                      },
+                      "via": "runVerifyAsync"
+                    },
+                    {
+                      "branch": "action === 'verify'",
+                      "line": 86,
+                      "name": "renderHuman",
+                      "target": {
+                        "file": "cli/front-door/report.mjs"
+                      },
+                      "via": "runVerifyAsync"
+                    },
+                    {
                       "branch": "action === 'ablation'",
-                      "line": 147,
+                      "line": 159,
                       "name": "runAblationCliAsync",
                       "target": {
                         "file": "cli/front-door/ablation/index.mjs"
@@ -1584,7 +1787,7 @@
                       "via": "runVerify"
                     },
                     {
-                      "line": 85,
+                      "line": 92,
                       "name": "generate",
                       "target": {
                         "file": "cli/front-door/generate.mjs"
@@ -1592,7 +1795,7 @@
                       "via": "runInit"
                     },
                     {
-                      "line": 128,
+                      "line": 135,
                       "name": "renderStandard",
                       "target": {
                         "file": "cli/front-door/standard.mjs"
@@ -1600,7 +1803,7 @@
                       "via": "main"
                     },
                     {
-                      "line": 96,
+                      "line": 103,
                       "name": "runEval",
                       "target": {
                         "file": "cli/front-door/eval.mjs"
@@ -1608,7 +1811,7 @@
                       "via": "runEvalCli"
                     },
                     {
-                      "line": 132,
+                      "line": 139,
                       "name": "runAblationCli",
                       "target": {
                         "file": "cli/front-door/ablation/index.mjs"
@@ -1616,7 +1819,7 @@
                       "via": "main"
                     },
                     {
-                      "line": 134,
+                      "line": 141,
                       "name": "startServer",
                       "target": {
                         "file": "cli/front-door/mcp.mjs"
@@ -1624,7 +1827,7 @@
                       "via": "main"
                     }
                   ],
-                  "line": 831,
+                  "line": 944,
                   "name": "mainAsync",
                   "target": {
                     "file": "cli/front-door/index.mjs"
@@ -1647,7 +1850,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 3,
+          "reads": 4,
           "where": [
             "caller"
           ],
@@ -1689,7 +1892,7 @@
           "writes": 0
         },
         {
-          "reads": 3,
+          "reads": 2,
           "where": [
             "caller",
             "cwd",
@@ -1788,7 +1991,7 @@
           "writes": 0
         },
         {
-          "reads": 7,
+          "reads": 9,
           "where": [
             "cwd:site/"
           ],
@@ -1806,11 +2009,11 @@
           "where": [
             "temp"
           ],
-          "writes": 7
+          "writes": 8
         }
       ],
-      "outsideReads": 59,
-      "outsideWrites": 21,
+      "outsideReads": 61,
+      "outsideWrites": 22,
       "role": "code",
       "testRunners": [
         "vitest"
@@ -1827,11 +2030,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "69a0aa9b97f69fbe098f3c3ef1ce48b4896f109fd0a5bb209148d10f79a17e9c",
+          "hash": "9d36f467ec49e373a296daf6913e7c805e8332c76e58daa041ec71c66880e835",
           "path": "components/ApiList.astro"
         },
         {
-          "hash": "a3aae4a7abe379668212a01f518a160839d4825d3fa66ce2459bdbf49e9e5bb2",
+          "hash": "cdf9a63a1e8df87cd72edc25de40d3bad138d98fa86ef36959ed74014d92c63a",
           "importsFiles": [
             "lib/package-link.mjs",
             "lib/safe-href.mjs"
@@ -1839,7 +2042,7 @@
           "path": "components/BaseLayout.astro"
         },
         {
-          "hash": "07abd85d150134e1a0b150ed03ab81db8c5f25af4c5a06fed784228de24035bf",
+          "hash": "38120d7e1def6ca6a9912445fdd65c6c4258497bc3956dbbe6383d3bfc2d90d2",
           "path": "components/CodeCardGrid.astro"
         },
         {
@@ -1854,7 +2057,7 @@
           "path": "components/CtaBanner.astro"
         },
         {
-          "hash": "29717f8a6cacacb34151efcab967745edeceffcd1ccdaf2a385eec484dedd872",
+          "hash": "c316b965f4491fa872b666a86967629436346c3ef3b580b88bd587d12c107e0d",
           "path": "components/DataTable.astro"
         },
         {
@@ -1873,7 +2076,7 @@
           "path": "components/FilterBar.astro"
         },
         {
-          "hash": "9924fa0dae1a6b9fccdec6fb18c8951cc282374fe2e2d68f31cff657311db2c2",
+          "hash": "db6df19f610057a8f820112fcd38158a43abb69cabb44e15838a299233d08aa0",
           "importsFiles": [
             "lib/safe-href.mjs"
           ],
@@ -1978,6 +2181,13 @@
       "files": [
         {
           "exports": [
+            "wrapAccessibleTablesHtml"
+          ],
+          "hash": "10fa6271274f10da8b1cc0a229d6e4ead8cc06d15f589aa3b38318d828457dcd",
+          "path": "lib/accessible-tables.mjs"
+        },
+        {
+          "exports": [
             "bindCopyButtons",
             "copyText"
           ],
@@ -1995,6 +2205,13 @@
           ],
           "hash": "982afc6bac6492b1a6e8bea0cde0388ce7614725139b86da3256f1b9a27ef03d",
           "path": "lib/copy-button.mjs"
+        },
+        {
+          "exports": [
+            "bindMobileNav"
+          ],
+          "hash": "6f1cfdcc62e1e4496df38e0e7c4e9cabb046dd6509d40d11cd0b39b367311e85",
+          "path": "lib/mobile-nav.mjs"
         },
         {
           "exports": [
@@ -2033,7 +2250,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 3,
+      "testedBy": 5,
       "unresolvedSites": 0
     },
     {
@@ -2092,7 +2309,7 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "d7c2d120b0d011a8a756909e3ca4602be67bb429aeb2e6f8116021cfdbbe6495",
+          "hash": "299c0de60b059d07ae0e974e71caad0f4729233d8d000dc48e8feb991d57ec69",
           "path": "CHANGELOG.md"
         },
         {
@@ -2164,11 +2381,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "72dd65beda5cca3353a12c752f2ce39007af5ea07b3da19d3a2f0d57683c872e",
+          "hash": "490668536950bbd1725068237401f4f16ba71618b878dbf1c8d350d2757c820c",
           "path": "package-lock.json"
         },
         {
-          "hash": "2bfd75edbddf03aad73976cadf73e1e04cfcaaa087abc5d8ec7b569af33f1b79",
+          "hash": "dcb5c19159b42d52bda08406890292d6e05bcd4b60a735ad82dadcad0ad0e5a9",
           "path": "package.json"
         },
         {
@@ -2220,7 +2437,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "1f2c655ff40799f397afb241d21ef2ac5f02d58bcf4e348bf770a59d5ecd17a8",
+          "hash": "50a75c86615224d9c0bbb9cde6940dcdcdafb43fd978d1c10230af8547bea002",
           "importNames": [
             {
               "form": "import",
@@ -2276,7 +2493,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "85809a9a32aab8286cb033ee1c08226d33aea6f02196358c0139fe2590e4e344",
+          "hash": "35ac3baf99c2b35b1d132ad958b71ee9fb311d4ce0f071c6b2ad1b5cb0963e0d",
           "path": "site/package-lock.json"
         },
         {
@@ -2290,6 +2507,73 @@
         {
           "hash": "7cb0c846a53f56eb808aa241eb36948c472dbc38a42824d5e68b1167e8cbefad",
           "path": "site/public/og.png"
+        },
+        {
+          "hash": "c99fcb2deb18aefc10f5dea9998860b9647d00f8664789de57856de4b98a22b7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/MarkdownContent.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "wrapAccessibleTablesHtml"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/accessible-tables",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "lib/accessible-tables.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
+          "path": "site/src/components/MarkdownContent.astro"
+        },
+        {
+          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
         },
         {
           "constantOnly": true,
@@ -2365,7 +2649,7 @@
           "path": "site/src/content/docs/handbook/templates.md"
         },
         {
-          "hash": "da5fb41caa5e3997acb46d122e0488e575a0dca1ba8b8e464a2f9c849210ebfa",
+          "hash": "21ac4d2f18c2442a5ea07aefd290c92dfe669d46f07ce47c7e3ff3a9b9c3f4c6",
           "importNames": [
             {
               "form": "import",
@@ -2516,7 +2800,7 @@
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "a725b06965fa159605cd28acca73fbd6006c54f38c70736725ce6997fedb8edf",
+          "hash": "79296685f88278fdd3f8d011383c9ff760f54b1f4ce5c1c8f0cc7c8916a213c0",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -2614,31 +2898,31 @@
           "path": "templates/app/site/package.json"
         },
         {
-          "hash": "fcc102ad93431e3edafa1519de5c753d36d586d025ab1ac5a5687ca578e613df",
+          "hash": "12545d0ffbf2b6aa252a24d344d42482cc62d1cdb8f13a192a5bf2862c7c8a82",
           "path": "templates/app/site/src/components/app/AccessDenied.astro"
         },
         {
-          "hash": "9ee1a1a05f667e6e3fe890df02816c5361c80411c768a1aafc5c5dcb50b85e8c",
+          "hash": "28434738b0791665dd4b99fb5e2399fa0674ce9b1563ad42f3168ca901491b09",
           "path": "templates/app/site/src/components/app/Breadcrumbs.astro"
         },
         {
-          "hash": "857d1e2f146d679067970f361cc8c76d834b2ef8a0a04ab0672a82b9be02311f",
+          "hash": "2741ad2b1117cec24afc33c68e34b9a749a47a04f5a3d24dfdd187802005d67f",
           "path": "templates/app/site/src/components/app/DataTable.astro"
         },
         {
-          "hash": "3e855bbda56714da4f3168dad1922d4781920098faa2052eac7c4900ca44d2d7",
+          "hash": "03e56f3d919dd7d7c5470af3a6db30e8021d181efebda86ddd0a1b78d1d2660b",
           "path": "templates/app/site/src/components/app/EmptyState.astro"
         },
         {
-          "hash": "26e7cefe3bcecb2a58e110103dd565ce3969d9d9862fa055a8b37bbc93644501",
+          "hash": "6204159ee09a79ed9da1343df477cce98490b3009a618de65776a71432719c76",
           "path": "templates/app/site/src/components/app/FormField.astro"
         },
         {
-          "hash": "920045e2e3cb4714751e836b938654ca8c66d7553b5d99355bf3c1ca97d0933e",
+          "hash": "ad3e5cbee8fa4ef0ec821e9365e0a79b5081da6edcf1e744e1297343381e3cc6",
           "path": "templates/app/site/src/components/app/PlanCards.astro"
         },
         {
-          "hash": "0730585c95d27e3aaf12170ce073dce2992fb3498b71a04b517354beebc830a8",
+          "hash": "538480a5316b112a7eefa4b659ffb6550fffe187d31cc2419cb4c83712bbf4a6",
           "importsFiles": [
             "templates/app/site/src/config/site.config.ts",
             "templates/app/site/src/lib/auth.ts",
@@ -2647,7 +2931,7 @@
           "path": "templates/app/site/src/components/app/SettingsNav.astro"
         },
         {
-          "hash": "0fdbec711c675e63f82960bbaa72bdcb9f67d1eabe4eceb4db2d74c9ad22e65d",
+          "hash": "ff6e5b797b8b8b4b70e6fbbd741a9350a9bd20a08b43f8765b9339385382f3f5",
           "importsFiles": [
             "templates/app/site/src/config/site.config.ts",
             "templates/app/site/src/lib/features.ts"
@@ -2659,7 +2943,7 @@
           "path": "templates/app/site/src/components/app/StatCards.astro"
         },
         {
-          "hash": "5c404fd6e6690014ca0d3fa3267c727d8711525b4d2ef528c63e1104211836ce",
+          "hash": "0414cf0ff03a3ad61b9d90d9204a105eaaaeb015602bb8a9187fd56e7ead47e7",
           "importOrder": [
             "templates/app/site/src/components/app/WorkspaceSwitcher.astro",
             "templates/app/site/src/components/app/UserMenu.astro"
@@ -2671,11 +2955,11 @@
           "path": "templates/app/site/src/components/app/Topbar.astro"
         },
         {
-          "hash": "9e86eb6deb199d7ff4a8ac7fcc79139f0d6e040d4f2e762b58f2d38b0f0cbeb6",
+          "hash": "df077d2db6299d959f104ff94c1af43b0ee537f897b659e05d0f185f4059b5b7",
           "path": "templates/app/site/src/components/app/UserMenu.astro"
         },
         {
-          "hash": "b618f9a2d274a62440e3c64b18578470a30a72fef8a67ab82dc5fd77db3a057d",
+          "hash": "4ce27aa519f36d3b660ef1d2d391fe3c196034ccb71a0a5f4878583e197505ef",
           "importsFiles": [
             "templates/app/site/src/lib/workspaces.ts"
           ],
@@ -2731,7 +3015,7 @@
           "path": "templates/app/site/src/data/projects.ts"
         },
         {
-          "hash": "cb21f6fd4835eccc1953d56aa203cb86c7a370db230f9a185aabc141500255de",
+          "hash": "1b37a1febdfd22e982fba680a02b89dd0d1ffc1cd9169ba22744021d6537a831",
           "importOrder": [
             "templates/app/site/src/styles/global.css",
             "templates/app/site/src/components/app/Sidebar.astro",
@@ -2759,7 +3043,7 @@
           "path": "templates/app/site/src/layouts/AuthLayout.astro"
         },
         {
-          "hash": "1b321f2314fec83edc7c0fa10e9bf687e21756ab3e541d3523b8cf70081f85e7",
+          "hash": "4c6d0d55b2b1b12bafb1e13fd1158bae48e2e5c30e9e28439f9bc3d865734b8c",
           "importOrder": [
             "templates/app/site/src/layouts/AppShell.astro",
             "templates/app/site/src/components/app/SettingsNav.astro"
@@ -2783,10 +3067,10 @@
             {
               "in": "resolveSafeRedirect",
               "kind": "catch",
-              "line": 47
+              "line": 49
             }
           ],
-          "hash": "4dfc1b61e554c94a452ffa94aba43e41452af342bee6f6d1c9b8f696c723cbb3",
+          "hash": "2ce9f1649e4f54028982be67e715dc6734063228813d35e6180cd6e589862fdf",
           "path": "templates/app/site/src/lib/auth.ts"
         },
         {
@@ -2829,7 +3113,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "26cc6c05b03b2e3b0f58fe40cfccf73e9dd6713aec34b798509c6bf1dd880f01",
+          "hash": "b7dab6e402a14df98a705452c30700256a21d567bd9f5f421d63f018fe807e4e",
           "importOrder": [
             "templates/app/site/src/layouts/AppShell.astro",
             "templates/app/site/src/components/app/StatCards.astro",
@@ -2850,7 +3134,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "f0164f70ba5301131a9c85f6bcec29cde66b7ac789459dcc94f423e4f4f7f433",
+          "hash": "f6154f46b9febea5a4d6a63a8dee53b9b8cb6f5d92eed602d50d778e9b6815c7",
           "importOrder": [
             "templates/app/site/src/layouts/AppShell.astro",
             "templates/app/site/src/components/app/Breadcrumbs.astro",
@@ -2867,7 +3151,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "d1b21b67ae0859f05b69a08217e148f571fb973260b5aa2853081074785d74b4",
+          "hash": "7ee7eda24cc20b70df0b62e2187b9eee2d3a667cdc9cf20acd048d5674211f53",
           "importOrder": [
             "templates/app/site/src/layouts/AppShell.astro",
             "templates/app/site/src/components/app/DataTable.astro",
@@ -2886,7 +3170,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "11c65e2c5337fbb988e63688099f825ce885d8f34c1cca8a165959a34fd009d7",
+          "hash": "9ec44114f60bac7a4f09ee2896afc4916ad83566076fcab0486aeb77aaf5f3a3",
           "importOrder": [
             "templates/app/site/src/layouts/SettingsLayout.astro",
             "templates/app/site/src/components/app/AccessDenied.astro",
@@ -2909,7 +3193,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "8f6530b7bc921d17db8756368f6b6a49f9088ffd9e5b0814ac1a60edb368f189",
+          "hash": "50b3db8768ed155320c688cf47b19339000af064c54d12f1bbf695c4531897e6",
           "importOrder": [
             "templates/app/site/src/layouts/SettingsLayout.astro",
             "templates/app/site/src/components/app/FormField.astro",
@@ -2928,7 +3212,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "7887ef91cc594ea8502039ed7c92ea318bb19c5b2551203c3e33d950add37034",
+          "hash": "9db9b32b38ff93ad9805fc29abb522ec5aa3d295dffe3a257130e35a22710ce4",
           "importOrder": [
             "templates/app/site/src/layouts/SettingsLayout.astro",
             "templates/app/site/src/components/app/FormField.astro",
@@ -2945,7 +3229,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "a7e70ccc1b97b874099a1dc1a7657c2c31b3f34d6a34f5898a7959752d00705a",
+          "hash": "913d3f95346d01f056665ec37205052ff9444a7fae313643aea793c5b7221110",
           "importOrder": [
             "templates/app/site/src/layouts/SettingsLayout.astro",
             "templates/app/site/src/components/app/AccessDenied.astro",
@@ -2979,7 +3263,7 @@
           "path": "templates/app/site/src/pages/auth/forgot-password.astro"
         },
         {
-          "hash": "291497e13d70a02a000a4103aaca84eade4dd2d6486fa7f790358efccc049a17",
+          "hash": "214394164f9a91ab37552a49e42e53fddeb32e1d816d4d82a33437d3b517a686",
           "importOrder": [
             "templates/app/site/src/layouts/AuthLayout.astro",
             "templates/app/site/src/components/app/FormField.astro"
@@ -3028,7 +3312,7 @@
           "path": "templates/default/global.css.tpl"
         },
         {
-          "hash": "81698e0e5a667087f0e4616cc75454073db5c3f769372f5755c2cf6115872158",
+          "hash": "df0985c7e65fb743c86099f313006d4b8e294aba73c53e6149b21541c883136d",
           "path": "templates/default/index.astro.tpl"
         },
         {
@@ -3199,7 +3483,41 @@
       "externals": 0,
       "files": [
         {
-          "hash": "afbc8761007d85b16d9fc6af99488e2ac8813abc2801d190ebd42fcface472ff",
+          "hash": "db14df455b3d8ebfe38b11a66494e256678a55c65012e8e882f8eb66b62d20f1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "lib/accessible-tables.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/accessible-tables.test.mjs",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "8a0a6764aad6ac9bceb404e89b450f48039c974efbbe37b45977ef0ca3678fcf",
           "importNames": [
             {
               "form": "import",
@@ -3251,7 +3569,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4fe1a006d886729cea037f8840b9497425df021e280f1de454375b8cb11ffd75",
+          "hash": "b602df2152e5a8011cd2808eafe4cf0b3906d227c460d3931a12e49a608715cd",
           "importNames": [
             {
               "form": "import",
@@ -3274,6 +3592,7 @@
           ],
           "names": [
             "lib/copy-button.mjs",
+            "lib/mobile-nav.mjs",
             "lib/package-link.mjs"
           ],
           "packages": [
@@ -3286,7 +3605,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1c26b30947c3af80f09f443f2f17d221586976ea1d3079dd53bb08a0326e9dcf",
+          "hash": "0cfe8b6725abc61b99edd3d8e72314b2eb0c2a1edeea83fe6ce3a0a8d5c335db",
           "importNames": [
             {
               "form": "import",
@@ -3330,7 +3649,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "93776954fbb81fe994d800d56fc080d80404481a8f567f0845bd86c75280495c",
+          "hash": "a78ec380c5ea58b3c84e8148275f52b0f6cbe024106f781b636ce2388047b799",
           "importNames": [
             {
               "form": "import",
@@ -3401,7 +3720,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "735e7821366d200b05ccb0b8f9cfa63dd4176066ec0018574adb781aa1700c89",
+          "hash": "0b4cf42f79542f74c9471f81184d0189b88b38c7a8c0c70942204a4260c71ebd",
           "importNames": [
             {
               "form": "import",
@@ -3858,7 +4177,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a30871685293a2f62d41b31d1e140e778817f02df1d191f9b1c2e4c48f982a8c",
+          "hash": "02089bdd772af671ce45bd36e1d8537ff4cae5981c2107fd8d78e8a106289ac8",
           "importNames": [
             {
               "form": "import",
@@ -3898,11 +4217,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "f834eecb6c2e97b955b016c5aef2ba086b9704a2bfc63228b4b0de9565068202",
+          "hash": "96e631651be616633dddb1dd4023b4a0102bf974b68570ee5e57bd7a7aa7bb43",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -3920,7 +4239,8 @@
             }
           ],
           "importsFiles": [
-            "cli/front-door/doctest.mjs"
+            "cli/front-door/doctest.mjs",
+            "cli/front-door/verify.mjs"
           ],
           "packages": [
             {
@@ -4293,6 +4613,43 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "23eb62055c70fd41cb89d946d32f6da36ea83c1dc4d4c019db44f22e2d205b5e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "lib/mobile-nav.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "tests/mobile-nav.test.mjs",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "cf09379e694420090a64d3902f353d13bba12e7f374482c9f2377bc45a6de68e",
           "importNames": [
             {
@@ -4457,7 +4814,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "99ba4a6cc91481445d502719cb282c353fb75bb197e7e36b751599ddb44a447b",
+          "hash": "fd9121ce5dc572b4f2c34992f1b687d433dc341933bb8bd2c7489008f8025656",
           "importsFiles": [
             "types/docs-config.ts",
             "types/portfolio-config.ts",
@@ -4729,7 +5086,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 32
+          "files": 34
         },
         {
           "boundary": "types",
@@ -4740,10 +5097,10 @@
           "boundary": "lib",
           "depth": 1,
           "enters": {
-            "file": "lib/copy-button.mjs",
-            "from": "tests/copy-button.test.mjs"
+            "file": "lib/accessible-tables.mjs",
+            "from": "tests/accessible-tables.test.mjs"
           },
-          "files": 3
+          "files": 5
         }
       ],
       "readers": [],
@@ -4787,7 +5144,7 @@
         {
           "config": "vitest.config.mjs",
           "coverage": true,
-          "files": 32,
+          "files": 34,
           "job": "lint-and-test",
           "junit": true,
           "runner": "vitest",
@@ -5119,7 +5476,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         },
         {
           "boundary": "components",
@@ -5131,6 +5488,15 @@
           "files": 7
         },
         {
+          "boundary": "lib",
+          "depth": 1,
+          "enters": {
+            "file": "lib/accessible-tables.mjs",
+            "from": "site/src/components/MarkdownContent.astro"
+          },
+          "files": 3
+        },
+        {
           "boundary": "types",
           "depth": 1,
           "enters": {
@@ -5138,15 +5504,6 @@
             "from": "site/src/site-config.ts"
           },
           "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 2,
-          "enters": {
-            "file": "lib/package-link.mjs",
-            "from": "components/BaseLayout.astro"
-          },
-          "files": 2
         }
       ],
       "readers": [],
@@ -5507,7 +5864,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 32
+          "files": 34
         },
         {
           "boundary": "types",
@@ -5518,10 +5875,10 @@
           "boundary": "lib",
           "depth": 1,
           "enters": {
-            "file": "lib/copy-button.mjs",
-            "from": "tests/copy-button.test.mjs"
+            "file": "lib/accessible-tables.mjs",
+            "from": "tests/accessible-tables.test.mjs"
           },
-          "files": 3
+          "files": 5
         }
       ],
       "readers": [],
@@ -5568,7 +5925,7 @@
       "tests": [
         {
           "config": "vitest.config.mjs",
-          "files": 32,
+          "files": 34,
           "job": "verify",
           "runner": "vitest",
           "step": "Typecheck + test + lint + front-door verify",
@@ -5690,6 +6047,11 @@
           "files": 17
         },
         {
+          "boundary": "lib",
+          "depth": 0,
+          "files": 3
+        },
+        {
           "boundary": "styles",
           "depth": 0,
           "files": 1
@@ -5698,15 +6060,6 @@
           "boundary": "types",
           "depth": 0,
           "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 1,
-          "enters": {
-            "file": "lib/package-link.mjs",
-            "from": "components/BaseLayout.astro"
-          },
-          "files": 2
         }
       ],
       "readers": [],
@@ -5788,6 +6141,10 @@
           "runKind": "executes"
         },
         {
+          "path": "lib/accessible-tables.mjs",
+          "runKind": "executes"
+        },
+        {
           "path": "styles/theme.css",
           "runKind": "executes"
         },
@@ -5808,7 +6165,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 24,
+      "runsCount": 25,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -5885,6 +6242,11 @@
     {
       "from": "site",
       "kind": "file",
+      "to": "lib"
+    },
+    {
+      "from": "site",
+      "kind": "file",
       "to": "types"
     },
     {
@@ -5902,8 +6264,8 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "472d567668a670fecb18a46c8f93304abad59cef",
-    "tracked": 288
+    "commit": "217d729abafbaf7a245d92aedb0a62d7ff4aa7d5",
+    "tracked": 294
   },
   "landings": [
     {
@@ -6299,6 +6661,18 @@
     {
       "readers": [
         {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/cli.test.mjs",
           "call": "literal",
           "confidence": "ast",
@@ -6306,6 +6680,30 @@
         }
       ],
       "target": "site/public/favicon.svg",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/MarkdownContent.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/dogfood-and-safety.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/Search.astro",
       "writers": []
     },
     {
@@ -6328,6 +6726,18 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/components-a11y.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/pages/index.astro",
       "writers": []
     },
     {
@@ -6421,6 +6831,12 @@
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
+        },
+        {
+          "by": "tests/components-a11y.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "templates/default/index.astro.tpl",
@@ -6511,7 +6927,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.4.0"
+      "version": "2.4.1"
     },
     {
       "name": "site",
@@ -6714,11 +7130,11 @@
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
       "repository": "https://github.com/mcp-tool-shop-org/site-theme",
-      "version": "2.4.0"
+      "version": "2.4.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 32,
+  "testFiles": 34,
   "unassigned": []
 }

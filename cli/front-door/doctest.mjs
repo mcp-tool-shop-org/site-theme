@@ -36,10 +36,10 @@
  * EXTERNAL_VERIFIER        3 — examples are executed/compiled out-of-process; the runtime, not a model, is the judge.
  */
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { unlinkSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
-import { tmpdir } from 'node:os';
+import { availableParallelism, cpus, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extractCodeBlocks } from './extract.mjs';
 import { BUCKET, CHANNEL, finding, SEVERITY } from './model.mjs';
@@ -52,9 +52,26 @@ const CODE_LANG_RE = /(js|jsx|ts|tsx|mjs|cjs|javascript|typescript|astro)/;
 const RUNNABLE_LANG = /^(js|mjs|cjs|javascript)$/;
 
 const DOCTEST_TIMEOUT_MS = 5000;
+const DOCTEST_MAX_CONCURRENCY = 4;
+const DOCTEST_MAX_BUFFER = 1 << 20;
+const KILL_GRACE_MS = 500;
 const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`)]);
 
 let tmpSeq = 0;
+
+/** Bounded default concurrency for parallel doctest execution (1..4). */
+export function defaultDoctestConcurrency() {
+  const n = typeof availableParallelism === 'function' ? availableParallelism() : cpus().length;
+  return Math.min(Math.max(1, n), DOCTEST_MAX_CONCURRENCY);
+}
+
+function resolveConcurrency(concurrency) {
+  if (concurrency === undefined) return defaultDoctestConcurrency();
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError(`checkDoctestAsync: concurrency must be a positive integer, got ${concurrency}`);
+  }
+  return concurrency;
+}
 
 /** The set of export subpath keys, or null when the package declares none. */
 function exportKeys(pkg) {
@@ -168,50 +185,18 @@ function excerpt(text, max = 240) {
 }
 
 function timedOut(res) {
-  return Boolean(res.error && (res.error.code === 'ETIMEDOUT' || res.signal === 'SIGTERM'));
+  return Boolean(res.timedOut || (res.error && (res.error.code === 'ETIMEDOUT' || res.signal === 'SIGTERM')));
 }
 
-/** Syntax-only check (`node --check`); never resolves imports → never installs. */
-function compileCheck(code, kind) {
-  const ext = kind === 'commonjs' ? 'cjs' : 'mjs';
-  const file = join(tmpdir(), `front-door-doctest-${process.pid}-${tmpSeq++}.${ext}`);
-  try {
-    writeFileSync(file, code, 'utf-8');
-    return spawnSync(process.execPath, ['--check', file], { timeout: DOCTEST_TIMEOUT_MS, encoding: 'utf-8' });
-  } finally {
-    try {
-      unlinkSync(file);
-    } catch {
-      /* best-effort cleanup */
-    }
-  }
-}
-
-/**
- * Run or compile a single example and return a finding when it doesn't hold up,
- * or null when it is backed (ran clean / compiled clean).
- */
-function execExample({ fileName, block, noRun, pkgName, repoRoot }) {
-  const code = block.code;
-  const kind = moduleKind(code);
-  const runnable = !noRun && safeToRun(importsOf(code), pkgName);
-  const base = { channel: CHANNEL.DOCTEST, file: fileName, line: block.startLine };
-
+function findingFromExecResult({ base, runnable, res, timeoutMs = DOCTEST_TIMEOUT_MS }) {
   if (runnable) {
-    const res = spawnSync(process.execPath, [`--input-type=${kind}`], {
-      input: code,
-      cwd: repoRoot,
-      timeout: DOCTEST_TIMEOUT_MS,
-      encoding: 'utf-8',
-      maxBuffer: 1 << 20,
-    });
     if (timedOut(res)) {
       return finding({
         ...base,
         severity: SEVERITY.CONTRADICTED,
         bucket: BUCKET.CONTRADICTED,
         title: 'Doctest example timed out',
-        detail: `The example did not finish within ${DOCTEST_TIMEOUT_MS}ms when executed; it cannot run as written.`,
+        detail: `The example did not finish within ${timeoutMs}ms when executed; it cannot run as written.`,
         hint: 'Make the example terminate quickly, or tag it `no_run` if it needs external setup.',
       });
     }
@@ -228,7 +213,6 @@ function execExample({ fileName, block, noRun, pkgName, repoRoot }) {
     return null;
   }
 
-  const res = compileCheck(code, kind);
   if (timedOut(res)) return null; // a compile check that hangs is not a claim defect
   if (res.status !== 0) {
     return finding({
@@ -243,13 +227,151 @@ function execExample({ fileName, block, noRun, pkgName, repoRoot }) {
   return null;
 }
 
+/** Syntax-only check (`node --check`); never resolves imports → never installs. */
+function compileCheck(code, kind, timeoutMs = DOCTEST_TIMEOUT_MS) {
+  const ext = kind === 'commonjs' ? 'cjs' : 'mjs';
+  const file = join(tmpdir(), `front-door-doctest-${process.pid}-${tmpSeq++}.${ext}`);
+  try {
+    writeFileSync(file, code, 'utf-8');
+    const res = spawnSync(process.execPath, ['--check', file], { timeout: timeoutMs, encoding: 'utf-8' });
+    if (res.stderr) res.stderr = res.stderr.replaceAll(file, '<doctest>');
+    return res;
+  } finally {
+    try {
+      unlinkSync(file);
+    } catch {
+      /* best-effort cleanup */
+    }
+  }
+}
+
+/** Non-blocking child spawn with hard timeout, stderr cap, and clean shutdown. */
+function spawnAsync(args, { input, cwd, timeoutMs = DOCTEST_TIMEOUT_MS } = {}) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, args, {
+      cwd,
+      stdio: [input !== undefined ? 'pipe' : 'ignore', 'ignore', 'pipe'],
+    });
+    let stderr = '';
+    let stderrBytes = 0;
+    let didTimeout = false;
+    let settled = false;
+    let killTimer = null;
+
+    const finish = (outcome) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeoutTimer);
+      if (killTimer !== null) clearTimeout(killTimer);
+      resolve(outcome);
+    };
+
+    const timeoutTimer = setTimeout(() => {
+      didTimeout = true;
+      try {
+        child.kill('SIGTERM');
+      } catch {
+        /* ignore if already exited */
+      }
+      killTimer = setTimeout(() => {
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          /* ignore */
+        }
+      }, KILL_GRACE_MS);
+    }, timeoutMs);
+
+    if (child.stderr) {
+      child.stderr.setEncoding('utf-8');
+      child.stderr.on('data', (chunk) => {
+        if (stderrBytes >= DOCTEST_MAX_BUFFER) return;
+        const remaining = DOCTEST_MAX_BUFFER - stderrBytes;
+        const piece = chunk.length > remaining ? chunk.slice(0, remaining) : chunk;
+        stderr += piece;
+        stderrBytes += piece.length;
+      });
+    }
+
+    child.on('error', (error) => {
+      finish({ status: null, signal: null, timedOut: didTimeout, stderr: stderr || String(error.message), error });
+    });
+
+    child.on('close', (code, signal) => {
+      finish({ status: code, signal, timedOut: didTimeout, stderr, error: null });
+    });
+
+    if (input !== undefined && child.stdin) {
+      child.stdin.on('error', () => {
+        /* ignore EPIPE when child exits before reading all stdin */
+      });
+      child.stdin.end(input);
+    }
+  });
+}
+
+async function compileCheckAsync(code, kind, timeoutMs = DOCTEST_TIMEOUT_MS) {
+  const ext = kind === 'commonjs' ? 'cjs' : 'mjs';
+  const file = join(tmpdir(), `front-door-doctest-${process.pid}-${tmpSeq++}.${ext}`);
+  try {
+    writeFileSync(file, code, 'utf-8');
+    const res = await spawnAsync(['--check', file], { timeoutMs });
+    if (res.stderr) res.stderr = res.stderr.replaceAll(file, '<doctest>');
+    return res;
+  } finally {
+    try {
+      unlinkSync(file);
+    } catch {
+      /* best-effort cleanup */
+    }
+  }
+}
+
 /**
- * @param {{files: {name:string, content:string}[], pkg: object, repoRoot?: string,
- *   exec?: boolean}} ctx
- * @returns {object[]} findings
+ * Run or compile a single example synchronously and return a finding when it
+ * doesn't hold up, or null when it is backed (ran clean / compiled clean).
  */
-export function checkDoctest({ files, pkg, repoRoot = process.cwd(), exec = false }) {
-  const findings = [];
+function execExample({ fileName, block, noRun, pkgName, repoRoot, timeoutMs = DOCTEST_TIMEOUT_MS }) {
+  const code = block.code;
+  const kind = moduleKind(code);
+  const runnable = !noRun && safeToRun(importsOf(code), pkgName);
+  const base = { channel: CHANNEL.DOCTEST, file: fileName, line: block.startLine };
+
+  const res = runnable
+    ? spawnSync(process.execPath, [`--input-type=${kind}`], {
+        input: code,
+        cwd: repoRoot,
+        timeout: timeoutMs,
+        encoding: 'utf-8',
+        maxBuffer: DOCTEST_MAX_BUFFER,
+      })
+    : compileCheck(code, kind, timeoutMs);
+
+  return findingFromExecResult({ base, runnable, res, timeoutMs });
+}
+
+/** Async counterpart to `execExample` for bounded parallel doctest execution. */
+async function execExampleAsync({ fileName, block, noRun, pkgName, repoRoot, timeoutMs = DOCTEST_TIMEOUT_MS }) {
+  const code = block.code;
+  const kind = moduleKind(code);
+  const runnable = !noRun && safeToRun(importsOf(code), pkgName);
+  const base = { channel: CHANNEL.DOCTEST, file: fileName, line: block.startLine };
+
+  const res = runnable
+    ? await spawnAsync([`--input-type=${kind}`], { input: code, cwd: repoRoot, timeoutMs })
+    : await compileCheckAsync(code, kind, timeoutMs);
+
+  return findingFromExecResult({ base, runnable, res, timeoutMs });
+}
+
+/**
+ * Classify every code block into deterministic output slots plus a flat queue
+ * of executable/compile-check tasks so sync and parallel async runners emit
+ * findings in the exact same order.
+ */
+function planDoctestEntries({ files, pkg, exec }) {
+  const slots = [];
+  const tasks = [];
   const pkgName = pkg?.name;
   const keys = exportKeys(pkg);
   const canStaticCheck = Boolean(pkgName && keys);
@@ -264,7 +386,7 @@ export function checkDoctest({ files, pkg, repoRoot = process.cwd(), exec = fals
       const staticFindings = canStaticCheck ? staticImportFindings(block, file.name, pkgName, keys) : [];
       if (staticFindings.length) {
         // The block already contradicts itself; don't also try to run it.
-        findings.push(...staticFindings);
+        slots.push(staticFindings);
         continue;
       }
 
@@ -272,7 +394,7 @@ export function checkDoctest({ files, pkg, repoRoot = process.cwd(), exec = fals
       if (!exec || !RUNNABLE_LANG.test(lang)) continue;
       const { skip, noRun } = classifyDirectives(directives, block.code);
       if (skip) {
-        findings.push(
+        slots.push([
           finding({
             severity: SEVERITY.UNBACKED,
             bucket: BUCKET.MISSING,
@@ -283,12 +405,81 @@ export function checkDoctest({ files, pkg, repoRoot = process.cwd(), exec = fals
             detail: `${file.name} marks this example as skipped, so front-door never verified it runs; a skipped example backs no claim.`,
             hint: 'Remove the skip directive and make the example runnable under --run-doctests, or delete the example.',
           }),
-        );
+        ]);
         continue;
       }
-      const f = execExample({ fileName: file.name, block, noRun, pkgName, repoRoot });
-      if (f) findings.push(f);
+
+      const slotIndex = slots.length;
+      slots.push([]);
+      tasks.push({ slotIndex, fileName: file.name, block, noRun });
     }
   }
-  return findings;
+
+  return { slots, tasks, pkgName };
+}
+
+/**
+ * @param {{files: {name:string, content:string}[], pkg: object, repoRoot?: string,
+ *   exec?: boolean, timeoutMs?: number}} ctx
+ * @returns {object[]} findings
+ */
+export function checkDoctest({ files, pkg, repoRoot = process.cwd(), exec = false, timeoutMs = DOCTEST_TIMEOUT_MS }) {
+  const { slots, tasks, pkgName } = planDoctestEntries({ files, pkg, exec });
+  for (const task of tasks) {
+    const f = execExample({
+      fileName: task.fileName,
+      block: task.block,
+      noRun: task.noRun,
+      pkgName,
+      repoRoot,
+      timeoutMs,
+    });
+    if (f) slots[task.slotIndex] = [f];
+  }
+  return slots.flat();
+}
+
+/**
+ * Async doctest channel that executes independent child processes in parallel
+ * with bounded concurrency (default `Math.min(os.cpus().length, 4)`) while
+ * keeping deterministic source-order findings and error reporting.
+ *
+ * @param {{files: {name:string, content:string}[], pkg: object, repoRoot?: string,
+ *   exec?: boolean, concurrency?: number, timeoutMs?: number}} ctx
+ * @returns {Promise<object[]>} findings
+ */
+export async function checkDoctestAsync({
+  files,
+  pkg,
+  repoRoot = process.cwd(),
+  exec = false,
+  concurrency,
+  timeoutMs = DOCTEST_TIMEOUT_MS,
+}) {
+  const limit = resolveConcurrency(concurrency);
+  const { slots, tasks, pkgName } = planDoctestEntries({ files, pkg, exec });
+
+  if (tasks.length > 0) {
+    const workerCount = Math.min(tasks.length, limit);
+    let nextTask = 0;
+
+    const runWorker = async () => {
+      while (nextTask < tasks.length) {
+        const task = tasks[nextTask++];
+        const f = await execExampleAsync({
+          fileName: task.fileName,
+          block: task.block,
+          noRun: task.noRun,
+          pkgName,
+          repoRoot,
+          timeoutMs,
+        });
+        if (f) slots[task.slotIndex] = [f];
+      }
+    };
+
+    await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+  }
+
+  return slots.flat();
 }

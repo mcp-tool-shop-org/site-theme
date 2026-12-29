@@ -33,6 +33,8 @@ export function resolveSafeRedirect(
     if (parsed.origin !== baseOrigin) return fallback;
     // Reject scheme-relative quirks like "https:evil.example" without "//".
     if (!trimmed.startsWith('/') && !/^https?:\/\//i.test(trimmed)) return fallback;
+    // Reject normalized protocol-relative paths (e.g. "/.//evil.example", "/a/..//evil.example", "<origin>//evil.example").
+    if (!parsed.pathname.startsWith('/') || parsed.pathname.startsWith('//')) return fallback;
 
     const normalizedBase = baseUrl.startsWith('/') ? baseUrl : `/${baseUrl}`;
     const basePathNoSlash = normalizedBase.replace(/\/+$/, '');

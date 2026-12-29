@@ -46,6 +46,16 @@ describe('BaseLayout.astro', () => {
     expect(SRC).toContain('handbookLink.url');
     expect(SRC).toContain('handbookLink.label');
   });
+
+  it('anchors mobile navigation to the header so it never clips off-screen at 320px and wires Escape/hash dismissal', () => {
+    expect(SRC).toContain('<header class="relative flex flex-wrap items-center justify-between');
+    expect(SRC).toContain('<details class="md:hidden" data-site-theme-mobile-nav>');
+    expect(SRC).not.toContain('<details class="relative md:hidden">');
+    expect(SRC).toContain('inset-x-0');
+    expect(SRC).toContain('max-w-[calc(100vw-2rem)]');
+    expect(SRC).toContain("from '../lib/mobile-nav.mjs'");
+    expect(SRC).toContain('bindMobileNav()');
+  });
 });
 
 describe('Copy buttons & template Handbook forwarding', () => {

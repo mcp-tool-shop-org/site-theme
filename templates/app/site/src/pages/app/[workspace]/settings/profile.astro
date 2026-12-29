@@ -16,9 +16,9 @@ const user = getCurrentUser();
   <div class="bg-surface-raised border border-edge rounded-lg p-6">
     <h2 class="text-lg font-semibold text-heading mb-4">Profile</h2>
     <form class="max-w-md">
-      <FormField label="Name" name="name" value={user.name} placeholder="Your name" />
-      <FormField label="Email" name="email" type="email" value={user.email} placeholder="you@example.com" />
-      <FormField label="Job Title" name="title" placeholder="e.g. Software Engineer" />
+      <FormField label="Name" name="name" value={user.name} autocomplete="name" placeholder="Your name" />
+      <FormField label="Email" name="email" type="email" value={user.email} autocomplete="email" placeholder="you@example.com" />
+      <FormField label="Job Title" name="title" autocomplete="organization-title" placeholder="e.g. Software Engineer" />
 
       <button
         type="submit"

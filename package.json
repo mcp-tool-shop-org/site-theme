@@ -35,6 +35,7 @@
     "./types/portfolio-config": "./types/portfolio-config.ts",
     "./types/product-config": "./types/product-config.ts",
     "./styles/theme.css": "./styles/theme.css",
+    "./accessible-tables": "./lib/accessible-tables.mjs",
     "./components/BaseLayout.astro": "./components/BaseLayout.astro",
     "./components/Hero.astro": "./components/Hero.astro",
     "./components/Section.astro": "./components/Section.astro",

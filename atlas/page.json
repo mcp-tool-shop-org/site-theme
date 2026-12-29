@@ -13,7 +13,8 @@
     {
       "doors": 4,
       "importedBy": [
-        "components"
+        "components",
+        "site"
       ],
       "importedByTests": [
         "tests"
@@ -63,35 +64,80 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 6,
       "assigned": 0,
-      "changed": 16,
+      "changed": 47,
       "moved": 0,
-      "parts": 2,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "the site now imports lib.",
+        "subjects": [
+          "site",
+          "lib"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "@mcptoolshop/site-theme now also runs lib/accessible-tables.mjs.",
+        "subjects": [
+          "package.json",
+          "lib/accessible-tables.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/astro.config.mjs is now read by tests/dogfood-and-safety.test.mjs.",
+        "subjects": [
+          "site/astro.config.mjs",
+          "tests/dogfood-and-safety.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/MarkdownContent.astro is now read by tests/dogfood-and-safety.test.mjs.",
+        "subjects": [
+          "site/src/components/MarkdownContent.astro",
+          "tests/dogfood-and-safety.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/Search.astro is now read by tests/dogfood-and-safety.test.mjs.",
+        "subjects": [
+          "site/src/components/Search.astro",
+          "tests/dogfood-and-safety.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-29; 1 file added and 16 changed content.",
+        "sentence": "6 files added and 47 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ecdec955784403c88c04a2bca47b875d7823a2d9",
-      "generatedAt": "2026-12-29T17:16:58.305Z"
+      "commit": "472d567668a670fecb18a46c8f93304abad59cef",
+      "generatedAt": "2026-12-29T17:20:53.937Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "472d567668a670fecb18a46c8f93304abad59cef",
+  "commit": "217d729abafbaf7a245d92aedb0a62d7ff4aa7d5",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (60 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (64 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -115,6 +161,11 @@
           "files": 17
         },
         {
+          "boundary": "lib",
+          "depth": 0,
+          "files": 3
+        },
+        {
           "boundary": "styles",
           "depth": 0,
           "files": 1
@@ -123,17 +174,13 @@
           "boundary": "types",
           "depth": 0,
           "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 1,
-          "files": 2
         }
       ],
       "runs": [
         "types/config.ts",
         "cli/front-door/index.mjs",
         "cli/front-door/mcp.mjs",
+        "lib/accessible-tables.mjs",
         "types/docs-config.ts",
         "types/portfolio-config.ts",
         "types/product-config.ts",
@@ -156,8 +203,8 @@
         "components/TestimonialGrid.astro",
         "styles/theme.css"
       ],
-      "runsCount": 24,
-      "runsMore": 21,
+      "runsCount": 25,
+      "runsMore": 22,
       "sends": [],
       "stages": [],
       "triggers": []
@@ -185,7 +232,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 32
+          "files": 34
         },
         {
           "boundary": "types",
@@ -195,7 +242,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 3
+          "files": 5
         }
       ],
       "runs": [
@@ -227,7 +274,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 7
         },
         {
           "boundary": "components",
@@ -235,14 +282,14 @@
           "files": 7
         },
         {
+          "boundary": "lib",
+          "depth": 1,
+          "files": 3
+        },
+        {
           "boundary": "types",
           "depth": 1,
           "files": 5
-        },
-        {
-          "boundary": "lib",
-          "depth": 2,
-          "files": 2
         }
       ],
       "runs": [
@@ -283,7 +330,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 32
+          "files": 34
         },
         {
           "boundary": "types",
@@ -293,7 +340,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 3
+          "files": 5
         }
       ],
       "runs": [
@@ -430,15 +477,15 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-29T17:20:53.937Z",
+  "generatedAt": "2026-12-29T21:48:02.888Z",
   "limits": [
     "2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
     "5 writes and 5 reads use paths built at run time and are not named here.",
-    "12 writes and 45 reads go to the directory the command is run in, not to this repository.",
-    "11 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
-    "7 writes go to a temporary directory, not to this repository.",
-    "2 writes and 3 reads go to a path their caller passes, not to this repository.",
-    "8 commands are built at run time and not followed, 3 of them in tests.",
+    "12 writes and 47 reads go to the directory the command is run in, not to this repository.",
+    "10 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
+    "8 writes go to a temporary directory, not to this repository.",
+    "2 writes and 4 reads go to a path their caller passes, not to this repository.",
+    "11 commands are built at run time and not followed, 3 of them in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": "package.json#@mcptoolshop/site-theme",
@@ -609,8 +656,8 @@
   "startBeside": [
     {
       "files": [
-        "cli/front-door/verify.mjs",
         "cli/front-door/report.mjs",
+        "cli/front-door/ablation/index.mjs",
         "cli/front-door/generate.mjs",
         "cli/front-door/standard.mjs",
         "cli/front-door/eval.mjs",
@@ -620,10 +667,14 @@
     },
     {
       "files": [
-        "cli/front-door/ablation/corpus.mjs",
-        "cli/front-door/ablation/pin.mjs"
+        "cli/front-door/model.mjs",
+        "cli/front-door/minimality.mjs",
+        "cli/front-door/doctest.mjs",
+        "cli/front-door/attestation.mjs",
+        "cli/front-door/gherkin.mjs",
+        "cli/front-door/scorecard.mjs"
       ],
-      "from": "cli/front-door/ablation/index.mjs"
+      "from": "cli/front-door/verify.mjs"
     }
   ],
   "startDoor": ".github/workflows/ci.yml",
@@ -631,17 +682,16 @@
     ".github/workflows/ci.yml",
     "cli/init.mjs",
     "cli/front-door/index.mjs",
-    "cli/front-door/ablation/index.mjs",
-    "cli/front-door/ablation/runner.mjs",
-    "cli/front-door/ablation/agent.mjs",
-    "cli/front-door/ablation/execute.mjs"
+    "cli/front-door/verify.mjs",
+    "cli/front-door/references.mjs",
+    "cli/front-door/extract.mjs"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 32,
+  "testFiles": 34,
   "testedBy": {
     "cli": 22,
-    "lib": 3,
+    "lib": 5,
     "types": 0
   },
   "testedCodeParts": 3,

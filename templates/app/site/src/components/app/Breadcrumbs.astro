@@ -12,7 +12,7 @@ const { items } = Astro.props;
 ---
 
 <nav aria-label="Breadcrumb" class="mb-4">
-  <ol class="flex items-center gap-1.5 text-sm text-dim">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-dim">
     {items.map((crumb, i) => {
       const isCurrent = i === items.length - 1;
       return (

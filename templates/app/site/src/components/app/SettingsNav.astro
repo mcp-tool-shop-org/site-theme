@@ -25,7 +25,7 @@ const items = getSettingsNav(workspace).filter((item) => {
 });
 ---
 
-<nav aria-label="Settings navigation" class="w-44 shrink-0 space-y-1">
+<nav aria-label="Settings navigation" class="w-full md:w-44 shrink-0 flex flex-wrap md:flex-col gap-1 md:gap-0 md:space-y-1">
   {items.map((item) => {
     const key = item.label.toLowerCase();
     return (
@@ -33,7 +33,7 @@ const items = getSettingsNav(workspace).filter((item) => {
         href={item.href}
         aria-current={activeSetting === key ? 'page' : undefined}
         class:list={[
-          'block px-3 py-2 rounded-md text-sm transition-colors',
+          'block px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
           activeSetting === key
             ? 'bg-surface-strong text-heading font-medium'
             : 'text-muted hover:text-heading hover:bg-surface-strong/50',

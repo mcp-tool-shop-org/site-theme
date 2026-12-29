@@ -112,6 +112,24 @@ describe('resolveSafeRedirect', () => {
     expect(resolveSafeRedirect('/repo/../other', '/repo/', '/repo/', origin)).toBe('/repo/');
   });
 
+  it('rejects normalized protocol-relative open-redirect bypasses on root baseUrl', () => {
+    const rootFallback = '/app/acme/';
+    const payloads = [
+      '/.//evil.example',
+      '/.//evil.example/path?a=1#b',
+      '/a/..//evil.example',
+      '/a/b/../..//evil.example',
+      `${origin}//evil.example`,
+      `${origin}//evil.example/login`,
+      '/.///evil.example',
+      '/a/..///evil.example',
+      `${origin}///evil.example`,
+    ];
+    for (const payload of payloads) {
+      expect(resolveSafeRedirect(payload, '/', rootFallback, origin), payload).toBe(rootFallback);
+    }
+  });
+
   it('rejects opaque or malformed origins', () => {
     expect(resolveSafeRedirect('/app/acme/', '/', '/app/acme/', 'null')).toBe('/app/acme/');
     expect(resolveSafeRedirect('/app/acme/', '/', '/app/acme/', 'not-a-url')).toBe('/app/acme/');
@@ -262,5 +280,83 @@ describe('SaaS app template WCAG 2.2 AA contracts', () => {
     expect(topbar).toContain('focus-visible:outline-2');
     expect(topbar).toContain('focus-visible:outline-offset-2');
     expect(topbar).toContain('focus-visible:outline-accent');
+    expect(topbar).toContain('flex-wrap');
+    expect(topbar).toContain('w-full sm:w-48');
+  });
+
+  it('supports 320px responsive reflow across AppShell, Sidebar, SettingsLayout, and SettingsNav', () => {
+    const appShell = readApp('layouts/AppShell.astro');
+    expect(appShell).toContain('flex-col md:flex-row');
+    expect(appShell).toContain('overflow-x-clip');
+
+    const sidebar = readApp('components/app/Sidebar.astro');
+    expect(sidebar).toContain('w-full md:w-56');
+    expect(sidebar).toContain('id="sidebar-nav-toggle"');
+    expect(sidebar).toContain('aria-expanded="false"');
+    expect(sidebar).toContain('aria-controls="sidebar-primary-nav"');
+    expect(sidebar).toContain('Escape');
+
+    const settingsLayout = readApp('layouts/SettingsLayout.astro');
+    expect(settingsLayout).toContain('flex-col md:flex-row');
+
+    const settingsNav = readApp('components/app/SettingsNav.astro');
+    expect(settingsNav).toContain('w-full md:w-44');
+    expect(settingsNav).toContain('flex-wrap md:flex-col');
+  });
+
+  it('makes SaaS DataTable keyboard-focusable with horizontal scroll, col/row headers, and conditional region role', () => {
+    const table = readApp('components/app/DataTable.astro');
+    expect(table).toContain('overflow-x-auto');
+    expect(table).not.toContain('overflow-hidden');
+    expect(table).toContain('tabindex="0"');
+    expect(table).toContain('scope="col"');
+    expect(table).toContain('scope="row"');
+    expect(table).toContain("role={resolvedLabel ? 'region' : undefined}");
+
+    expect(readApp('pages/app/[workspace]/index.astro')).toContain('label="Recent activity"');
+    expect(readApp('pages/app/[workspace]/projects/index.astro')).toContain('label="Projects"');
+    expect(readApp('pages/app/[workspace]/settings/team.astro')).toContain('label="Team members"');
+  });
+
+  it('adds autocomplete on settings forms, labeled project tablist semantics, menu Escape/ARIA states, and decorative aria-hidden', () => {
+    const profile = readApp('pages/app/[workspace]/settings/profile.astro');
+    expect(profile).toContain('autocomplete="name"');
+    expect(profile).toContain('autocomplete="email"');
+    expect(profile).toContain('autocomplete="organization-title"');
+
+    const security = readApp('pages/app/[workspace]/settings/security.astro');
+    expect(security).toContain('autocomplete="current-password"');
+    expect(security).toContain('autocomplete="new-password"');
+    expect(security).toContain('<button type="button"');
+
+    const projectDetail = readApp('pages/app/[workspace]/projects/[id].astro');
+    expect(projectDetail).toContain('<nav aria-label="Project sections"');
+    expect(projectDetail).toContain('role="tablist"');
+    expect(projectDetail).toContain('role="tab"');
+    expect(projectDetail).toContain('type="button"');
+    expect(projectDetail).toContain("aria-selected={i === 0 ? 'true' : 'false'}");
+    expect(projectDetail).toContain("aria-current={i === 0 ? 'page' : undefined}");
+    expect(projectDetail).toContain('role="tabpanel"');
+
+    const wsSwitcher = readApp('components/app/WorkspaceSwitcher.astro');
+    expect(wsSwitcher).toContain('aria-haspopup="menu"');
+    expect(wsSwitcher).toContain('aria-expanded="false"');
+    expect(wsSwitcher).toContain('role="menu"');
+    expect(wsSwitcher).toContain("e.key === 'Escape'");
+    expect(wsSwitcher).toContain('<span aria-hidden="true" class="text-dim text-xs shrink-0">&#9662;</span>');
+
+    const userMenu = readApp('components/app/UserMenu.astro');
+    expect(userMenu).toContain('aria-haspopup="menu"');
+    expect(userMenu).toContain('aria-expanded="false"');
+    expect(userMenu).toContain('role="menu"');
+    expect(userMenu).toContain("e.key === 'Escape'");
+
+    expect(readApp('components/app/EmptyState.astro')).toContain('<span aria-hidden="true"');
+    expect(readApp('components/app/AccessDenied.astro')).toContain('<span aria-hidden="true"');
+    expect(readApp('components/app/PlanCards.astro')).toContain('<span aria-hidden="true"');
+    expect(readApp('components/app/PlanCards.astro')).toContain('type="button"');
+    expect(readApp('components/app/FormField.astro')).toContain(
+      '<span aria-hidden="true" class="text-accent">*</span>',
+    );
   });
 });

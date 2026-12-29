@@ -9,19 +9,19 @@ interface Props {
 const { workspace } = Astro.props;
 ---
 
-<header class="h-14 border-b border-edge flex items-center justify-between px-4 bg-surface-raised shrink-0">
-  <div class="flex items-center gap-4">
+<header class="min-h-14 py-2 border-b border-edge flex flex-wrap items-center justify-between gap-2 px-4 bg-surface-raised shrink-0">
+  <div class="order-1 flex items-center gap-2 min-w-0 max-w-full">
     <WorkspaceSwitcher workspace={workspace} />
   </div>
-  <div class="flex items-center gap-3">
-    <div class="relative">
-      <input
-        type="search"
-        placeholder="Search..."
-        aria-label="Search workspace"
-        class="bg-surface border border-edge-interactive rounded-md px-3 py-1.5 text-sm text-body placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent w-48"
-      />
-    </div>
+  <div class="order-3 w-full sm:order-2 sm:w-auto sm:ml-auto min-w-0">
+    <input
+      type="search"
+      placeholder="Search..."
+      aria-label="Search workspace"
+      class="bg-surface border border-edge-interactive rounded-md px-3 py-1.5 text-sm text-body placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent w-full sm:w-48 min-w-0"
+    />
+  </div>
+  <div class="order-2 sm:order-3 flex items-center shrink-0">
     <UserMenu workspace={workspace} />
   </div>
 </header>
