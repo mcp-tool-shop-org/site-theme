@@ -1,5 +1,6 @@
 ---
 import { resolveHandbookLink, resolvePackageLink } from '../lib/package-link.mjs';
+import { safeHref } from '../lib/safe-href.mjs';
 
 interface Props {
   title: string;
@@ -39,11 +40,16 @@ const {
 
 const packageLink = resolvePackageLink({ packageUrl, npmUrl, packageLabel });
 const handbookLink = resolveHandbookLink({ handbookUrl, handbookLabel });
+const safeRepoUrl = safeHref(repoUrl, { allowRelative: false, allowMailto: false });
+const safeNav = nav.flatMap((item: { href: string; label: string }) => {
+  const href = safeHref(item.href);
+  return href ? [{ href, label: item.label }] : [];
+});
 const hasHandbookInNav = handbookLink
-  ? nav.some((item: { href: string; label: string }) => item.href === handbookLink.url)
+  ? safeNav.some((item: { href: string; label: string }) => item.href === handbookLink.url)
   : false;
 const navItems =
-  handbookLink && !hasHandbookInNav ? [...nav, { href: handbookLink.url, label: handbookLink.label }] : nav;
+  handbookLink && !hasHandbookInNav ? [...safeNav, { href: handbookLink.url, label: handbookLink.label }] : safeNav;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 
@@ -98,7 +104,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           {(navItems.length > 0 || packageLink) && (
             <details class="relative md:hidden">
               <summary
-                class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge-interactive p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 aria-label="Toggle navigation menu"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -139,7 +145,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           )}
           {packageLink && (
             <a
-              class="hidden rounded-xl border border-edge px-4 py-2 text-sm text-body hover:bg-surface-raised md:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              class="hidden rounded-xl border border-edge-interactive px-4 py-2 text-sm text-body hover:bg-surface-raised md:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               href={packageLink.url}
               target="_blank"
               rel="noreferrer"
@@ -147,14 +153,16 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
               {packageLink.label}<span class="sr-only"> (opens in a new tab)</span>
             </a>
           )}
-          <a
-            class="inline-flex rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-            href={repoUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub<span class="sr-only"> (opens in a new tab)</span>
-          </a>
+          {safeRepoUrl && (
+            <a
+              class="inline-flex rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              href={safeRepoUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </header>
 
@@ -179,7 +187,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
             {packageLink && (
               <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={packageLink.url} target="_blank" rel="noreferrer">{packageLink.label}<span class="sr-only"> (opens in a new tab)</span></a>
             )}
-            <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={repoUrl} target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+            {safeRepoUrl && (
+              <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={safeRepoUrl} target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+            )}
             <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href="https://opensource.org/license/mit/" target="_blank" rel="noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a>
           </nav>
         </div>

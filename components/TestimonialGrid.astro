@@ -26,12 +26,12 @@ const { testimonials = [] } = Astro.props;
         {t.avatarUrl ? (
           <img
             src={t.avatarUrl}
-            alt={t.author}
+            alt=""
             class="h-10 w-10 rounded-full object-cover"
             loading="lazy"
           />
         ) : (
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-strong text-sm font-semibold text-heading">
+          <div aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-strong text-sm font-semibold text-heading">
             {t.author.split(' ').map((w) => w[0]).join('').slice(0, 2)}
           </div>
         )}

@@ -18,15 +18,21 @@ const base = import.meta.env.BASE_URL;
     <title>{title} — {siteConfig.brand}</title>
   </head>
   <body class="min-h-screen flex items-center justify-center p-4">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-action-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      Skip to content
+    </a>
     <div class="w-full max-w-sm">
-      <div class="text-center mb-8">
+      <header class="text-center mb-8">
         <a href={base} class="inline-flex items-center gap-2 text-heading font-bold text-xl hover:text-accent transition-colors">
           {siteConfig.brand}
         </a>
-      </div>
-      <div class="bg-surface-raised border border-edge rounded-lg p-6">
+      </header>
+      <main id="main" tabindex="-1" class="bg-surface-raised border border-edge rounded-lg p-6">
         <slot />
-      </div>
+      </main>
     </div>
   </body>
 </html>

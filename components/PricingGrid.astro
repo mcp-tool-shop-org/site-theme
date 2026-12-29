@@ -1,4 +1,6 @@
 ---
+import { safeHref } from '../lib/safe-href.mjs';
+
 interface Props {
   tiers?: {
     name: string;
@@ -22,45 +24,50 @@ const cols = tiers.length <= 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
     features: string[];
     cta: { href: string; label: string };
     highlighted?: boolean;
-  }) => (
-    <div
-      class:list={[
-        'relative flex flex-col rounded-2xl border p-6',
-        tier.highlighted
-          ? 'border-accent bg-surface-raised'
-          : 'border-edge-subtle bg-surface',
-      ]}
-    >
-      {tier.highlighted && (
-        <span class="absolute -top-3 left-6 rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-surface">
-          Popular
-        </span>
-      )}
-
-      <h3 class="text-lg font-semibold">{tier.name}</h3>
-      <p class="mt-2 text-3xl font-bold text-heading">{tier.price}</p>
-      <p class="mt-2 text-sm text-dim">{tier.description}</p>
-
-      <ul class="mt-6 flex-1 space-y-3">
-        {tier.features.map((f) => (
-          <li class="flex items-start gap-2 text-sm text-body">
-            <span aria-hidden="true" class="mt-0.5 text-accent">&#10003;</span>
-            <span>{f}</span>
-          </li>
-        ))}
-      </ul>
-
-      <a
-        href={tier.cta.href}
+  }) => {
+    const ctaHref = safeHref(tier.cta.href);
+    return (
+      <div
         class:list={[
-          'mt-6 block rounded-xl px-5 py-3 text-center text-sm font-medium',
+          'relative flex flex-col rounded-2xl border p-6',
           tier.highlighted
-            ? 'bg-action text-action-text hover:bg-action-hover'
-            : 'border border-edge text-body hover:bg-surface-raised',
+            ? 'border-accent bg-surface-raised'
+            : 'border-edge-subtle bg-surface',
         ]}
       >
-        {tier.cta.label}
-      </a>
-    </div>
-  ))}
+        {tier.highlighted && (
+          <span class="absolute -top-3 left-6 rounded-full bg-accent px-3 py-0.5 text-xs font-semibold text-surface">
+            Popular
+          </span>
+        )}
+
+        <h3 class="text-lg font-semibold">{tier.name}</h3>
+        <p class="mt-2 text-3xl font-bold text-heading">{tier.price}</p>
+        <p class="mt-2 text-sm text-dim">{tier.description}</p>
+
+        <ul class="mt-6 flex-1 space-y-3">
+          {tier.features.map((f) => (
+            <li class="flex items-start gap-2 text-sm text-body">
+              <span aria-hidden="true" class="mt-0.5 text-accent">&#10003;</span>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+
+        {ctaHref && (
+          <a
+            href={ctaHref}
+            class:list={[
+              'mt-6 block rounded-xl px-5 py-3 text-center text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+              tier.highlighted
+                ? 'bg-action text-action-text hover:bg-action-hover'
+                : 'border border-edge-interactive text-body hover:bg-surface-raised',
+            ]}
+          >
+            {tier.cta.label}
+          </a>
+        )}
+      </div>
+    );
+  })}
 </div>

@@ -21,10 +21,16 @@ const { title, activeNav, workspace } = Astro.props;
     <title>{title} — {siteConfig.brand}</title>
   </head>
   <body style="opacity:0" class="min-h-screen flex">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-action-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      Skip to content
+    </a>
     <Sidebar activeNav={activeNav} workspace={workspace} />
     <div class="flex-1 flex flex-col min-w-0">
       <Topbar workspace={workspace} />
-      <main class="flex-1 p-6 overflow-auto">
+      <main id="main" tabindex="-1" class="flex-1 p-6 overflow-auto">
         <slot />
       </main>
     </div>

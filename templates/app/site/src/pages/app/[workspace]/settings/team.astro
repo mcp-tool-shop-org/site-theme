@@ -1,13 +1,24 @@
 ---
 import SettingsLayout from '../../../../layouts/SettingsLayout.astro';
+import AccessDenied from '../../../../components/app/AccessDenied.astro';
 import DataTable from '../../../../components/app/DataTable.astro';
 import { getWorkspaceSlugs } from '../../../../lib/workspaces';
+import { getCurrentUser } from '../../../../lib/auth';
+import { canManageTeam } from '../../../../lib/policy';
+import { isEnabled } from '../../../../lib/features';
 
 export function getStaticPaths() {
   return getWorkspaceSlugs().map((workspace) => ({ params: { workspace } }));
 }
 
 const { workspace } = Astro.params;
+const base = import.meta.env.BASE_URL;
+const user = getCurrentUser();
+const teamsEnabled = isEnabled('teams');
+const allowed = teamsEnabled && canManageTeam(user.role);
+const deniedMessage = teamsEnabled
+  ? 'You need Owner or Admin access to manage team settings.'
+  : 'Team management is disabled for this workspace.';
 
 const columns = [
   { key: 'name', label: 'Name' },
@@ -24,11 +35,21 @@ const rows = [
 ---
 
 <SettingsLayout title="Team" activeSetting="team" workspace={workspace!}>
-  <div class="flex items-center justify-between mb-4">
-    <h2 class="text-lg font-semibold text-heading">Team Members</h2>
-    <button class="inline-flex items-center px-3 py-1.5 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors">
-      Invite member
-    </button>
-  </div>
-  <DataTable columns={columns} rows={rows} emptyMessage="No team members yet. Invite someone to get started." />
+  {allowed ? (
+    <>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold text-heading">Team Members</h2>
+        <button class="inline-flex items-center px-3 py-1.5 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors">
+          Invite member
+        </button>
+      </div>
+      <DataTable columns={columns} rows={rows} emptyMessage="No team members yet. Invite someone to get started." />
+    </>
+  ) : (
+    <AccessDenied
+      message={deniedMessage}
+      backHref={`${base}app/${workspace}/settings/profile`}
+      backLabel="Back to Profile"
+    />
+  )}
 </SettingsLayout>

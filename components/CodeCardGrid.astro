@@ -24,7 +24,7 @@ const { cards } = Astro.props;
           </button>
         )}
       </div>
-      <pre class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body">{c.rawHtml ? <code set:html={c.code} /> : <code>{c.code}</code>}</pre>
+      <pre tabindex="0" role="region" aria-label={`${c.title} code`} class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">{c.rawHtml ? <code set:html={c.code} /> : <code>{c.code}</code>}</pre>
     </div>
   ))}
 </div>

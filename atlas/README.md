@@ -1,16 +1,14 @@
 # site-theme: how it works
 
-Mapped at 2026-12-14 from commit 038b568 by Atlas 1.29.0.
+Mapped at 2026-12-29 from commit ecdec95 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (59 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-14 (e7adfab)
+## What changed since 2026-12-29 (aa6eaae)
 
-- tests no longer imports the site.
-- site/src/site-config.ts is now also read by tests/dogfood-and-safety.test.mjs.
-- 2 files added and 3 changed content, across 3 parts.
+Nothing structural changed since 2026-12-29; 2 files added and 22 changed content.
 
 ## What comes in
 
@@ -36,7 +34,7 @@ Mapped at 2026-12-14 from commit 038b568 by Atlas 1.29.0.
       8. `startServer`
    2. **`verify`** runs, in order: `finding`, `checkReferences`, `checkMinimality`, `checkDoctest`, `checkAttestation`, `checkGherkin` and `buildScorecard`.
    3. **`runAblationCli`** runs, in order: `syntheticCorpus`, `definePin`, `makeNodeExecutor` and `runAblation`.
-2. That reaches lib (1 file).
+2. That reaches lib (2 files).
 
 ## Who reads the results
 
@@ -104,7 +102,7 @@ Beside the path, cli/front-door/index.mjs also calls cli/front-door/report.mjs, 
 
 ## What this map cannot see
 
-- 1 import could not be resolved: `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
+- 2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
 - 5 writes and 2 reads use paths built at run time and are not named here.
 - 12 writes and 44 reads go to the directory the command is run in, not to this repository.
 - 7 writes and 2 reads go to a temporary directory, not to this repository.

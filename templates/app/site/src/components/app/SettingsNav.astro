@@ -25,12 +25,13 @@ const items = getSettingsNav(workspace).filter((item) => {
 });
 ---
 
-<nav class="w-44 shrink-0 space-y-1">
+<nav aria-label="Settings navigation" class="w-44 shrink-0 space-y-1">
   {items.map((item) => {
     const key = item.label.toLowerCase();
     return (
       <a
         href={item.href}
+        aria-current={activeSetting === key ? 'page' : undefined}
         class:list={[
           'block px-3 py-2 rounded-md text-sm transition-colors',
           activeSetting === key

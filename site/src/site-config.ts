@@ -198,16 +198,16 @@ gherkin      -> behavioral claim verification & risk buckets`,
           description: 'Responsive 3-column feature card grid.',
         },
         {
-          signature: 'DataTable(columns: string[], rows: string[][])',
-          description: 'Bordered semantic table with emphasized first-column row headers.',
+          signature: 'DataTable(columns: string[], rows: string[][], label?: string)',
+          description: 'Bordered semantic table with keyboard-scrollable region and emphasized first-column row headers.',
         },
         {
           signature: 'CodeCardGrid(cards: { title: string; code: string; rawHtml?: boolean; copyable?: boolean }[])',
           description: '2-column dark code card grid with built-in Copy controls. Escapes <T> and <arg> text by default; set rawHtml: true for sanitized HTML.',
         },
         {
-          signature: 'ApiList(apis: { signature: string; description: string; rawSignatureHtml?: boolean }[])',
-          description: 'Stacked API reference cards. Monospace signature escapes <T> / <input> by default; description accepts sanitized HTML.',
+          signature: 'ApiList(apis: { signature: string; description: string; rawSignatureHtml?: boolean; rawDescriptionHtml?: boolean }[])',
+          description: 'Stacked API reference cards. Signature and description escape <T> and <input> by default; set rawSignatureHtml or rawDescriptionHtml for sanitized HTML.',
         },
         {
           signature: 'ContentSection(id: string, title: string, content: string)',
@@ -230,8 +230,8 @@ gherkin      -> behavioral claim verification & risk buckets`,
           description: 'Full-width call-to-action banner.',
         },
         {
-          signature: 'FilterBar(tags: string[], searchable?: boolean, searchPlaceholder?: string)',
-          description: 'Client-side search input and tag filter pills using >=3:1 WCAG 1.4.11 interactive borders.',
+          signature: 'FilterBar(tags: string[], searchable?: boolean, searchPlaceholder?: string, searchLabel?: string)',
+          description: 'Client-side search input and tag filter pills with visible label, live status, and >=3:1 WCAG 1.4.11 interactive borders.',
         },
         {
           signature: 'PortfolioGrid(items: PortfolioItem[], columns?: 2 | 3 | 4, groupByCategory?: boolean)',

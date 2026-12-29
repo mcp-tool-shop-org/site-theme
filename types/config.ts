@@ -120,6 +120,8 @@ export interface DataTableSectionDef extends BaseSectionDef {
   kind: 'data-table';
   columns: string[];
   rows: string[][];
+  /** Accessible label for the scrollable table region (defaults to "Data table"). */
+  label?: string;
 }
 
 export interface CodeCardSectionDef extends BaseSectionDef {
@@ -129,5 +131,5 @@ export interface CodeCardSectionDef extends BaseSectionDef {
 
 export interface ApiSectionDef extends BaseSectionDef {
   kind: 'api';
-  apis: { signature: string; description: string; rawSignatureHtml?: boolean }[];
+  apis: { signature: string; description: string; rawSignatureHtml?: boolean; rawDescriptionHtml?: boolean }[];
 }
