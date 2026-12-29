@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.3] - 2026-12-29
+
+### Accessibility (WCAG 2.2 AA & Forced Colors)
+- **Forced-Colors Safe Focus Rings (`components/*.astro`):** Replaced all 30 `focus-visible:outline-none` / `focus:outline-none` rules across all 10 shared components with `outline-2 outline-offset-2 outline-transparent` so Windows High Contrast / `forced-colors` mode always renders visible focus indicators (WCAG 2.2 SC 2.4.7) ([#54](https://github.com/mcp-tool-shop-org/site-theme/pull/54)).
+- **Docs & Hero-less Portfolio `<h1>` + Scrollable `<pre>` Focus (`templates/docs`, `templates/portfolio`, `components/Section.astro`, `components/ContentSection.astro`, `lib/accessible-code.mjs`):** Added `<h1>` main headings for docs and hero-less portfolio pages and automatically marked scrollable `<pre>` code blocks keyboard-focusable (`tabindex="0"`) ([#54](https://github.com/mcp-tool-shop-org/site-theme/pull/54)).
+- **SaaS Mobile Navigation Label-in-Name & Focus Order (`templates/app` `Sidebar.astro`, `Topbar.astro`):** Aligned mobile menu toggle accessible name with its visible `"Menu"` label (WCAG 2.5.3) and removed CSS `order-*` inversion so mobile DOM order matches visual order (WCAG 2.4.3) ([#54](https://github.com/mcp-tool-shop-org/site-theme/pull/54)).
+
+### Performance
+- **Non-Blocking Async MCP Doctests (`cli/front-door/mcp.mjs`):** Added `handleRequestAsync` and wired `startServer` to dispatch `front_door_verify` with `runDoctests: true` via parallel `verifyAsync`, keeping concurrent MCP requests such as `ping` responsive while doctests run ([#53](https://github.com/mcp-tool-shop-org/site-theme/pull/53)).
+
 ## [2.4.2] - 2026-12-29
 
 ### Added
