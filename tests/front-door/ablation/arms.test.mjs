@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { ARMS, buildArmWorkspace, matchesAny, stripDocs } from '../../../cli/front-door/ablation/arms.mjs';
+import {
+  ARMS,
+  buildArmWorkspace,
+  globToRegExp,
+  matchesAny,
+  stripDocs,
+} from '../../../cli/front-door/ablation/arms.mjs';
 
 const BASE = {
   'src/widget.mjs': 'export const x = 1;\n',
@@ -16,6 +22,36 @@ describe('glob matching', () => {
     expect(matchesAny('docs/deep/file.txt', ['docs/**'])).toBe(true);
     expect(matchesAny('src/widget.mjs', ['**/*.md', 'docs/**'])).toBe(false);
   });
+
+  it('memoizes compiled stateless RegExp objects and remains stable across bounded cache eviction (>512 entries)', () => {
+    const first = globToRegExp('custom-memo/**/*.mdx');
+    const second = globToRegExp('custom-memo/**/*.mdx');
+    expect(second).toBe(first);
+    expect(first.flags).toBe('');
+
+    // Repeated calls never drift state.
+    for (let i = 0; i < 5; i++) {
+      expect(first.test('custom-memo/a/b.mdx')).toBe(true);
+      expect(first.test('custom-memo/a/b.ts')).toBe(false);
+    }
+
+    // Push >512 unique globs through the cache to exercise FIFO eviction.
+    const seedKey = 'evict-seed-0/*.md';
+    const seedRef = globToRegExp(seedKey);
+    const keepKey = 'evict-keep-511/*.md';
+    let keepRef = null;
+    for (let i = 1; i <= 520; i++) {
+      const rx = globToRegExp(`evict-${i === 511 ? 'keep-511' : `item-${i}`}/*.md`);
+      if (i === 511) keepRef = rx;
+    }
+
+    // Entry 511 is still within the 512-entry window; entry 0 was evicted and recompiles cleanly.
+    expect(globToRegExp(keepKey)).toBe(keepRef);
+    const recompiled = globToRegExp(seedKey);
+    expect(recompiled).not.toBe(seedRef);
+    expect(recompiled.test('evict-seed-0/notes.md')).toBe(true);
+    expect(recompiled.test('evict-seed-0/sub/notes.md')).toBe(false);
+  });
 });
 
 describe('stripDocs', () => {
@@ -25,6 +61,21 @@ describe('stripDocs', () => {
     expect(out['tests/x.test.mjs']).toBeDefined();
     expect(out['README.md']).toBeUndefined();
     expect(out['docs/guide.md']).toBeUndefined();
+  });
+
+  it('supports custom globs and preserves all files when docGlobs is empty', () => {
+    const custom = stripDocs({ ...BASE, 'notes/secret.txt': 'note', 'internal/spec.yaml': 'spec' }, [
+      'notes/*.txt',
+      'internal/**',
+    ]);
+    expect(custom['README.md']).toBe('# readme\n');
+    expect(custom['docs/guide.md']).toBe('# guide\n');
+    expect(custom['notes/secret.txt']).toBeUndefined();
+    expect(custom['internal/spec.yaml']).toBeUndefined();
+
+    const keptAll = stripDocs(BASE, []);
+    expect(keptAll).toEqual(BASE);
+    expect(keptAll).not.toBe(BASE);
   });
 });
 

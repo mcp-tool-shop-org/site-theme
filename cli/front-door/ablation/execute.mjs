@@ -16,9 +16,11 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+
+export const EXECUTOR_SPEC = Symbol.for('site-theme.front-door.ablation.executorSpec');
 
 /** Write a path->content workspace under `root`, creating parent dirs. */
 export function materialize(root, files) {
@@ -45,21 +47,29 @@ export function materialize(root, files) {
  * @param {{ignore?:string[]}} [opts]
  */
 export function readWorkspace(root, { ignore = [] } = {}) {
+  const canonicalRoot = realpathSync(root);
   const skip = new Set(ignore);
   const out = {};
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isSymbolicLink()) continue;
       const abs = join(dir, entry.name);
       if (entry.isDirectory()) {
-        walk(abs);
-      } else {
-        const rel = relative(root, abs).split(sep).join('/');
+        const canonicalDir = realpathSync(abs);
+        const dirRel = relative(canonicalRoot, canonicalDir);
+        if (!dirRel || dirRel.startsWith('..') || isAbsolute(dirRel)) continue;
+        walk(canonicalDir);
+      } else if (entry.isFile()) {
+        const canonicalAbs = realpathSync(abs);
+        const relFromRoot = relative(canonicalRoot, canonicalAbs);
+        if (!relFromRoot || relFromRoot.startsWith('..') || isAbsolute(relFromRoot)) continue;
+        const rel = relFromRoot.split(sep).join('/');
         if (skip.has(rel)) continue;
-        out[rel] = readFileSync(abs, 'utf-8');
+        out[rel] = readFileSync(canonicalAbs, 'utf-8');
       }
     }
   };
-  walk(root);
+  walk(canonicalRoot);
   return out;
 }
 
@@ -93,7 +103,7 @@ function withTempDir(files, fn) {
  * @returns {(workspace:Record<string,string>)=>{passing:Set<string>, failing:Set<string>, stdout:string, code:number}}
  */
 export function makeNodeExecutor({ entry = 'run-tests.mjs', timeoutMs = 15000 } = {}) {
-  return (workspace) =>
+  const fn = (workspace) =>
     withTempDir(workspace, (dir) => {
       const res = spawnSync(process.execPath, [entry], {
         cwd: dir,
@@ -105,6 +115,11 @@ export function makeNodeExecutor({ entry = 'run-tests.mjs', timeoutMs = 15000 } 
       const { passing, failing } = parseMarkers(stdout);
       return { passing, failing, stdout, code: res.status ?? -1 };
     });
+  Object.defineProperty(fn, EXECUTOR_SPEC, {
+    value: Object.freeze({ kind: 'node', entry, timeoutMs }),
+    enumerable: false,
+  });
+  return fn;
 }
 
 /**
@@ -115,7 +130,7 @@ export function makeNodeExecutor({ entry = 'run-tests.mjs', timeoutMs = 15000 } 
  */
 export function makeCommandExecutor({ command, args = [], timeoutMs = 600000, env = {} }) {
   if (!command) throw new Error('makeCommandExecutor: a `command` is required.');
-  return (workspace) =>
+  const fn = (workspace) =>
     withTempDir(workspace, (dir) => {
       const res = spawnSync(command, args, {
         cwd: dir,
@@ -129,4 +144,9 @@ export function makeCommandExecutor({ command, args = [], timeoutMs = 600000, en
       const { passing, failing } = parseMarkers(stdout);
       return { passing, failing, stdout, code: res.status ?? -1 };
     });
+  Object.defineProperty(fn, EXECUTOR_SPEC, {
+    value: Object.freeze({ kind: 'command', command, args: [...args], timeoutMs, env: { ...env } }),
+    enumerable: false,
+  });
+  return fn;
 }

@@ -11,12 +11,13 @@
  */
 
 import { writeFileSync } from 'node:fs';
+import { availableParallelism, cpus } from 'node:os';
 import { resolve } from 'node:path';
 import { lookupAgent } from './agent.mjs';
 import { syntheticCorpus } from './corpus.mjs';
 import { makeNodeExecutor } from './execute.mjs';
 import { definePin } from './pin.mjs';
-import { runAblation } from './runner.mjs';
+import { runAblation, runAblationSharded } from './runner.mjs';
 
 const SELF_VALIDATION_DISCLAIMER =
   'Harness self-validation on a SYNTHETIC corpus with a deterministic toy agent. ' +
@@ -24,12 +25,20 @@ const SELF_VALIDATION_DISCLAIMER =
   'NOT that a real front door helps a real agent. The real-effect arms (SWE-bench Verified + an external ' +
   'agent + a model) were not run in this session — see cli/front-door/ABLATION.md.';
 
+function defaultParallelism() {
+  const n = typeof availableParallelism === 'function' ? availableParallelism() : cpus().length;
+  return Math.max(1, n);
+}
+
 function parseFlags(argv) {
   const flags = {
     adapter: 'lookup',
     corpus: 'synthetic',
     instances: 60,
     seed: 12345,
+    concurrency: null,
+    rawConcurrency: null,
+    hasConcurrencyFlag: false,
     out: '',
     json: false,
     dataset: '',
@@ -41,7 +50,13 @@ function parseFlags(argv) {
     else if (a === '--corpus' && argv[i + 1]) flags.corpus = argv[++i];
     else if (a === '--instances' && argv[i + 1]) flags.instances = Number.parseInt(argv[++i], 10);
     else if (a === '--seed' && argv[i + 1]) flags.seed = Number.parseInt(argv[++i], 10);
-    else if (a === '--out' && argv[i + 1]) flags.out = argv[++i];
+    else if (a === '--concurrency') {
+      flags.hasConcurrencyFlag = true;
+      flags.rawConcurrency = i + 1 < argv.length ? argv[++i] : '';
+    } else if (a.startsWith('--concurrency=')) {
+      flags.hasConcurrencyFlag = true;
+      flags.rawConcurrency = a.slice('--concurrency='.length);
+    } else if (a === '--out' && argv[i + 1]) flags.out = argv[++i];
     else if (a === '--dataset' && argv[i + 1]) flags.dataset = argv[++i];
     else if (a === '--stamped-at' && argv[i + 1]) flags.stampedAt = argv[++i];
     else if (a === '--json') flags.json = true;
@@ -112,10 +127,19 @@ This session ran the synthetic self-validation only (front-door ablation run).
 `;
 }
 
-/** CLI entry for `front-door ablation [run] [options]`. */
-export function runAblationCli(argv) {
+function prepareAblationRun(argv) {
   const rest = argv[0] === 'run' ? argv.slice(1) : argv;
   const flags = parseFlags(rest);
+
+  if (flags.hasConcurrencyFlag) {
+    if (!/^[1-9]\d*$/.test(String(flags.rawConcurrency))) {
+      process.stderr.write(
+        `\x1b[31mError:\x1b[0m Invalid --concurrency "${flags.rawConcurrency}" — expected a positive integer (>= 1).\n`,
+      );
+      process.exit(2);
+    }
+    flags.concurrency = Number.parseInt(flags.rawConcurrency, 10);
+  }
 
   if (flags.corpus === 'swebench' || flags.adapter === 'command') {
     process.stdout.write(realRunContract());
@@ -137,18 +161,24 @@ export function runAblationCli(argv) {
     generator: { model: 'deterministic-lookup', family: 'none', decoding: {}, systemPromptHash: 'n/a' },
   });
   const execute = makeNodeExecutor();
-  const receipt = runAblation({
-    corpus,
-    agent: lookupAgent,
-    execute,
-    pin,
-    bootstrapSeed: flags.seed,
-    stampedAt: flags.stampedAt || null,
-    kind: 'harness-self-validation',
-    measuresFrontDoorEffect: false,
-    disclaimer: SELF_VALIDATION_DISCLAIMER,
-  });
 
+  return {
+    flags,
+    runOpts: {
+      corpus,
+      agent: lookupAgent,
+      execute,
+      pin,
+      bootstrapSeed: flags.seed,
+      stampedAt: flags.stampedAt || null,
+      kind: 'harness-self-validation',
+      measuresFrontDoorEffect: false,
+      disclaimer: SELF_VALIDATION_DISCLAIMER,
+    },
+  };
+}
+
+function emitReceipt(receipt, flags) {
   if (flags.out) {
     writeFileSync(resolve(process.cwd(), flags.out), `${JSON.stringify(receipt, null, 2)}\n`, 'utf-8');
   }
@@ -158,4 +188,21 @@ export function runAblationCli(argv) {
     process.stdout.write(renderSummary(receipt));
     if (flags.out) process.stdout.write(`receipt written to ${flags.out}\n\n`);
   }
+}
+
+/** Synchronous CLI entry for `front-door ablation [run] [options]` (backward-compatible for sync callers). */
+export function runAblationCli(argv) {
+  const { flags, runOpts } = prepareAblationRun(argv);
+  const receipt = runAblation(runOpts);
+  emitReceipt(receipt, flags);
+  return receipt;
+}
+
+/** Async CLI entry for `front-door ablation [run] [options]` (parallel worker-thread sharding by default). */
+export async function runAblationCliAsync(argv) {
+  const { flags, runOpts } = prepareAblationRun(argv);
+  const concurrency = flags.concurrency ?? Math.min(Math.max(1, runOpts.corpus.instances.length), defaultParallelism());
+  const receipt = await runAblationSharded({ ...runOpts, concurrency });
+  emitReceipt(receipt, flags);
+  return receipt;
 }

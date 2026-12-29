@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { EventEmitter } from 'node:events';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildTools, handleRequest, startServer, TOOLS } from '../../cli/front-door/mcp.mjs';
+import { buildTools, handleRequest, resolveContainedRoot, startServer, TOOLS } from '../../cli/front-door/mcp.mjs';
 
 const CLI = join(import.meta.dirname, '..', '..', 'cli', 'init.mjs');
 
@@ -33,8 +33,11 @@ const DIRTY = {
   'package.json': JSON.stringify({ name: 't' }),
 };
 
-function call(name, args, cwd) {
-  return handleRequest({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { cwd });
+function call(name, args, cwd, extraOpts = {}) {
+  return handleRequest(
+    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } },
+    { cwd, ...extraOpts },
+  );
 }
 
 describe('front-door MCP — handleRequest', () => {
@@ -139,7 +142,7 @@ describe('front-door MCP — handleRequest', () => {
 
   it('tools/call front_door_verify returns the structured scorecard (gate PASS) on a clean repo', () => {
     const dir = makeRepo(CLEAN);
-    const r = call('front_door_verify', { root: dir });
+    const r = call('front_door_verify', { root: dir }, dir);
     expect(r.result.isError).toBe(false);
     expect(r.result.structuredContent.gate.pass).toBe(true);
     expect(r.result.content[0].text).toContain('Gate PASS');
@@ -147,7 +150,7 @@ describe('front-door MCP — handleRequest', () => {
 
   it('a failing gate is a valid result, not a tool error', () => {
     const dir = makeRepo(DIRTY);
-    const r = call('front_door_verify', { root: dir });
+    const r = call('front_door_verify', { root: dir }, dir);
     expect(r.result.isError).toBe(false);
     expect(r.result.structuredContent.gate.pass).toBe(false);
     expect(r.result.structuredContent.counts.total).toBeGreaterThan(0);
@@ -157,6 +160,76 @@ describe('front-door MCP — handleRequest', () => {
     const dir = makeRepo(CLEAN);
     const r = call('front_door_verify', {}, dir);
     expect(r.result.structuredContent.gate.pass).toBe(true);
+  });
+
+  it('allows ".", exact cwd, and subdirectories inside cwd', () => {
+    const dir = makeRepo(CLEAN);
+    const sub = join(dir, 'packages', 'sub');
+    mkdirSync(sub, { recursive: true });
+    for (const [name, content] of Object.entries(CLEAN)) writeFileSync(join(sub, name), content);
+
+    expect(call('front_door_verify', { root: '.' }, dir).result.isError).toBe(false);
+    expect(call('front_door_verify', { root: dir }, dir).result.isError).toBe(false);
+    const subResp = call('front_door_verify', { root: 'packages/sub' }, dir);
+    expect(subResp.result.isError).toBe(false);
+    expect(subResp.result.structuredContent.gate.pass).toBe(true);
+  });
+
+  it('rejects "../outside", absolute external paths, missing paths, file paths, NUL bytes, and escaping symlinks', () => {
+    const parent = mkdtempSync(join(tmpdir(), 'fd-mcp-parent-'));
+    dirs.push(parent);
+    const cwdDir = join(parent, 'workspace');
+    const outsideDir = join(parent, 'outside');
+    mkdirSync(cwdDir, { recursive: true });
+    mkdirSync(outsideDir, { recursive: true });
+    for (const [name, content] of Object.entries(CLEAN)) {
+      writeFileSync(join(cwdDir, name), content);
+      writeFileSync(join(outsideDir, name), content);
+    }
+
+    const relEscape = call('front_door_verify', { root: '../outside' }, cwdDir);
+    expect(relEscape.result.isError).toBe(true);
+    expect(relEscape.result.content[0].text).toMatch(/escapes allowed roots/);
+
+    const absExternal = call('front_door_verify', { root: outsideDir }, cwdDir);
+    expect(absExternal.result.isError).toBe(true);
+    expect(absExternal.result.content[0].text).toMatch(/escapes allowed roots/);
+
+    const missing = call('front_door_verify', { root: 'does-not-exist' }, cwdDir);
+    expect(missing.result.isError).toBe(true);
+    expect(missing.result.content[0].text).toMatch(/does not exist/);
+
+    const fileNotDir = call('front_door_verify', { root: 'README.md' }, cwdDir);
+    expect(fileNotDir.result.isError).toBe(true);
+    expect(fileNotDir.result.content[0].text).toMatch(/not a directory/);
+
+    const nulByte = call('front_door_verify', { root: 'sub\0evil' }, cwdDir);
+    expect(nulByte.result.isError).toBe(true);
+    expect(nulByte.result.content[0].text).toMatch(/null byte/);
+
+    const symlinkPath = join(cwdDir, 'escape-link');
+    symlinkSync(outsideDir, symlinkPath, process.platform === 'win32' ? 'junction' : 'dir');
+    const symEscape = call('front_door_verify', { root: 'escape-link' }, cwdDir);
+    expect(symEscape.result.isError).toBe(true);
+    expect(symEscape.result.content[0].text).toMatch(/escapes allowed roots/);
+  });
+
+  it('honors explicit allowedRoots on handleRequest and resolveContainedRoot', () => {
+    const dirA = makeRepo(CLEAN);
+    const dirB = makeRepo(CLEAN);
+    const dirC = makeRepo(CLEAN);
+
+    expect(resolveContainedRoot([dirA, dirB], dirB, dirA)).toBe(realpathSync(dirB));
+    expect(() => resolveContainedRoot([dirA, dirB], dirC, dirA)).toThrow(/escapes allowed roots/);
+    expect(() => resolveContainedRoot([join(dirA, 'missing-root')], dirA, dirA)).toThrow(/no accessible directory/);
+
+    const allowed = call('front_door_verify', { root: dirB }, dirA, { allowedRoots: [dirA, dirB] });
+    expect(allowed.result.isError).toBe(false);
+    expect(allowed.result.structuredContent.gate.pass).toBe(true);
+
+    const denied = call('front_door_verify', { root: dirC }, dirA, { allowedRoots: [dirA, dirB] });
+    expect(denied.result.isError).toBe(true);
+    expect(denied.result.content[0].text).toMatch(/escapes allowed roots/);
   });
 
   it('front_door_standard returns the spine', () => {

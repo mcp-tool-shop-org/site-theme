@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { lookupAgent } from '../../../cli/front-door/ablation/agent.mjs';
 import { syntheticCorpus } from '../../../cli/front-door/ablation/corpus.mjs';
+import { makeNodeExecutor } from '../../../cli/front-door/ablation/execute.mjs';
 import { definePin } from '../../../cli/front-door/ablation/pin.mjs';
-import { runAblation } from '../../../cli/front-door/ablation/runner.mjs';
+import {
+  evaluateInstances,
+  partitionShards,
+  reduceAblationReceipt,
+  runAblation,
+  runAblationSharded,
+} from '../../../cli/front-door/ablation/runner.mjs';
+import { executeShardTask } from '../../../cli/front-door/ablation/worker.mjs';
 
 /**
  * Fast in-memory executor mirroring the hidden-test semantics (widget value vs
@@ -73,5 +81,165 @@ describe('runAblation', () => {
     expect(() => runAblation({ corpus, agent: lookupAgent, execute: stubExecutor, pin: definePin() })).toThrow(
       /external/,
     );
+  });
+});
+
+describe('runAblationSharded (worker-thread parallelism & determinism)', () => {
+  it('partitions contiguous shards preserving exact corpus order', () => {
+    expect(partitionShards([], 4)).toEqual([]);
+    const items = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const shards = partitionShards(items, 4);
+    expect(shards.map((s) => s.instances)).toEqual([
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7],
+      [8, 9],
+    ]);
+    expect(partitionShards([1, 2], 8).map((s) => s.instances)).toEqual([[1], [2]]);
+  });
+
+  it('produces byte-for-byte identical JSON receipts for concurrency 1 vs concurrency 4', async () => {
+    const corpus = syntheticCorpus({ n: 8 });
+    const pin = definePin();
+    const execute = makeNodeExecutor();
+    const common = {
+      corpus,
+      agent: lookupAgent,
+      execute,
+      pin,
+      bootstrapSeed: 98765,
+      stampedAt: '2026-12-29T00:00:00Z',
+      kind: 'harness-self-validation',
+      measuresFrontDoorEffect: false,
+      disclaimer: 'test-determinism',
+    };
+
+    const syncReceipt = runAblation(common);
+    const c1Receipt = await runAblationSharded({ ...common, concurrency: 1 });
+    const c4Receipt = await runAblationSharded({ ...common, concurrency: 4 });
+
+    const syncJson = JSON.stringify(syncReceipt, null, 2);
+    expect(JSON.stringify(c1Receipt, null, 2)).toBe(syncJson);
+    expect(JSON.stringify(c4Receipt, null, 2)).toBe(syncJson);
+  }, 60000);
+
+  it('falls back cleanly to synchronous runAblation for custom non-serializable JS closures or n <= 1', async () => {
+    const pin = definePin();
+    const rClosure = await runAblationSharded({
+      corpus: syntheticCorpus({ n: 12 }),
+      agent: lookupAgent,
+      execute: stubExecutor,
+      pin,
+      concurrency: 4,
+      stampedAt: '2026-12-29T00:00:00Z',
+    });
+    expect(rClosure.perInstance).toHaveLength(12);
+
+    const rSingle = await runAblationSharded({
+      corpus: syntheticCorpus({ n: 1 }),
+      agent: lookupAgent,
+      execute: makeNodeExecutor(),
+      pin,
+      concurrency: 4,
+      stampedAt: '2026-12-29T00:00:00Z',
+    });
+    expect(rSingle.perInstance).toHaveLength(1);
+  });
+
+  it('validates concurrency and propagates worker errors while terminating sibling workers cleanly', async () => {
+    const pin = definePin();
+    await expect(
+      runAblationSharded({
+        corpus: syntheticCorpus({ n: 4 }),
+        agent: lookupAgent,
+        execute: stubExecutor,
+        pin,
+        concurrency: 0,
+      }),
+    ).rejects.toThrow(/positive integer/);
+
+    const mixedCorpus = syntheticCorpus({ n: 6 });
+    mixedCorpus.instances[4] = {
+      id: 'ext-fail',
+      category: 'swebench-verified',
+      external: true,
+      gradeSpec: {},
+    };
+
+    await expect(
+      runAblationSharded({
+        corpus: mixedCorpus,
+        agent: lookupAgent,
+        execute: makeNodeExecutor(),
+        pin,
+        concurrency: 3,
+      }),
+    ).rejects.toThrow(/external/);
+
+    await expect(
+      runAblationSharded({
+        corpus: syntheticCorpus({ n: 4 }),
+        agentSpec: { kind: 'bogus-agent' },
+        execute: makeNodeExecutor(),
+        pin,
+        concurrency: 2,
+      }),
+    ).rejects.toThrow(/unknown agentSpec kind/);
+  }, 30000);
+
+  it('executeShardTask + evaluateInstances + reduceAblationReceipt round-trip cleanly and reject invalid specs', () => {
+    const corpus = syntheticCorpus({ n: 2 });
+    const pin = definePin();
+    expect(() =>
+      executeShardTask({
+        shardIndex: 0,
+        instances: corpus.instances,
+        agentSpec: null,
+        executeSpec: { kind: 'node' },
+        pin,
+      }),
+    ).toThrow(/missing agentSpec/);
+    expect(() =>
+      executeShardTask({
+        shardIndex: 0,
+        instances: corpus.instances,
+        agentSpec: { kind: 'lookup' },
+        executeSpec: null,
+        pin,
+      }),
+    ).toThrow(/missing executeSpec/);
+    expect(() =>
+      executeShardTask({
+        shardIndex: 0,
+        instances: corpus.instances,
+        agentSpec: { kind: 'lookup' },
+        executeSpec: { kind: 'bogus-exec' },
+        pin,
+      }),
+    ).toThrow(/unknown executeSpec kind/);
+
+    const evalRes = evaluateInstances({
+      instances: corpus.instances,
+      agent: lookupAgent,
+      execute: stubExecutor,
+      pin,
+    });
+    const receipt = reduceAblationReceipt({
+      corpus,
+      perInstance: evalRes.perInstance,
+      pinRecords: evalRes.pinRecords,
+      pin,
+      stampedAt: 'TEST',
+    });
+    expect(receipt.perInstance).toHaveLength(2);
+
+    const cmdShard = executeShardTask({
+      shardIndex: 0,
+      instances: corpus.instances.slice(0, 1),
+      agentSpec: { kind: 'command', command: process.execPath, args: ['-e', ''] },
+      executeSpec: { kind: 'command', command: process.execPath, args: ['run-tests.mjs'] },
+      pin,
+    });
+    expect(cmdShard.perInstance).toHaveLength(1);
   });
 });

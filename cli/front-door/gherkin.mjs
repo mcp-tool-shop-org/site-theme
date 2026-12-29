@@ -11,40 +11,45 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { BUCKET, CHANNEL, finding, SEVERITY } from './model.mjs';
 
 const SEARCH_DIRS = ['features', 'tests', 'test', 'e2e', 'spec', 'acceptance', '.'];
 const SKIP_TAG_RE = /@(skip|wip|ignore|pending|manual|todo)\b/i;
 const IGNORE = new Set(['node_modules', '.git', 'dist', '.astro', 'site', 'coverage']);
 
-function walkFeatures(dir, found, seen, depth) {
+function walkFeatures(dir, found, seen, visitedDirs, depth, readdir = readdirSync) {
   if (depth > 3) return;
+  const resolvedDir = resolve(dir);
+  if (visitedDirs.has(resolvedDir)) return;
+  visitedDirs.add(resolvedDir);
   let entries;
   try {
-    entries = readdirSync(dir, { withFileTypes: true });
+    entries = readdir(dir, { withFileTypes: true });
   } catch {
     return;
   }
   for (const e of entries) {
     if (e.isDirectory()) {
-      if (!IGNORE.has(e.name)) walkFeatures(join(dir, e.name), found, seen, depth + 1);
+      if (!IGNORE.has(e.name)) walkFeatures(join(dir, e.name), found, seen, visitedDirs, depth + 1, readdir);
     } else if (e.name.endsWith('.feature')) {
       const p = join(dir, e.name);
-      if (!seen.has(p)) {
-        seen.add(p);
+      const resolvedFile = resolve(p);
+      if (!seen.has(resolvedFile)) {
+        seen.add(resolvedFile);
         found.push(p);
       }
     }
   }
 }
 
-function findFeatureFiles(repoRoot) {
+export function findFeatureFiles(repoRoot, { readdir = readdirSync } = {}) {
   const found = [];
   const seen = new Set();
+  const visitedDirs = new Set();
   for (const d of SEARCH_DIRS) {
     const dir = join(repoRoot, d);
-    if (existsSync(dir)) walkFeatures(dir, found, seen, 0);
+    if (existsSync(dir)) walkFeatures(dir, found, seen, visitedDirs, 0, readdir);
   }
   return found;
 }
@@ -73,12 +78,12 @@ export function analyzeFeature(content) {
 }
 
 /**
- * @param {{repoRoot: string}} ctx
+ * @param {{repoRoot: string, readdir?: typeof readdirSync}} ctx
  * @returns {object[]} findings
  */
-export function checkGherkin({ repoRoot }) {
+export function checkGherkin({ repoRoot, readdir = readdirSync }) {
   const findings = [];
-  for (const path of findFeatureFiles(repoRoot)) {
+  for (const path of findFeatureFiles(repoRoot, { readdir })) {
     let content;
     try {
       content = readFileSync(path, 'utf-8');

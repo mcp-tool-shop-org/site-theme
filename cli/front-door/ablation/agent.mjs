@@ -30,6 +30,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { materialize, readWorkspace } from './execute.mjs';
 
+export const AGENT_SPEC = Symbol.for('site-theme.front-door.ablation.agentSpec');
+
 // Agents read the front door first, then the README, then everything else —
 // which is exactly why a redundant front door can ADD cost (it gets read before
 // the agent discovers the fact was in the README all along).
@@ -95,6 +97,11 @@ export function lookupAgent(workspace, instance) {
   return { workspace: edited, cost, found, learned, filesRead };
 }
 
+Object.defineProperty(lookupAgent, AGENT_SPEC, {
+  value: Object.freeze({ kind: 'lookup' }),
+  enumerable: false,
+});
+
 /**
  * Real external-agent adapter. Materializes the workspace, hands it to the
  * external agent (which edits in place), reads the tree back, and parses a cost
@@ -109,7 +116,7 @@ export function makeCommandAgent({
   env = {},
 }) {
   if (!command) throw new Error('makeCommandAgent: a `command` is required.');
-  return (workspace, instance, pin) => {
+  const fn = (workspace, instance, pin) => {
     const dir = mkdtempSync(join(tmpdir(), 'fd-agent-'));
     try {
       materialize(dir, workspace);
@@ -142,4 +149,9 @@ export function makeCommandAgent({
       rmSync(dir, { recursive: true, force: true });
     }
   };
+  Object.defineProperty(fn, AGENT_SPEC, {
+    value: Object.freeze({ kind: 'command', command, args: [...args], costFile, timeoutMs, env: { ...env } }),
+    enumerable: false,
+  });
+  return fn;
 }

@@ -25,11 +25,16 @@ export const ARMS = [
 // not the front door's contribution.
 export const DEFAULT_DOC_GLOBS = ['**/*.md', '**/*.mdx', '**/*.rst', 'docs/**', 'doc/**', 'documentation/**'];
 
-/** Compile a tiny subset of glob (`**`, `*`, literal) to an anchored RegExp. */
-function globToRegExp(glob) {
-  const normalized = String(glob ?? '')
-    .replace(/\*{3,}/g, '**')
-    .replace(/(\*\*\/){2,}/g, '**/');
+const GLOB_CACHE_MAX = 512;
+const globCache = new Map();
+
+/** Compile a tiny subset of glob (`**`, `*`, literal) to an anchored stateless RegExp (memoized, bounded FIFO). */
+export function globToRegExp(glob) {
+  const key = String(glob ?? '');
+  const cached = globCache.get(key);
+  if (cached !== undefined) return cached;
+
+  const normalized = key.replace(/\*{3,}/g, '**').replace(/(\*\*\/){2,}/g, '**/');
   let re = '';
   for (let i = 0; i < normalized.length; i++) {
     const ch = normalized[i];
@@ -52,7 +57,13 @@ function globToRegExp(glob) {
       re += ch;
     }
   }
-  return new RegExp(`^${re}$`);
+  const compiled = new RegExp(`^${re}$`);
+  if (globCache.size >= GLOB_CACHE_MAX) {
+    const oldestKey = globCache.keys().next().value;
+    globCache.delete(oldestKey);
+  }
+  globCache.set(key, compiled);
+  return compiled;
 }
 
 function setOwn(obj, key, value) {
@@ -71,8 +82,17 @@ export function matchesAny(path, globs) {
  */
 export function stripDocs(files, docGlobs = DEFAULT_DOC_GLOBS) {
   const out = {};
+  if (!docGlobs || docGlobs.length === 0) {
+    for (const [path, content] of Object.entries(files)) {
+      setOwn(out, path, content);
+    }
+    return out;
+  }
+  const compiledGlobs = docGlobs.map(globToRegExp);
   for (const [path, content] of Object.entries(files)) {
-    if (!matchesAny(path, docGlobs)) setOwn(out, path, content);
+    if (!compiledGlobs.some((rx) => rx.test(path))) {
+      setOwn(out, path, content);
+    }
   }
   return out;
 }

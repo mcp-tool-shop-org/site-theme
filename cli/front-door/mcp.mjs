@@ -26,8 +26,8 @@
  * EXTERNAL_VERIFIER        2 — an out-of-process tool checks the agent's front-door claims, not the agent itself.
  */
 
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { renderStandard } from './standard.mjs';
 import { verify } from './verify.mjs';
@@ -105,7 +105,67 @@ function toolError(id, message) {
   return result(id, { content: [{ type: 'text', text: message }], isError: true });
 }
 
-function handleToolCall(id, params, cwd, allowDoctests = false) {
+/**
+ * Resolve `requestedRoot` (defaulting to `baseDir`) to a canonical existing
+ * directory and verify it stays within at least one canonical directory in
+ * `allowedRoots`. Throws on invalid types, NUL bytes, missing paths, non-dirs,
+ * or paths/symlinks escaping `allowedRoots`.
+ *
+ * @param {string[]} allowedRoots
+ * @param {string | undefined} requestedRoot
+ * @param {string} [baseDir]
+ * @returns {string}
+ */
+export function resolveContainedRoot(allowedRoots, requestedRoot, baseDir) {
+  if (requestedRoot !== undefined && typeof requestedRoot !== 'string') {
+    throw new Error('Invalid root: expected string');
+  }
+  if (typeof requestedRoot === 'string' && requestedRoot.includes('\0')) {
+    throw new Error('Invalid root path: null byte not allowed');
+  }
+
+  const rootsList = Array.isArray(allowedRoots) && allowedRoots.length > 0 ? allowedRoots : [baseDir ?? process.cwd()];
+  const anchor = baseDir ?? rootsList[0] ?? process.cwd();
+
+  const canonicalAllowed = [];
+  for (const r of rootsList) {
+    if (typeof r !== 'string' || !r || r.includes('\0')) continue;
+    try {
+      const resolvedAllowed = resolve(r);
+      if (statSync(resolvedAllowed).isDirectory()) {
+        canonicalAllowed.push(realpathSync(resolvedAllowed));
+      }
+    } catch {
+      // Ignore inaccessible allowedRoots entries unless none remain valid.
+    }
+  }
+  if (canonicalAllowed.length === 0) {
+    throw new Error('Invalid allowedRoots: no accessible directory configured');
+  }
+
+  const candidate = requestedRoot ? resolve(anchor, requestedRoot) : resolve(anchor);
+  let st;
+  try {
+    st = statSync(candidate);
+  } catch {
+    throw new Error(`Invalid root path: "${requestedRoot ?? candidate}" does not exist`);
+  }
+  if (!st.isDirectory()) {
+    throw new Error(`Invalid root path: "${requestedRoot ?? candidate}" is not a directory`);
+  }
+
+  const canonicalCandidate = realpathSync(candidate);
+  const contained = canonicalAllowed.some((allowed) => {
+    const rel = relative(allowed, canonicalCandidate);
+    return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
+  });
+  if (!contained) {
+    throw new Error(`Invalid root path: "${requestedRoot ?? candidate}" escapes allowed roots`);
+  }
+  return canonicalCandidate;
+}
+
+function handleToolCall(id, params, cwd, allowDoctests = false, allowedRoots = [cwd]) {
   const name = params?.name;
   const rawArgs = params?.arguments;
   if (rawArgs !== undefined && (typeof rawArgs !== 'object' || rawArgs === null || Array.isArray(rawArgs))) {
@@ -123,13 +183,7 @@ function handleToolCall(id, params, cwd, allowDoctests = false) {
     }
     let scorecard;
     try {
-      if (args.root !== undefined && typeof args.root !== 'string') {
-        return toolError(id, 'Invalid root: expected string');
-      }
-      if (typeof args.root === 'string' && args.root.includes('\0')) {
-        return toolError(id, 'Invalid root path: null byte not allowed');
-      }
-      const root = args.root ? resolve(cwd, args.root) : cwd;
+      const root = resolveContainedRoot(allowedRoots, args.root, cwd);
       scorecard = verify({ root, runDoctests: Boolean(args.runDoctests) && allowDoctests });
     } catch (e) {
       return toolError(id, `front_door_verify failed: ${e?.message ?? e}`);
@@ -155,11 +209,12 @@ function handleToolCall(id, params, cwd, allowDoctests = false) {
  * Pure JSON-RPC dispatch: a parsed request in, a response object out (or null
  * for notifications, which get no reply). Testable without spawning the loop.
  * @param {object} req parsed JSON-RPC request
- * @param {{cwd?: string, allowDoctests?: boolean}} [opts]
+ * @param {{cwd?: string, allowDoctests?: boolean, allowedRoots?: string[]}} [opts]
  */
 export function handleRequest(req, opts = {}) {
   const cwd = opts.cwd ?? process.cwd();
   const allowDoctests = Boolean(opts.allowDoctests);
+  const allowedRoots = Array.isArray(opts.allowedRoots) && opts.allowedRoots.length > 0 ? opts.allowedRoots : [cwd];
   if (!req || typeof req !== 'object' || Array.isArray(req)) return errorResp(null, -32600, 'Invalid Request');
   const { id, method, params } = req;
   if (typeof method !== 'string') return errorResp(id ?? null, -32600, 'Invalid Request: missing method');
@@ -177,7 +232,7 @@ export function handleRequest(req, opts = {}) {
     case 'tools/list':
       return result(id, { tools: buildTools({ allowDoctests }) });
     case 'tools/call':
-      return handleToolCall(id, params, cwd, allowDoctests);
+      return handleToolCall(id, params, cwd, allowDoctests, allowedRoots);
     default:
       return errorResp(id ?? null, -32601, `Method not found: ${method}`);
   }
@@ -191,6 +246,7 @@ export function startServer(opts = {}) {
   const stderr = opts.stderr ?? process.stderr;
   const exit = opts.exit ?? ((code) => process.exit(code));
   const cwd = opts.cwd ?? process.cwd();
+  const allowedRoots = Array.isArray(opts.allowedRoots) && opts.allowedRoots.length > 0 ? opts.allowedRoots : [cwd];
 
   const writeOut = (obj) => {
     stdout.write(`${JSON.stringify(obj)}\n`);
@@ -215,7 +271,7 @@ export function startServer(opts = {}) {
         }
         let resp;
         try {
-          resp = handleRequest(req, { cwd, allowDoctests });
+          resp = handleRequest(req, { cwd, allowDoctests, allowedRoots });
         } catch (e) {
           resp = errorResp(req?.id ?? null, -32603, `Internal error: ${e?.message ?? e}`);
         }

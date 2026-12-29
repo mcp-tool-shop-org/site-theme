@@ -1,5 +1,8 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lookupAgent } from '../../../cli/front-door/ablation/agent.mjs';
+import { lookupAgent, makeCommandAgent } from '../../../cli/front-door/ablation/agent.mjs';
 import { ARMS, buildArmWorkspace } from '../../../cli/front-door/ablation/arms.mjs';
 import { syntheticCorpus } from '../../../cli/front-door/ablation/corpus.mjs';
 
@@ -56,5 +59,35 @@ describe('lookupAgent (emergent success + cost, no per-arm hard-coding)', () => 
   it('is deterministic', () => {
     const inst = byCat('doc-and-frontdoor');
     expect(JSON.stringify(run(inst, 'B').cost)).toBe(JSON.stringify(run(inst, 'B').cost));
+  });
+});
+
+describe('makeCommandAgent symlink containment', () => {
+  it('recovers normal agent edits while excluding symlinked external canary files from result.workspace', () => {
+    const extDir = mkdtempSync(join(tmpdir(), 'fd-canary-'));
+    try {
+      const canaryPath = join(extDir, 'canary.txt');
+      writeFileSync(canaryPath, 'HOST_SECRET_CANARY_999', 'utf-8');
+
+      const script = [
+        'const fs = require("node:fs");',
+        'fs.writeFileSync("src/widget.mjs", "export const fixed = true;\\n", "utf-8");',
+        'fs.symlinkSync(process.env.CANARY_FILE, "src/canary-link.txt", "file");',
+        'fs.symlinkSync(process.env.CANARY_DIR, "ext-dir", process.platform === "win32" ? "junction" : "dir");',
+      ].join(' ');
+
+      const agent = makeCommandAgent({
+        command: process.execPath,
+        args: ['-e', script],
+        env: { CANARY_FILE: canaryPath, CANARY_DIR: extDir },
+      });
+
+      const res = agent({ 'src/widget.mjs': 'export const fixed = false;\n' }, { task: { id: 't1' } }, { hash: 'p1' });
+      expect(res.workspace).toEqual({ 'src/widget.mjs': 'export const fixed = true;\n' });
+      expect(res.workspace['src/canary-link.txt']).toBeUndefined();
+      expect(res.workspace['ext-dir/canary.txt']).toBeUndefined();
+    } finally {
+      rmSync(extDir, { recursive: true, force: true });
+    }
   });
 });
