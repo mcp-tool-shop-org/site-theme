@@ -1,4 +1,6 @@
 ---
+import { safeHref } from '../lib/safe-href.mjs';
+
 interface Props {
   /** Status badge text — accepts raw HTML. Sanitize if sourced from user input. */
   badge: string;
@@ -20,6 +22,9 @@ const {
   secondaryCta,
   previews = [],
 } = Astro.props;
+
+const primaryHref = safeHref(primaryCta.href);
+const secondaryHref = safeHref(secondaryCta.href);
 ---
 
 <section class="relative overflow-hidden rounded-3xl border border-edge bg-gradient-to-b from-surface-raised/60 to-surface px-6 py-16 md:px-12">
@@ -39,18 +44,22 @@ const {
     <p class="mt-4 max-w-2xl text-lg text-muted" set:html={description} />
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a
-        href={primaryCta.href}
-        class="inline-flex items-center justify-center rounded-xl bg-action px-5 py-3 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-      >
-        {primaryCta.label}
-      </a>
-      <a
-        href={secondaryCta.href}
-        class="inline-flex items-center justify-center rounded-xl border border-edge px-5 py-3 text-sm text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-      >
-        {secondaryCta.label}
-      </a>
+      {primaryHref && (
+        <a
+          href={primaryHref}
+          class="inline-flex items-center justify-center rounded-xl bg-action px-5 py-3 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        >
+          {primaryCta.label}
+        </a>
+      )}
+      {secondaryHref && (
+        <a
+          href={secondaryHref}
+          class="inline-flex items-center justify-center rounded-xl border border-edge-interactive px-5 py-3 text-sm text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        >
+          {secondaryCta.label}
+        </a>
+      )}
     </div>
 
     {previews.length > 0 && (
@@ -65,13 +74,13 @@ const {
                   data-site-theme-copy
                   data-copy-title={p.label}
                   aria-label={`Copy ${p.label}`}
-                  class="shrink-0 cursor-pointer rounded-lg border border-edge-interactive px-2 py-0.5 text-xs text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  class="min-h-6 min-w-6 shrink-0 cursor-pointer rounded-lg border border-edge-interactive px-2.5 py-1 text-xs text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   Copy
                 </button>
               )}
             </div>
-            <p class="mt-2 overflow-x-auto text-sm text-body"><code>{p.code}</code></p>
+            <p tabindex="0" role="region" aria-label={`${p.label} code`} class="mt-2 overflow-x-auto rounded-md text-sm text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"><code>{p.code}</code></p>
           </div>
         ))}
       </div>

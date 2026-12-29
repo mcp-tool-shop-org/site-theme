@@ -1,18 +1,14 @@
 # site-theme: how it works
 
-Mapped at 2026-12-29 from commit aa6eaae by Atlas 1.29.0.
+Mapped at 2026-12-29 from commit ecdec95 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (57 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (59 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-14 (038b568)
+## What changed since 2026-12-29 (aa6eaae)
 
-- components/CodeCardGrid.astro is now also read by tests/base-layout.test.mjs.
-- components/Hero.astro is now read by tests/base-layout.test.mjs.
-- site/ is now also read by CHANGELOG.md.
-- And 6 more new writers and readers of places.
-- 3 files added and 42 changed content, across 8 parts.
+Nothing structural changed since 2026-12-29; 2 files added and 22 changed content.
 
 ## What comes in
 
@@ -38,7 +34,7 @@ Mapped at 2026-12-29 from commit aa6eaae by Atlas 1.29.0.
       8. `startServer`
    2. **`verify`** runs, in order: `finding`, `checkReferences`, `checkMinimality`, `checkDoctest`, `checkAttestation`, `checkGherkin` and `buildScorecard`.
    3. **`runAblationCli`** runs, in order: `syntheticCorpus`, `definePin`, `makeNodeExecutor` and `runAblation`.
-2. That reaches lib (1 file).
+2. That reaches lib (2 files).
 
 ## Who reads the results
 

@@ -1,23 +1,31 @@
 ---
+import { randomUUID } from 'node:crypto';
+
 interface Props {
   /** All available tags extracted from items */
   tags: string[];
   /** Enable text search input (default: true) */
   searchable?: boolean;
+  /** Visible label for the search input (default: "Search items") */
+  searchLabel?: string;
   /** Placeholder text for search input */
   searchPlaceholder?: string;
 }
 
-const { tags, searchable = true, searchPlaceholder = 'Search...' } = Astro.props;
+const { tags, searchable = true, searchLabel = 'Search items', searchPlaceholder = 'Search...' } = Astro.props;
+const searchId = `filter-search-${randomUUID().slice(0, 8)}`;
 ---
 
 <div class="mb-8 space-y-4" data-filter-bar>
   {searchable && (
     <div>
+      <label for={searchId} class="mb-1.5 block text-xs font-medium text-muted">
+        {searchLabel}
+      </label>
       <input
+        id={searchId}
         type="search"
         placeholder={searchPlaceholder}
-        aria-label="Search items"
         data-search-input
         class="w-full rounded-xl border border-edge-interactive bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-dim focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent md:max-w-sm"
       />
@@ -25,71 +33,119 @@ const { tags, searchable = true, searchPlaceholder = 'Search...' } = Astro.props
   )}
 
   {tags.length > 0 && (
-    <nav aria-label="Filter by tag" class="flex flex-wrap gap-2">
+    <div role="group" aria-label="Filter by tag" class="flex flex-wrap gap-2">
       <button
+        type="button"
         data-tag-filter="all"
-        class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+        aria-pressed="true"
+        class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         data-active
       >
         All
       </button>
       {tags.map((tag) => (
         <button
+          type="button"
           data-tag-filter={tag}
-          class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+          aria-pressed="false"
+          class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         >
           {tag}
         </button>
       ))}
-    </nav>
+    </div>
   )}
+
+  <p role="status" aria-live="polite" aria-atomic="true" data-filter-status class="sr-only"></p>
 </div>
 
 <script>
   function initFilterBar() {
-    const bar = document.querySelector('[data-filter-bar]');
-    if (!bar) return;
+    const bars = document.querySelectorAll<HTMLElement>('[data-filter-bar]');
+    if (!bars.length) return;
 
-    const searchInput = bar.querySelector<HTMLInputElement>('[data-search-input]');
-    const tagButtons = bar.querySelectorAll<HTMLButtonElement>('[data-tag-filter]');
     const cards = document.querySelectorAll<HTMLElement>('[data-portfolio-card]');
     const categories = document.querySelectorAll<HTMLElement>('[data-portfolio-category]');
 
-    let activeTag = 'all';
+    bars.forEach((bar) => {
+      if (bar.dataset.filterBarBound === 'true') return;
+      bar.dataset.filterBarBound = 'true';
 
-    function applyFilters() {
-      const query = searchInput?.value.toLowerCase().trim() ?? '';
-      let visibleByCategory: Record<string, number> = {};
+      const searchInput = bar.querySelector<HTMLInputElement>('[data-search-input]');
+      const tagButtons = bar.querySelectorAll<HTMLButtonElement>('[data-tag-filter]');
+      const statusEl = bar.querySelector<HTMLElement>('[data-filter-status]');
 
-      cards.forEach((card) => {
-        const tags = (card.dataset.tags ?? '').toLowerCase();
-        const text = (card.dataset.searchText ?? '').toLowerCase();
-        const category = card.dataset.category ?? '';
+      let activeTag = 'all';
+      let statusTimer: ReturnType<typeof setTimeout> | undefined;
 
-        const matchesTag = activeTag === 'all' || tags.includes(activeTag.toLowerCase());
-        const matchesSearch = !query || text.includes(query);
-        const visible = matchesTag && matchesSearch;
+      function formatStatus(visibleCount: number) {
+        if (visibleCount === 0) return 'No items match your filter';
+        if (visibleCount === 1) return 'Showing 1 item';
+        return `Showing ${visibleCount} items`;
+      }
 
-        card.style.display = visible ? '' : 'none';
-        if (visible) {
-          visibleByCategory[category] = (visibleByCategory[category] ?? 0) + 1;
+      function announceStatus(visibleCount: number) {
+        if (!statusEl) return;
+        statusEl.textContent = formatStatus(visibleCount);
+      }
+
+      function applyFilters(announce = true) {
+        const query = searchInput?.value.toLowerCase().trim() ?? '';
+        const visibleByCategory: Record<string, number> = {};
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags ?? '').toLowerCase();
+          const text = (card.dataset.searchText ?? '').toLowerCase();
+          const category = card.dataset.category ?? '';
+
+          const matchesTag = activeTag === 'all' || tags.includes(activeTag.toLowerCase());
+          const matchesSearch = !query || text.includes(query);
+          const visible = matchesTag && matchesSearch;
+
+          card.style.display = visible ? '' : 'none';
+          if (visible) {
+            visibleCount += 1;
+            visibleByCategory[category] = (visibleByCategory[category] ?? 0) + 1;
+          }
+        });
+
+        categories.forEach((cat) => {
+          const name = cat.dataset.portfolioCategory ?? '';
+          cat.style.display = (visibleByCategory[name] ?? 0) > 0 ? '' : 'none';
+        });
+
+        if (announce) {
+          if (statusTimer !== undefined) {
+            clearTimeout(statusTimer);
+            statusTimer = undefined;
+          }
+          announceStatus(visibleCount);
         }
+
+        return visibleCount;
+      }
+
+      searchInput?.addEventListener('input', () => {
+        const visibleCount = applyFilters(false);
+        if (statusTimer !== undefined) clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => {
+          statusTimer = undefined;
+          announceStatus(visibleCount);
+        }, 250);
       });
 
-      categories.forEach((cat) => {
-        const name = cat.dataset.portfolioCategory ?? '';
-        cat.style.display = (visibleByCategory[name] ?? 0) > 0 ? '' : 'none';
-      });
-    }
-
-    searchInput?.addEventListener('input', applyFilters);
-
-    tagButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        tagButtons.forEach((b) => delete b.dataset.active);
-        btn.dataset.active = '';
-        activeTag = btn.dataset.tagFilter ?? 'all';
-        applyFilters();
+      tagButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tagButtons.forEach((b) => {
+            delete b.dataset.active;
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.dataset.active = '';
+          btn.setAttribute('aria-pressed', 'true');
+          activeTag = btn.dataset.tagFilter ?? 'all';
+          applyFilters(true);
+        });
       });
     });
   }

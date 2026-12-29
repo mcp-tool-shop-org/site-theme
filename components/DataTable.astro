@@ -2,12 +2,19 @@
 interface Props {
   columns: string[];
   rows: string[][];
+  /** Accessible label for the scrollable table region (defaults to "Data table"). */
+  label?: string;
 }
 
-const { columns, rows } = Astro.props;
+const { columns, rows, label = 'Data table' } = Astro.props;
 ---
 
-<div class="mt-8 overflow-hidden rounded-2xl border border-edge-subtle">
+<div
+  tabindex="0"
+  role="region"
+  aria-label={label}
+  class="mt-8 overflow-x-auto rounded-2xl border border-edge-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+>
   <table class="w-full text-xs text-dim">
     <thead>
       <tr>
@@ -19,9 +26,13 @@ const { columns, rows } = Astro.props;
     <tbody>
       {rows.map((row: string[]) => (
         <tr>
-          {row.map((cell: string, i: number) => (
-            <td class={`border-b border-edge-subtle bg-surface p-4${i === 0 ? ' font-medium text-body' : ''}`}>{cell}</td>
-          ))}
+          {row.map((cell: string, i: number) =>
+            i === 0 ? (
+              <th scope="row" class="border-b border-edge-subtle bg-surface p-4 text-left font-medium text-body">{cell}</th>
+            ) : (
+              <td class="border-b border-edge-subtle bg-surface p-4">{cell}</td>
+            ),
+          )}
         </tr>
       ))}
     </tbody>
