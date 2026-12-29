@@ -30,7 +30,7 @@ import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { isAbsolute, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { renderStandard } from './standard.mjs';
-import { verify } from './verify.mjs';
+import { verify, verifyAsync } from './verify.mjs';
 
 const SERVER_NAME = 'front-door';
 const PROTOCOL_VERSION = '2025-06-18';
@@ -165,6 +165,26 @@ export function resolveContainedRoot(allowedRoots, requestedRoot, baseDir) {
   return canonicalCandidate;
 }
 
+function formatVerifyScorecard(id, scorecard) {
+  const summary = `Gate ${scorecard.gate.pass ? 'PASS' : 'FAIL'} — ${scorecard.gate.reason} (${
+    scorecard.counts.total
+  } finding(s)).`;
+  return result(id, {
+    content: [{ type: 'text', text: `${summary}\n\n${JSON.stringify(scorecard, null, 2)}` }],
+    structuredContent: scorecard,
+    isError: false,
+  });
+}
+
+function needsAsyncToolCall(req, allowDoctests) {
+  return (
+    allowDoctests &&
+    req?.method === 'tools/call' &&
+    req?.params?.name === 'front_door_verify' &&
+    req?.params?.arguments?.runDoctests === true
+  );
+}
+
 function handleToolCall(id, params, cwd, allowDoctests = false, allowedRoots = [cwd]) {
   const name = params?.name;
   const rawArgs = params?.arguments;
@@ -188,14 +208,7 @@ function handleToolCall(id, params, cwd, allowDoctests = false, allowedRoots = [
     } catch (e) {
       return toolError(id, `front_door_verify failed: ${e?.message ?? e}`);
     }
-    const summary = `Gate ${scorecard.gate.pass ? 'PASS' : 'FAIL'} — ${scorecard.gate.reason} (${
-      scorecard.counts.total
-    } finding(s)).`;
-    return result(id, {
-      content: [{ type: 'text', text: `${summary}\n\n${JSON.stringify(scorecard, null, 2)}` }],
-      structuredContent: scorecard,
-      isError: false,
-    });
+    return formatVerifyScorecard(id, scorecard);
   }
 
   if (name === 'front_door_standard') {
@@ -203,6 +216,33 @@ function handleToolCall(id, params, cwd, allowDoctests = false, allowedRoots = [
   }
 
   return toolError(id, `Unknown tool: ${name}. Available: ${TOOLS.map((t) => t.name).join(', ')}`);
+}
+
+async function handleVerifyDoctestsAsync(id, params, cwd, allowedRoots = [cwd]) {
+  let scorecard;
+  try {
+    const root = resolveContainedRoot(allowedRoots, params?.arguments?.root, cwd);
+    scorecard = await verifyAsync({ root, runDoctests: true });
+  } catch (e) {
+    return toolError(id, `front_door_verify failed: ${e?.message ?? e}`);
+  }
+  return formatVerifyScorecard(id, scorecard);
+}
+
+/**
+ * Async JSON-RPC dispatch using `verifyAsync` so parallel doctests never block
+ * the event loop or stall concurrent MCP requests (such as `ping`).
+ * @param {object} req parsed JSON-RPC request
+ * @param {{cwd?: string, allowDoctests?: boolean, allowedRoots?: string[]}} [opts]
+ */
+export async function handleRequestAsync(req, opts = {}) {
+  const cwd = opts.cwd ?? process.cwd();
+  const allowDoctests = Boolean(opts.allowDoctests);
+  const allowedRoots = Array.isArray(opts.allowedRoots) && opts.allowedRoots.length > 0 ? opts.allowedRoots : [cwd];
+  if (needsAsyncToolCall(req, allowDoctests)) {
+    return handleVerifyDoctestsAsync(req.id, req.params, cwd, allowedRoots);
+  }
+  return handleRequest(req, opts);
 }
 
 /**
@@ -252,6 +292,18 @@ export function startServer(opts = {}) {
     stdout.write(`${JSON.stringify(obj)}\n`);
   };
 
+  let inFlight = 0;
+  let stdinEnded = false;
+  let exited = false;
+  const maybeExit = () => {
+    if (!stdinEnded || inFlight > 0 || exited) return;
+    exited = true;
+    // Flush any buffered stdout before exiting (POSIX pipes are async).
+    if (!stdout.writableLength) exit(0);
+    else if (typeof stdout.once === 'function') stdout.once('drain', () => exit(0));
+    else exit(0);
+  };
+
   let buf = '';
   if (typeof stdin.setEncoding === 'function') stdin.setEncoding('utf-8');
   stdin.on('data', (chunk) => {
@@ -269,22 +321,35 @@ export function startServer(opts = {}) {
           nl = buf.indexOf('\n');
           continue;
         }
-        let resp;
-        try {
-          resp = handleRequest(req, { cwd, allowDoctests, allowedRoots });
-        } catch (e) {
-          resp = errorResp(req?.id ?? null, -32603, `Internal error: ${e?.message ?? e}`);
+        if (needsAsyncToolCall(req, allowDoctests)) {
+          inFlight += 1;
+          handleRequestAsync(req, { cwd, allowDoctests, allowedRoots })
+            .then((resp) => {
+              if (resp) writeOut(resp);
+            })
+            .catch((e) => {
+              writeOut(errorResp(req?.id ?? null, -32603, `Internal error: ${e?.message ?? e}`));
+            })
+            .finally(() => {
+              inFlight -= 1;
+              maybeExit();
+            });
+        } else {
+          let resp;
+          try {
+            resp = handleRequest(req, { cwd, allowDoctests, allowedRoots });
+          } catch (e) {
+            resp = errorResp(req?.id ?? null, -32603, `Internal error: ${e?.message ?? e}`);
+          }
+          if (resp) writeOut(resp);
         }
-        if (resp) writeOut(resp);
       }
       nl = buf.indexOf('\n');
     }
   });
   stdin.on('end', () => {
-    // Flush any buffered stdout before exiting (POSIX pipes are async).
-    if (!stdout.writableLength) exit(0);
-    else if (typeof stdout.once === 'function') stdout.once('drain', () => exit(0));
-    else exit(0);
+    stdinEnded = true;
+    maybeExit();
   });
   if (!opts.stdin) {
     const shutdown = () => exit(0);
