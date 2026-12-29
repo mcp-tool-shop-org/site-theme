@@ -5,6 +5,49 @@
  */
 
 const SESSION_COOKIE = 'mcp_session';
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+
+/**
+ * Validate a post-sign-in redirect target so it stays same-origin and within baseUrl.
+ * Returns `fallback` for empty, malformed, cross-origin, backslash, control-char,
+ * protocol-relative, non-HTTP(S), or base-prefix-confused targets.
+ */
+export function resolveSafeRedirect(
+  rawNext: string | null,
+  baseUrl: string,
+  fallback: string,
+  origin?: string,
+): string {
+  if (typeof rawNext !== 'string') return fallback;
+  if (CONTROL_CHAR_RE.test(rawNext)) return fallback;
+  const trimmed = rawNext.trim();
+  if (!trimmed || trimmed.includes('\\') || trimmed.startsWith('//')) return fallback;
+
+  const rawOrigin = origin ?? (typeof window !== 'undefined' ? window.location.origin : 'https://localhost');
+  try {
+    const baseOrigin = new URL(rawOrigin).origin;
+    if (baseOrigin === 'null') return fallback;
+
+    const parsed = new URL(trimmed, baseOrigin);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return fallback;
+    if (parsed.origin !== baseOrigin) return fallback;
+    // Reject scheme-relative quirks like "https:evil.example" without "//".
+    if (!trimmed.startsWith('/') && !/^https?:\/\//i.test(trimmed)) return fallback;
+
+    const normalizedBase = baseUrl.startsWith('/') ? baseUrl : `/${baseUrl}`;
+    const basePathNoSlash = normalizedBase.replace(/\/+$/, '');
+    if (basePathNoSlash !== '') {
+      const basePathWithSlash = `${basePathNoSlash}/`;
+      if (parsed.pathname !== basePathNoSlash && !parsed.pathname.startsWith(basePathWithSlash)) {
+        return fallback;
+      }
+    }
+
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return fallback;
+  }
+}
 
 export function isAuthenticated(): boolean {
   return document.cookie.split('; ').some((c) => c.startsWith(`${SESSION_COOKIE}=1`));

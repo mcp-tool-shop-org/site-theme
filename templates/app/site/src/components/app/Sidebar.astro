@@ -25,10 +25,11 @@ const navItems = Object.entries(nav)
       {siteConfig.brand}
     </a>
   </div>
-  <nav class="flex-1 p-3 space-y-1">
+  <nav aria-label="Primary navigation" class="flex-1 p-3 space-y-1">
     {navItems.map((item) => (
       <a
         href={item.href}
+        aria-current={activeNav === item.key ? 'page' : undefined}
         class:list={[
           'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors',
           activeNav === item.key
@@ -36,7 +37,7 @@ const navItems = Object.entries(nav)
             : 'text-muted hover:text-heading hover:bg-surface-strong/50',
         ]}
       >
-        <span class="text-base">{item.icon}</span>
+        <span aria-hidden="true" class="text-base">{item.icon}</span>
         {item.label}
       </a>
     ))}

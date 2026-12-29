@@ -7,9 +7,20 @@ interface Props {
   placeholder?: string;
   help?: string;
   required?: boolean;
+  autocomplete?: string;
 }
 
-const { label, name, type = 'text', value = '', placeholder = '', help, required = false } = Astro.props;
+const {
+  label,
+  name,
+  type = 'text',
+  value = '',
+  placeholder = '',
+  help,
+  required = false,
+  autocomplete,
+} = Astro.props;
+const helpId = help ? `${name}-help` : undefined;
 ---
 
 <div class="mb-4">
@@ -24,7 +35,9 @@ const { label, name, type = 'text', value = '', placeholder = '', help, required
     value={value}
     placeholder={placeholder}
     required={required}
-    class="w-full bg-surface border border-edge-interactive rounded-md px-3 py-2 text-sm text-body placeholder:text-dim focus:outline-none focus:border-accent transition-colors"
+    autocomplete={autocomplete}
+    aria-describedby={helpId}
+    class="w-full bg-surface border border-edge-interactive rounded-md px-3 py-2 text-sm text-body placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors"
   />
-  {help && <p class="mt-1 text-xs text-dim">{help}</p>}
+  {help && <p id={helpId} class="mt-1 text-xs text-dim">{help}</p>}
 </div>
