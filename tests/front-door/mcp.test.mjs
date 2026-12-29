@@ -4,7 +4,14 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildTools, handleRequest, resolveContainedRoot, startServer, TOOLS } from '../../cli/front-door/mcp.mjs';
+import {
+  buildTools,
+  handleRequest,
+  handleRequestAsync,
+  resolveContainedRoot,
+  startServer,
+  TOOLS,
+} from '../../cli/front-door/mcp.mjs';
 
 const CLI = join(import.meta.dirname, '..', '..', 'cli', 'init.mjs');
 
@@ -302,5 +309,86 @@ describe('front-door MCP — stdio loop (spawn smoke test)', () => {
     expect(lines[0].error.code).toBe(-32700);
     expect(lines[1].id).toBe(7);
     expect(lines[1].result).toEqual({});
+  });
+
+  it('startServer runs front_door_verify doctests asynchronously without stalling a queued ping', async () => {
+    const blocks = Array.from({ length: 4 }, (_, i) => `\`\`\`js\nconst v${i} = ${i} + 1;\n\`\`\``).join('\n\n');
+    const dir = makeRepo({
+      ...CLEAN,
+      'README.md': `# t\n\nA small CLI.\n\n${blocks}\n`,
+    });
+
+    // Direct handleRequestAsync check
+    const asyncResp = await handleRequestAsync(
+      {
+        jsonrpc: '2.0',
+        id: 100,
+        method: 'tools/call',
+        params: { name: 'front_door_verify', arguments: { root: dir, runDoctests: true } },
+      },
+      { cwd: dir, allowDoctests: true },
+    );
+    expect(asyncResp.result.isError).toBe(false);
+    expect(asyncResp.result.structuredContent.gate.pass).toBe(true);
+
+    // Invalid path inside handleRequestAsync returns structured toolError
+    const errResp = await handleRequestAsync(
+      {
+        jsonrpc: '2.0',
+        id: 101,
+        method: 'tools/call',
+        params: { name: 'front_door_verify', arguments: { root: '../escape', runDoctests: true } },
+      },
+      { cwd: dir, allowDoctests: true },
+    );
+    expect(errResp.result.isError).toBe(true);
+
+    // Non-blocking startServer proof: ping queued right after doctest verify resolves BEFORE verify finishes
+    const stdin = new EventEmitter();
+    stdin.setEncoding = () => {};
+    const received = [];
+    let resolveExit;
+    const exited = new Promise((res) => {
+      resolveExit = res;
+    });
+    const stdout = {
+      writableLength: 0,
+      write(s) {
+        for (const l of s.trim().split('\n').filter(Boolean)) {
+          received.push(JSON.parse(l));
+        }
+      },
+    };
+    const stderr = { write() {} };
+
+    startServer({
+      stdin,
+      stdout,
+      stderr,
+      cwd: dir,
+      allowDoctests: true,
+      exit: (code) => resolveExit(code),
+    });
+
+    const verifyReq = JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'front_door_verify', arguments: { root: dir, runDoctests: true } },
+    });
+    const pingReq = JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'ping' });
+
+    stdin.emit('data', `${verifyReq}\n${pingReq}\n`);
+    stdin.emit('end');
+
+    const code = await exited;
+    expect(code).toBe(0);
+    expect(received.length).toBe(2);
+    // Ping MUST answer immediately before the async doctest subprocesses finish
+    expect(received[0].id).toBe(2);
+    expect(received[0].result).toEqual({});
+    expect(received[1].id).toBe(1);
+    expect(received[1].result.isError).toBe(false);
+    expect(received[1].result.structuredContent.gate.pass).toBe(true);
   });
 });
