@@ -12,9 +12,9 @@ const { title, activeSetting, workspace } = Astro.props;
 ---
 
 <AppShell title={title} activeNav="settings" workspace={workspace}>
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-4xl mx-auto min-w-0">
     <h1 class="text-2xl font-bold text-heading mb-6">Settings</h1>
-    <div class="flex gap-8">
+    <div class="flex flex-col md:flex-row gap-6 md:gap-8">
       <SettingsNav activeSetting={activeSetting} workspace={workspace} />
       <div class="flex-1 min-w-0">
         <slot />

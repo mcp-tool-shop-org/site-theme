@@ -182,13 +182,17 @@ describe('handbook', () => {
     expect(existsSync(join(base, 'reference.md'))).toBe(true);
   });
 
-  it('updates astro.config.mjs with starlight integration', () => {
+  it('updates astro.config.mjs with starlight integration and scaffolds accessible Starlight component overrides', () => {
     run('handbook');
     const config = readFileSync(join(TMP, 'site', 'astro.config.mjs'), 'utf-8');
     expect(config).toContain('starlight');
     expect(config).toContain('disable404Route');
     expect(config).toContain('autogenerate');
     expect(config).toContain("items: [{ autogenerate: { directory: 'handbook' } }]");
+    expect(config).toContain("Search: './src/components/Search.astro'");
+    expect(config).toContain("MarkdownContent: './src/components/MarkdownContent.astro'");
+    expect(existsSync(join(TMP, 'site', 'src', 'components', 'Search.astro'))).toBe(true);
+    expect(existsSync(join(TMP, 'site', 'src', 'components', 'MarkdownContent.astro'))).toBe(true);
   });
 
   it('adds @astrojs/starlight to site/package.json', () => {

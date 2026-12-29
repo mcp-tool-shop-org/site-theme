@@ -25,11 +25,11 @@ const rows = projects.map((p) => ({
 ---
 
 <AppShell title="Projects" activeNav="projects" workspace={workspace!}>
-  <div class="flex items-center justify-between mb-6">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
     <h1 class="text-2xl font-bold text-heading">Projects</h1>
-    <button class="inline-flex items-center px-4 py-2 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors">
+    <button type="button" class="inline-flex items-center px-4 py-2 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
       New project
     </button>
   </div>
-  <DataTable columns={columns} rows={rows} emptyMessage="No projects yet. Create your first project to get started." />
+  <DataTable columns={columns} rows={rows} label="Projects" emptyMessage="No projects yet. Create your first project to get started." />
 </AppShell>

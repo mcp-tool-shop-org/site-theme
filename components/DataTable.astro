@@ -2,17 +2,18 @@
 interface Props {
   columns: string[];
   rows: string[][];
-  /** Accessible label for the scrollable table region (defaults to "Data table"). */
+  /** Unique accessible label for the scrollable table region; when omitted, region role is omitted to prevent duplicate landmarks. */
   label?: string;
 }
 
-const { columns, rows, label = 'Data table' } = Astro.props;
+const { columns, rows, label } = Astro.props;
+const resolvedLabel = typeof label === 'string' && label.trim() ? label.trim() : undefined;
 ---
 
 <div
   tabindex="0"
-  role="region"
-  aria-label={label}
+  role={resolvedLabel ? 'region' : undefined}
+  aria-label={resolvedLabel}
   class="mt-8 overflow-x-auto rounded-2xl border border-edge-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
 >
   <table class="w-full text-xs text-dim">

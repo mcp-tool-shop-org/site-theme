@@ -8,7 +8,13 @@ import { makeCommandExecutor } from '../cli/front-door/ablation/execute.mjs';
 import { runAblationCli } from '../cli/front-door/ablation/index.mjs';
 import { parseFlags, main as runFrontDoorMain } from '../cli/front-door/index.mjs';
 import { verify } from '../cli/front-door/verify.mjs';
-import { buildStarlightCustomCss, resolveAccent, runCli } from '../cli/init.mjs';
+import {
+  buildStarlightCustomCss,
+  buildStarlightMarkdownContentOverride,
+  buildStarlightSearchOverride,
+  resolveAccent,
+  runCli,
+} from '../cli/init.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -168,25 +174,48 @@ describe('P2 — WCAG 1.4.11 interactive border token & dogfood site-config pari
       const accent = resolveAccent(name);
       expect(accent, name).not.toBeNull();
 
-      // Dark mode text accent on #09090b and #18181b
+      // Dark mode text accent on #09090b, #18181b, and inline-code #27272a
       expect(contrastRatio(accent.high, '#09090b'), `${name} dark high on #09090b`).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(accent.high, '#18181b'), `${name} dark high on #18181b`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(accent.high, '#27272a'), `${name} dark high on inline code #27272a`).toBeGreaterThanOrEqual(
+        4.5,
+      );
 
-      // Light mode accents on #ffffff and #f4f4f5
+      // Light mode accents on #ffffff and linked inline code background #f4f4f5
       expect(contrastRatio(accent.lightMid, '#ffffff'), `${name} lightMid on #ffffff`).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(accent.lightHigh, '#ffffff'), `${name} lightHigh on #ffffff`).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(accent.lightHigh, '#f4f4f5'), `${name} lightHigh on #f4f4f5`).toBeGreaterThanOrEqual(4.5);
 
       const css = buildStarlightCustomCss(name);
+      expect(css).toContain('--sl-color-bg-inline-code: #27272a');
+      expect(css).toContain('--sl-color-bg-inline-code: #f4f4f5');
+      expect(css).toContain(":root[data-theme='light'] .sl-markdown-content a code");
+      expect(css).toContain('site-search button[data-open-modal] > kbd');
+      expect(css).toContain('.sl-markdown-content .st-table-wrap');
       expect(css).toContain('--ec-codeBg: #18181b');
       expect(css).toContain('--ec-brdRad: 12px');
       expect(css).toContain('--ec-codeBg: #f4f4f5');
     }
 
     const dogfoodStarlightCss = readFileSync(join(ROOT, 'site', 'src', 'styles', 'starlight-custom.css'), 'utf-8');
+    expect(dogfoodStarlightCss).toContain('--sl-color-bg-inline-code: #27272a');
+    expect(dogfoodStarlightCss).toContain('--sl-color-bg-inline-code: #f4f4f5');
+    expect(dogfoodStarlightCss).toContain(":root[data-theme='light'] .sl-markdown-content a code");
+    expect(dogfoodStarlightCss).toContain('site-search button[data-open-modal] > kbd');
+    expect(dogfoodStarlightCss).toContain('.sl-markdown-content .st-table-wrap');
     expect(dogfoodStarlightCss).toContain('--ec-codeBg: #18181b');
     expect(dogfoodStarlightCss).toContain(":root[data-theme='light']");
     expect(dogfoodStarlightCss).toContain('.expressive-code .frame');
+
+    const dogfoodAstroConfig = readFileSync(join(ROOT, 'site', 'astro.config.mjs'), 'utf-8');
+    expect(dogfoodAstroConfig).toContain("Search: './src/components/Search.astro'");
+    expect(dogfoodAstroConfig).toContain("MarkdownContent: './src/components/MarkdownContent.astro'");
+    expect(readFileSync(join(ROOT, 'site', 'src', 'components', 'Search.astro'), 'utf-8')).toBe(
+      buildStarlightSearchOverride(),
+    );
+    expect(readFileSync(join(ROOT, 'site', 'src', 'components', 'MarkdownContent.astro'), 'utf-8')).toBe(
+      buildStarlightMarkdownContentOverride(),
+    );
   });
 });
 

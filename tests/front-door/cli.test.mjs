@@ -50,4 +50,27 @@ describe('front-door CLI', () => {
     expect(parsed.gate).toBeDefined();
     expect(parsed.counts).toBeDefined();
   });
+
+  it('verify --run-doctests executes parallel async doctests via the real CLI entrypoint', () => {
+    writeFileSync(
+      join(TMP, 'README.md'),
+      [
+        '# t',
+        '',
+        '```js',
+        'import assert from "node:assert";',
+        'assert.equal(1 + 1, 2);',
+        '```',
+        '',
+        '```js',
+        'import assert from "node:assert";',
+        'assert.equal(2 * 3, 6);',
+        '```',
+      ].join('\n'),
+    );
+    writeFileSync(join(TMP, 'AGENTS.md'), '# AGENTS\n\nRun `npm test`.\n');
+    const parsed = JSON.parse(run('front-door verify --run-doctests --json'));
+    expect(parsed.gate.pass).toBe(true);
+    expect(parsed.counts.total).toBe(0);
+  });
 });

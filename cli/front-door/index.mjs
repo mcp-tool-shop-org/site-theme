@@ -23,9 +23,9 @@ import { generate } from './generate.mjs';
 import { startServer } from './mcp.mjs';
 import { renderHuman, renderJson } from './report.mjs';
 import { renderStandard } from './standard.mjs';
-import { verify } from './verify.mjs';
+import { verify, verifyAsync } from './verify.mjs';
 
-export { verify } from './verify.mjs';
+export { verify, verifyAsync } from './verify.mjs';
 
 function die(msg) {
   process.stderr.write(`\x1b[31mError:\x1b[0m ${msg}\n`);
@@ -76,6 +76,13 @@ export function parseFlags(argv) {
 function runVerify(flags) {
   const root = flags.out ? resolve(process.cwd(), flags.out) : process.cwd();
   const scorecard = verify({ root, runDoctests: flags.runDoctests });
+  process.stdout.write(flags.json ? `${renderJson(scorecard)}\n` : renderHuman(scorecard));
+  process.exit(scorecard.gate.pass ? 0 : 1);
+}
+
+async function runVerifyAsync(flags) {
+  const root = flags.out ? resolve(process.cwd(), flags.out) : process.cwd();
+  const scorecard = await verifyAsync({ root, runDoctests: flags.runDoctests });
   process.stdout.write(flags.json ? `${renderJson(scorecard)}\n` : renderHuman(scorecard));
   process.exit(scorecard.gate.pass ? 0 : 1);
 }
@@ -139,10 +146,15 @@ export function main(argv) {
   }
 }
 
-/** Async CLI entry — invoked from cli/init.mjs so ablation runs parallel worker shards by default. */
+/** Async CLI entry — invoked from cli/init.mjs so verify --run-doctests and ablation run in parallel by default. */
 export async function mainAsync(argv) {
   const hasHelp = argv.includes('--help') || argv.includes('-h');
   const action = !hasHelp && argv[0] && !argv[0].startsWith('-') ? argv[0] : '';
+  if (action === 'verify') {
+    const flags = parseFlags(argv.slice(1));
+    await runVerifyAsync(flags);
+    return;
+  }
   if (action === 'ablation') {
     await runAblationCliAsync(argv.slice(1));
     return;

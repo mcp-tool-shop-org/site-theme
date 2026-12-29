@@ -76,12 +76,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       Skip to content
     </a>
     <div class="mx-auto max-w-6xl px-4">
-      <header class="flex items-center justify-between py-6">
-        <a href={base} class="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
-          <span aria-hidden="true" class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-strong">
+      <header class="relative flex flex-wrap items-center justify-between gap-3 py-6">
+        <a href={base} class="flex min-w-0 items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span aria-hidden="true" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-strong">
             {logoBadge}
           </span>
-          <span>{brandName}</span>
+          <span class="truncate">{brandName}</span>
         </a>
 
         <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm text-muted md:flex">
@@ -100,9 +100,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           })}
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex shrink-0 items-center gap-3">
           {(navItems.length > 0 || packageLink) && (
-            <details class="relative md:hidden">
+            <details class="md:hidden" data-site-theme-mobile-nav>
               <summary
                 class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge-interactive p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 aria-label="Toggle navigation menu"
@@ -115,7 +115,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
               </summary>
               <nav
                 aria-label="Mobile navigation"
-                class="absolute right-0 z-50 mt-2 flex w-48 flex-col gap-1 rounded-xl border border-edge bg-surface-raised p-2 shadow-lg"
+                class="absolute inset-x-0 top-[calc(100%-1rem)] z-50 flex max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-xl border border-edge bg-surface-raised p-2 shadow-lg sm:left-auto sm:right-0 sm:w-56"
               >
                 {navItems.map((item: { href: string; label: string }) => {
                   const isExternal = /^https?:\/\//i.test(item.href);
@@ -173,7 +173,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <footer class="border-t border-edge-subtle py-10 text-sm text-dim">
         <div class="flex flex-col justify-between gap-4 md:flex-row">
           <p set:html={footerText} />
-          <nav aria-label="Footer links" class="flex gap-4">
+          <nav aria-label="Footer links" class="flex flex-wrap gap-4">
             {handbookLink && (
               <a
                 class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
@@ -195,5 +195,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         </div>
       </footer>
     </div>
+    <script>
+      import { bindMobileNav } from '../lib/mobile-nav.mjs';
+      bindMobileNav();
+    </script>
   </body>
 </html>

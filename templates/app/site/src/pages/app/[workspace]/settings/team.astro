@@ -37,13 +37,13 @@ const rows = [
 <SettingsLayout title="Team" activeSetting="team" workspace={workspace!}>
   {allowed ? (
     <>
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h2 class="text-lg font-semibold text-heading">Team Members</h2>
-        <button class="inline-flex items-center px-3 py-1.5 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors">
+        <button type="button" class="inline-flex items-center px-3 py-1.5 bg-action text-action-text text-sm font-medium rounded-md hover:bg-action-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           Invite member
         </button>
       </div>
-      <DataTable columns={columns} rows={rows} emptyMessage="No team members yet. Invite someone to get started." />
+      <DataTable columns={columns} rows={rows} label="Team members" emptyMessage="No team members yet. Invite someone to get started." />
     </>
   ) : (
     <AccessDenied

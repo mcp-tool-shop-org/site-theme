@@ -31,12 +31,13 @@ const { plans } = Astro.props;
       <ul class="space-y-2 mb-6 flex-1">
         {plan.features.map((feature) => (
           <li class="flex items-start gap-2 text-sm text-body">
-            <span class="text-accent mt-0.5">✓</span>
+            <span aria-hidden="true" class="text-accent mt-0.5">✓</span>
             {feature}
           </li>
         ))}
       </ul>
       <button
+        type="button"
         class:list={[
           'w-full py-2 px-4 rounded-md text-sm font-medium transition-colors',
           plan.highlighted

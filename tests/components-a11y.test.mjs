@@ -131,24 +131,36 @@ describe('Interactive border contrast & keyboard-scrollable regions', () => {
     expect(docLayout).toContain('focus-visible:ring-2');
   });
 
-  it('DataTable is keyboard-scrollable with region role, accessible label, and row headers', () => {
+  it('DataTable is keyboard-scrollable, emits region role only when labeled, and uses row headers', () => {
     const src = readComponent('DataTable.astro');
     expect(src).toContain('overflow-x-auto');
     expect(src).not.toContain('overflow-hidden');
     expect(src).toContain('tabindex="0"');
-    expect(src).toContain('role="region"');
-    expect(src).toContain('aria-label={label}');
-    expect(src).toContain("label = 'Data table'");
+    expect(src).toContain("role={resolvedLabel ? 'region' : undefined}");
+    expect(src).toContain('aria-label={resolvedLabel}');
+    expect(src).not.toContain("label = 'Data table'");
     expect(src).toContain('<th scope="row"');
+
+    const dogfoodIndex = readFileSync(join(import.meta.dirname, '..', 'site', 'src', 'pages', 'index.astro'), 'utf-8');
+    expect(dogfoodIndex).toContain('<DataTable columns={s.columns} rows={s.rows} label={s.label ?? s.title} />');
+
+    const defaultTpl = readFileSync(
+      join(import.meta.dirname, '..', 'templates', 'default', 'index.astro.tpl'),
+      'utf-8',
+    );
+    expect(defaultTpl).toContain('<DataTable columns={s.columns} rows={s.rows} label={s.label ?? s.title} />');
   });
 
-  it('CodeCardGrid and Hero code blocks are keyboard-scrollable labeled regions', () => {
+  it('CodeCardGrid and Hero code blocks are keyboard-scrollable labeled <pre> regions with min-w-0 cards', () => {
     const cards = readComponent('CodeCardGrid.astro');
     expect(cards).toMatch(/<pre tabindex="0" role="region" aria-label=\{`\$\{c\.title\} code`\}/);
+    expect(cards).toContain('min-w-0');
     expect(cards).toContain('focus-visible:ring-2');
 
     const hero = readComponent('Hero.astro');
-    expect(hero).toMatch(/<p tabindex="0" role="region" aria-label=\{`\$\{p\.label\} code`\}/);
+    expect(hero).toMatch(/<pre tabindex="0" role="region" aria-label=\{`\$\{p\.label\} code`\}/);
+    expect(hero).toContain('whitespace-pre');
+    expect(hero).toContain('min-w-0');
     expect(hero).toContain('focus-visible:ring-2');
   });
 });

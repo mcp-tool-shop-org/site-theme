@@ -10,6 +10,10 @@ export default defineConfig({
     starlight({
       title: 'Site Theme',
       description: 'Site Theme handbook',
+      components: {
+        Search: './src/components/Search.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/mcp-tool-shop-org/site-theme' },
       ],

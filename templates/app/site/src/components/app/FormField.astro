@@ -26,7 +26,7 @@ const helpId = help ? `${name}-help` : undefined;
 <div class="mb-4">
   <label for={name} class="block text-sm font-medium text-heading mb-1.5">
     {label}
-    {required && <span class="text-accent">*</span>}
+    {required && <span aria-hidden="true" class="text-accent">*</span>}
   </label>
   <input
     type={type}
