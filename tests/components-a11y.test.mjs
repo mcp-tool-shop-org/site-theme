@@ -1,11 +1,26 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const COMP_DIR = join(import.meta.dirname, '..', 'components');
+const ROOT_DIR = join(import.meta.dirname, '..');
+const COMP_DIR = join(ROOT_DIR, 'components');
 
 function readComponent(name) {
   return readFileSync(join(COMP_DIR, name), 'utf-8');
+}
+
+function collectFiles(dir) {
+  const entries = readdirSync(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectFiles(fullPath));
+    } else if (entry.isFile()) {
+      files.push(fullPath);
+    }
+  }
+  return files;
 }
 
 describe('safeHref integration across shared link components', () => {
@@ -107,10 +122,16 @@ describe('Shared component semantics, decorative hiding, and overlay containment
     expect(src).toContain('<div aria-hidden="true" class="flex h-10 w-10');
   });
 
-  it('ContentSection hides decorative # glyph and reveals it on keyboard focus', () => {
+  it('ContentSection hides decorative # glyph, makes <pre> blocks keyboard-focusable, and styles forced-colors focus outlines', () => {
     const src = readComponent('ContentSection.astro');
     expect(src).toContain('aria-hidden="true"');
     expect(src).toContain('group-focus-within:opacity-100');
+    expect(src).toContain("from '../lib/accessible-code.mjs'");
+    expect(src).toContain('makePreBlocksFocusable(content)');
+    expect(src).toContain('set:html={accessibleContent}');
+    expect(src).toContain('[&_pre:focus-visible]:outline-2');
+    expect(src).toContain('[&_pre:focus-visible]:outline-offset-2');
+    expect(src).toContain('[&_pre:focus-visible]:outline-accent');
   });
 
   it('CtaBanner contains its non-interactive decorative gradient overlay', () => {
@@ -162,5 +183,32 @@ describe('Interactive border contrast & keyboard-scrollable regions', () => {
     expect(hero).toContain('whitespace-pre');
     expect(hero).toContain('min-w-0');
     expect(hero).toContain('focus-visible:ring-2');
+  });
+
+  it('docs template and hero-less portfolio template always emit an <h1> main heading', () => {
+    const docsTpl = readFileSync(join(ROOT_DIR, 'templates', 'docs', 'index.astro.tpl'), 'utf-8');
+    expect(docsTpl).toMatch(/<h1[\s>][\s\S]*?\{config\.title\}[\s\S]*?<\/h1>/);
+
+    const section = readComponent('Section.astro');
+    expect(section).toContain("headingLevel?: 'h1' | 'h2'");
+    expect(section).toContain("const HeadingTag = headingLevel === 'h1' ? 'h1' : 'h2';");
+    expect(section).toContain('<HeadingTag');
+
+    const portfolioTpl = readFileSync(join(ROOT_DIR, 'templates', 'portfolio', 'index.astro.tpl'), 'utf-8');
+    expect(portfolioTpl).toContain("headingLevel={config.hero ? 'h2' : 'h1'}");
+  });
+
+  it('never uses outline-none in shared components or templates so forced-colors focus rings stay visible', () => {
+    const files = [...collectFiles(COMP_DIR), ...collectFiles(join(ROOT_DIR, 'templates'))].filter((f) =>
+      /\.(astro|tpl|css|mjs|ts)$/.test(f),
+    );
+    const hits = [];
+    for (const file of files) {
+      const src = readFileSync(file, 'utf-8');
+      if (/\b(?:focus-visible:|focus:)?outline-none\b/.test(src)) {
+        hits.push(file.slice(ROOT_DIR.length + 1));
+      }
+    }
+    expect(hits).toEqual([]);
   });
 });

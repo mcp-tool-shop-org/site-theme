@@ -3,13 +3,15 @@ interface Props {
   id: string;
   title: string;
   subtitle?: string;
+  headingLevel?: 'h1' | 'h2';
 }
 
-const { id, title, subtitle } = Astro.props;
+const { id, title, subtitle, headingLevel = 'h2' } = Astro.props;
+const HeadingTag = headingLevel === 'h1' ? 'h1' : 'h2';
 ---
 
-<section id={id} class="mt-20">
-  <h2 class="text-3xl font-semibold tracking-tight">{title}</h2>
+<section id={id} class={headingLevel === 'h1' ? 'mt-8' : 'mt-20'}>
+  <HeadingTag class="text-3xl font-semibold tracking-tight">{title}</HeadingTag>
   {subtitle && (
     <p class="mt-2 max-w-2xl text-dim">{subtitle}</p>
   )}

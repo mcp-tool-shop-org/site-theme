@@ -71,13 +71,13 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   <body class="min-h-screen bg-surface text-heading antialiased">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-action-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-action focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-action-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
       Skip to content
     </a>
     <div class="mx-auto max-w-6xl px-4">
       <header class="relative flex flex-wrap items-center justify-between gap-3 py-6">
-        <a href={base} class="flex min-w-0 items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <a href={base} class="flex min-w-0 items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
           <span aria-hidden="true" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-surface-strong">
             {logoBadge}
           </span>
@@ -92,7 +92,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                 href={item.href}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noreferrer' : undefined}
-                class="rounded-sm hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                class="rounded-sm hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {item.label}{isExternal && <span class="sr-only"> (opens in a new tab)</span>}
               </a>
@@ -104,7 +104,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           {(navItems.length > 0 || packageLink) && (
             <details class="md:hidden" data-site-theme-mobile-nav>
               <summary
-                class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge-interactive p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                class="inline-flex cursor-pointer list-none items-center justify-center rounded-xl border border-edge-interactive p-2 text-body hover:bg-surface-raised [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 aria-label="Toggle navigation menu"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -124,7 +124,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                       href={item.href}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noreferrer' : undefined}
-                      class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                      class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     >
                       {item.label}{isExternal && <span class="sr-only"> (opens in a new tab)</span>}
                     </a>
@@ -135,7 +135,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
                     href={packageLink.url}
                     target="_blank"
                     rel="noreferrer"
-                    class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    class="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {packageLink.label}<span class="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -145,7 +145,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           )}
           {packageLink && (
             <a
-              class="hidden rounded-xl border border-edge-interactive px-4 py-2 text-sm text-body hover:bg-surface-raised md:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              class="hidden rounded-xl border border-edge-interactive px-4 py-2 text-sm text-body hover:bg-surface-raised md:inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               href={packageLink.url}
               target="_blank"
               rel="noreferrer"
@@ -155,7 +155,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           )}
           {safeRepoUrl && (
             <a
-              class="inline-flex rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+              class="inline-flex rounded-xl bg-action px-4 py-2 text-sm font-medium text-action-text hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               href={safeRepoUrl}
               target="_blank"
               rel="noreferrer"
@@ -176,7 +176,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           <nav aria-label="Footer links" class="flex flex-wrap gap-4">
             {handbookLink && (
               <a
-                class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                class="rounded-sm hover:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 href={handbookLink.url}
                 target={handbookLink.isExternal ? '_blank' : undefined}
                 rel={handbookLink.isExternal ? 'noreferrer' : undefined}
@@ -185,12 +185,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
               </a>
             )}
             {packageLink && (
-              <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={packageLink.url} target="_blank" rel="noreferrer">{packageLink.label}<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="rounded-sm hover:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={packageLink.url} target="_blank" rel="noreferrer">{packageLink.label}<span class="sr-only"> (opens in a new tab)</span></a>
             )}
             {safeRepoUrl && (
-              <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={safeRepoUrl} target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="rounded-sm hover:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href={safeRepoUrl} target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
             )}
-            <a class="rounded-sm hover:text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href="https://opensource.org/license/mit/" target="_blank" rel="noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="rounded-sm hover:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface" href="https://opensource.org/license/mit/" target="_blank" rel="noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a>
           </nav>
         </div>
       </footer>

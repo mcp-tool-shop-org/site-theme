@@ -1,20 +1,18 @@
 # site-theme: how it works
 
-Mapped at 2026-12-29 from commit 217d729 by Atlas 1.29.0.
+Mapped at 2026-12-29 from commit bf21029 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (64 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (66 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-29 (472d567)
+## What changed since 2026-12-29 (217d729)
 
-- the site now imports lib.
-- @mcptoolshop/site-theme now also runs lib/accessible-tables.mjs.
-- site/astro.config.mjs is now read by tests/dogfood-and-safety.test.mjs.
-- site/src/components/MarkdownContent.astro is now read by tests/dogfood-and-safety.test.mjs.
-- site/src/components/Search.astro is now read by tests/dogfood-and-safety.test.mjs.
-- And 2 more new writers and readers of places.
-- 6 files added and 47 changed content, across 8 parts.
+- components/ is now also read by tests/components-a11y.test.mjs.
+- templates/ is now also read by tests/components-a11y.test.mjs.
+- templates/docs/index.astro.tpl is now also read by tests/components-a11y.test.mjs.
+- And 1 more new writer or reader of a place.
+- 2 files added and 25 changed content, across 7 parts.
 
 ## What comes in
 

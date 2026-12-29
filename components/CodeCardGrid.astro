@@ -18,13 +18,13 @@ const { cards } = Astro.props;
             data-site-theme-copy
             data-copy-title={c.title}
             aria-label={`Copy ${c.title}`}
-            class="shrink-0 cursor-pointer rounded-lg border border-edge-interactive px-2.5 py-1 text-xs text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            class="shrink-0 cursor-pointer rounded-lg border border-edge-interactive px-2.5 py-1 text-xs text-muted transition-colors hover:bg-surface-raised hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             Copy
           </button>
         )}
       </div>
-      <pre tabindex="0" role="region" aria-label={`${c.title} code`} class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">{c.rawHtml ? <code set:html={c.code} /> : <code>{c.code}</code>}</pre>
+      <pre tabindex="0" role="region" aria-label={`${c.title} code`} class="mt-4 overflow-x-auto rounded-xl bg-surface-raised p-4 text-sm text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">{c.rawHtml ? <code set:html={c.code} /> : <code>{c.code}</code>}</pre>
     </div>
   ))}
 </div>

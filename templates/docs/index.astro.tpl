@@ -20,6 +20,9 @@ import { config } from '../site-config';
   footerText={config.footerText}
 >
   <DocLayout sidebar={config.sidebar}>
+    <h1 class="mb-8 text-3xl font-semibold tracking-tight text-heading md:text-4xl">
+      {config.title}
+    </h1>
     {config.sections.map((s) => (
       <ContentSection id={s.id} title={s.title} content={s.content} />
     ))}

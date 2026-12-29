@@ -14,7 +14,7 @@ const resolvedLabel = typeof label === 'string' && label.trim() ? label.trim() :
   tabindex="0"
   role={resolvedLabel ? 'region' : undefined}
   aria-label={resolvedLabel}
-  class="mt-8 overflow-x-auto rounded-2xl border border-edge-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+  class="mt-8 overflow-x-auto rounded-2xl border border-edge-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
 >
   <table class="w-full text-xs text-dim">
     <thead>
