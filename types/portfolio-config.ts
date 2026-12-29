@@ -50,6 +50,8 @@ export interface PortfolioSiteConfig extends PackageLinkFields, HandbookLinkFiel
   filterable?: boolean;
   /** Enable client-side text search (default: true) */
   searchable?: boolean;
+  /** Visible label for the portfolio search input (default: "Search items") */
+  searchLabel?: string;
   /** Group items by category with section headings (default: false) */
   groupByCategory?: boolean;
 

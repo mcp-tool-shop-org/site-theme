@@ -11,8 +11,8 @@ const { sidebar, currentPath } = Astro.props;
 
 <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-8">
   <!-- Mobile sidebar toggle -->
-  <details class="mb-6 rounded-xl border border-edge bg-surface-raised lg:hidden">
-    <summary aria-label="Toggle navigation menu" class="cursor-pointer px-4 py-3 text-sm font-medium text-body">
+  <details class="mb-6 rounded-xl border border-edge-interactive bg-surface-raised lg:hidden">
+    <summary aria-label="Toggle navigation menu" class="cursor-pointer rounded-xl px-4 py-3 text-sm font-medium text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
       Navigation
     </summary>
     <div class="border-t border-edge px-4 py-3">

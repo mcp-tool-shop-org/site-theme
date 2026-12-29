@@ -1,0 +1,154 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const COMP_DIR = join(import.meta.dirname, '..', 'components');
+
+function readComponent(name) {
+  return readFileSync(join(COMP_DIR, name), 'utf-8');
+}
+
+describe('safeHref integration across shared link components', () => {
+  it('routes caller-supplied href bindings through safeHref', () => {
+    for (const file of [
+      'BaseLayout.astro',
+      'Hero.astro',
+      'PortfolioGrid.astro',
+      'PricingGrid.astro',
+      'CtaBanner.astro',
+      'Sidebar.astro',
+    ]) {
+      const src = readComponent(file);
+      expect(src, file).toContain("from '../lib/safe-href.mjs'");
+      expect(src, file).toContain('safeHref(');
+    }
+  });
+
+  it('does not bind raw caller repoUrl, primaryCta.href, secondaryCta.href, or item.href directly', () => {
+    const baseLayout = readComponent('BaseLayout.astro');
+    expect(baseLayout).not.toContain('href={repoUrl}');
+    expect(baseLayout).toContain('const safeNav = nav.flatMap');
+    expect(baseLayout).toContain('const href = safeHref(item.href)');
+    expect(readComponent('Hero.astro')).not.toContain('href={primaryCta.href}');
+    expect(readComponent('Hero.astro')).not.toContain('href={secondaryCta.href}');
+    expect(readComponent('PortfolioGrid.astro')).not.toContain('href={item.href}');
+    expect(readComponent('PricingGrid.astro')).not.toContain('href={tier.cta.href}');
+    expect(readComponent('CtaBanner.astro')).not.toContain('href={cta.href}');
+    expect(readComponent('Sidebar.astro')).not.toContain('href={item.href}');
+  });
+});
+
+describe('FilterBar accessibility contract', () => {
+  const src = readComponent('FilterBar.astro');
+
+  it('uses role="group" with toggle buttons and aria-pressed instead of nav', () => {
+    expect(src).toContain('role="group" aria-label="Filter by tag"');
+    expect(src).not.toContain('<nav aria-label="Filter by tag"');
+    expect(src).toContain('type="button"');
+    expect(src).toContain('aria-pressed="true"');
+    expect(src).toContain('aria-pressed="false"');
+    expect(src).toContain('focus-visible:ring-2');
+  });
+
+  it('links a visible label with a unique per-instance id to the search input', () => {
+    expect(src).toContain('searchLabel = ');
+    expect(src).toContain('randomUUID()');
+    expect(src).toContain('<label for={searchId}');
+    expect(src).toContain('id={searchId}');
+    expect(src).not.toContain('aria-label="Search items"');
+  });
+
+  it('renders a persistent live status region, guards duplicate binding, and debounces search announcements', () => {
+    expect(src).toContain('role="status"');
+    expect(src).toContain('aria-live="polite"');
+    expect(src).toContain('aria-atomic="true"');
+    expect(src).toContain('data-filter-status');
+    expect(src).toContain('dataset.filterBarBound');
+    expect(src).toContain('No items match your filter');
+    expect(src).toContain('Showing 1 item');
+    expect(src).toContain('250');
+  });
+});
+
+describe('Shared component semantics, decorative hiding, and overlay containment', () => {
+  it('Hero copy button meets WCAG 2.5.8 >=24px target size', () => {
+    const src = readComponent('Hero.astro');
+    expect(src).toContain('min-h-6 min-w-6');
+    expect(src).toContain('px-2.5 py-1');
+    expect(src).not.toContain('px-2 py-0.5');
+  });
+
+  it('Sidebar and TableOfContents use <p> labels instead of skipped <h4> headings', () => {
+    const sidebar = readComponent('Sidebar.astro');
+    expect(sidebar).not.toContain('<h4');
+    expect(sidebar).toContain("aria-current={isActive ? 'page' : undefined}");
+
+    const toc = readComponent('TableOfContents.astro');
+    expect(toc).not.toContain('<h4');
+    expect(toc).toContain('<p class="mb-3 text-xs font-semibold uppercase tracking-wider text-dim">');
+  });
+
+  it('PortfolioGrid uses article cards, flat h3 headings, stretched primary link, sibling secondary link, and decorative hiding', () => {
+    const src = readComponent('PortfolioGrid.astro');
+    expect(src).toContain('<article');
+    expect(src).toContain('<h3');
+    expect(src).toContain('<h4');
+    expect(src).toContain('after:absolute after:inset-0');
+    expect(src).toContain('relative z-10');
+    expect(src).toContain('alt=""');
+    expect(src).not.toContain('thumbnail`}');
+    expect(src).toContain('<div aria-hidden="true" class="flex h-12 w-12');
+    expect(src).not.toContain('<a\n          href={item.href}');
+  });
+
+  it('TestimonialGrid hides decorative avatars and fallback initials', () => {
+    const src = readComponent('TestimonialGrid.astro');
+    expect(src).toContain('alt=""');
+    expect(src).toContain('<div aria-hidden="true" class="flex h-10 w-10');
+  });
+
+  it('ContentSection hides decorative # glyph and reveals it on keyboard focus', () => {
+    const src = readComponent('ContentSection.astro');
+    expect(src).toContain('aria-hidden="true"');
+    expect(src).toContain('group-focus-within:opacity-100');
+  });
+
+  it('CtaBanner contains its non-interactive decorative gradient overlay', () => {
+    const src = readComponent('CtaBanner.astro');
+    expect(src).toContain('<section class="relative mt-16 overflow-hidden');
+    expect(src).toContain('aria-hidden="true" class="pointer-events-none absolute inset-0');
+  });
+});
+
+describe('Interactive border contrast & keyboard-scrollable regions', () => {
+  it('uses border-edge-interactive and focus-visible rings on PricingGrid and DocLayout controls', () => {
+    const pricing = readComponent('PricingGrid.astro');
+    expect(pricing).toContain('border-edge-interactive');
+    expect(pricing).toContain('focus-visible:ring-2');
+
+    const docLayout = readComponent('DocLayout.astro');
+    expect(docLayout).toContain('<details class="mb-6 rounded-xl border border-edge-interactive');
+    expect(docLayout).toContain('focus-visible:ring-2');
+  });
+
+  it('DataTable is keyboard-scrollable with region role, accessible label, and row headers', () => {
+    const src = readComponent('DataTable.astro');
+    expect(src).toContain('overflow-x-auto');
+    expect(src).not.toContain('overflow-hidden');
+    expect(src).toContain('tabindex="0"');
+    expect(src).toContain('role="region"');
+    expect(src).toContain('aria-label={label}');
+    expect(src).toContain("label = 'Data table'");
+    expect(src).toContain('<th scope="row"');
+  });
+
+  it('CodeCardGrid and Hero code blocks are keyboard-scrollable labeled regions', () => {
+    const cards = readComponent('CodeCardGrid.astro');
+    expect(cards).toMatch(/<pre tabindex="0" role="region" aria-label=\{`\$\{c\.title\} code`\}/);
+    expect(cards).toContain('focus-visible:ring-2');
+
+    const hero = readComponent('Hero.astro');
+    expect(hero).toMatch(/<p tabindex="0" role="region" aria-label=\{`\$\{p\.label\} code`\}/);
+    expect(hero).toContain('focus-visible:ring-2');
+  });
+});

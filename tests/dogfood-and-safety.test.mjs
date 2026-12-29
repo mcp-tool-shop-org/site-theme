@@ -74,10 +74,13 @@ describe('P1 — safe-by-default CodeCardGrid / ApiList & SECURITY.md hygiene', 
     expect(src).toContain('c.rawHtml ? <code set:html={c.code} />');
   });
 
-  it('ApiList escapes apis[].signature by default and only uses set:html behind a.rawSignatureHtml', () => {
+  it('ApiList escapes apis[].signature and apis[].description by default behind explicit raw*Html flags', () => {
     const src = readFileSync(join(ROOT, 'components', 'ApiList.astro'), 'utf-8');
     expect(src).toContain('<code>{a.signature}</code>');
     expect(src).toContain('a.rawSignatureHtml ? <code set:html={a.signature} />');
+    expect(src).toContain('{a.description}');
+    expect(src).toContain('a.rawDescriptionHtml');
+    expect(src).toMatch(/a\.rawDescriptionHtml\s*\?\s*\(\s*<p[^>]*set:html=\{a\.description\}/);
   });
 
   it('SECURITY.md routes reports via GitHub Security Advisories with no bouncing noreply email', () => {
@@ -104,8 +107,12 @@ describe('P2 — WCAG 1.4.11 interactive border token & dogfood site-config pari
     }
   });
 
-  it('applies border-edge-interactive to FilterBar and app template interactive controls', () => {
+  it('applies border-edge-interactive to shared and app template interactive controls', () => {
     for (const relPath of [
+      ['components', 'BaseLayout.astro'],
+      ['components', 'Hero.astro'],
+      ['components', 'PricingGrid.astro'],
+      ['components', 'DocLayout.astro'],
       ['components', 'FilterBar.astro'],
       ['templates', 'app', 'site', 'src', 'components', 'app', 'FormField.astro'],
       ['templates', 'app', 'site', 'src', 'components', 'app', 'Topbar.astro'],

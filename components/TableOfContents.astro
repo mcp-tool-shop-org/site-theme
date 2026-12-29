@@ -8,9 +8,9 @@ const { headings = [] } = Astro.props;
 
 {headings.length > 0 && (
   <nav aria-label="Table of contents" class="space-y-1">
-    <h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-dim">
+    <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-dim">
       On this page
-    </h4>
+    </p>
     <ul class="space-y-1 border-l border-edge">
       {headings.map((h: { text: string; id: string; depth: 2 | 3 }) => (
         <li>

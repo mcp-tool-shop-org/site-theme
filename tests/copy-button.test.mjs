@@ -43,11 +43,13 @@ function makeFakeDocument({
       const node = {
         tagName: tag.toUpperCase(),
         _isLive: tag === 'span',
+        _attrs: elAttrs,
         value: '',
         textContent: '',
         className: '',
         style: {},
         setAttribute: (k, v) => elAttrs.set(k, v),
+        getAttribute: (k) => elAttrs.get(k) ?? null,
         select: vi.fn(),
         remove: () => {
           removed = true;
@@ -99,7 +101,18 @@ describe('bindCopyButtons', () => {
     expect(bindCopyButtons(undefined)).toBe(false);
   });
 
-  it('copies card code text, updates label + live region, and resets after delay', async () => {
+  it('pre-mounts a single empty status live region with aria-atomic="true"', () => {
+    const { doc, liveRegions } = makeFakeDocument();
+    bindCopyButtons(doc);
+    expect(liveRegions).toHaveLength(1);
+    expect(liveRegions[0].textContent).toBe('');
+    expect(liveRegions[0].getAttribute('role')).toBe('status');
+    expect(liveRegions[0].getAttribute('aria-live')).toBe('polite');
+    expect(liveRegions[0].getAttribute('aria-atomic')).toBe('true');
+    expect(liveRegions[0].className).toBe('sr-only');
+  });
+
+  it('copies card code text, updates label + deferred live region, and resets after delay', async () => {
     vi.useFakeTimers();
     try {
       const writeText = vi.fn().mockResolvedValue(undefined);
@@ -116,11 +129,89 @@ describe('bindCopyButtons', () => {
       expect(writeText).toHaveBeenCalledWith('npx @mcptoolshop/site-theme init');
       expect(button.textContent).toBe('Copied!');
       expect(attrs.get('data-copied')).toBe('true');
+      expect(liveRegions[0]?.textContent).toBe('');
+
+      vi.advanceTimersByTime(0);
+      expect(liveRegions[0]?.textContent).toBe('Copied Scaffold');
+
+      // Repeat click clears first and re-announces on the next tick.
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(liveRegions[0]?.textContent).toBe('');
+      vi.advanceTimersByTime(0);
       expect(liveRegions[0]?.textContent).toBe('Copied Scaffold');
 
       vi.advanceTimersByTime(500);
       expect(button.textContent).toBe('Copy');
       expect(attrs.has('data-copied')).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('uses requestAnimationFrame when available and cancels superseded announcements', async () => {
+    vi.useFakeTimers();
+    const callbacks = new Map();
+    let nextId = 1;
+    vi.stubGlobal('requestAnimationFrame', (cb) => {
+      const id = nextId++;
+      callbacks.set(id, cb);
+      return id;
+    });
+    vi.stubGlobal('cancelAnimationFrame', (id) => {
+      callbacks.delete(id);
+    });
+    try {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      const { doc, button, liveRegions, triggerClick } = makeFakeDocument({ title: 'First' });
+      bindCopyButtons(doc, { navigator: { clipboard: { writeText } }, resetDelayMs: 500 });
+
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(callbacks.size).toBe(1);
+
+      // Second rapid click cancels the first queued rAF.
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(callbacks.size).toBe(1);
+
+      for (const cb of [...callbacks.values()]) cb(0);
+      expect(liveRegions[0]?.textContent).toBe('Copied First');
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
+
+  it('displays Copy failed and announces failure when clipboard and fallback both fail', async () => {
+    vi.useFakeTimers();
+    try {
+      const writeText = vi.fn().mockRejectedValue(new Error('denied'));
+      const { doc, button, attrs, liveRegions, triggerClick } = makeFakeDocument({
+        codeText: 'echo hi',
+        title: 'Snippet',
+        execResult: false,
+      });
+
+      bindCopyButtons(doc, { navigator: { clipboard: { writeText } }, resetDelayMs: 500 });
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(button.textContent).toBe('Copy failed');
+      expect(attrs.get('data-copy-error')).toBe('true');
+      expect(attrs.has('data-copied')).toBe(false);
+
+      vi.advanceTimersByTime(0);
+      expect(liveRegions[0]?.textContent).toBe('Failed to copy Snippet');
+
+      vi.advanceTimersByTime(500);
+      expect(button.textContent).toBe('Copy');
+      expect(attrs.has('data-copy-error')).toBe(false);
     } finally {
       vi.useRealTimers();
     }
