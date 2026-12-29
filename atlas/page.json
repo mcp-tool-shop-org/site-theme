@@ -63,40 +63,53 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 3,
       "assigned": 0,
-      "changed": 3,
+      "changed": 42,
       "moved": 0,
-      "parts": 3,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-removed",
-        "sentence": "tests no longer imports the site.",
+        "kind": "landing",
+        "sentence": "components/CodeCardGrid.astro is now also read by tests/base-layout.test.mjs.",
         "subjects": [
-          "tests",
-          "site"
+          "components/CodeCardGrid.astro",
+          "tests/base-layout.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/src/site-config.ts is now also read by tests/dogfood-and-safety.test.mjs.",
+        "sentence": "components/Hero.astro is now read by tests/base-layout.test.mjs.",
         "subjects": [
-          "site/src/site-config.ts",
-          "tests/dogfood-and-safety.test.mjs"
+          "components/Hero.astro",
+          "tests/base-layout.test.mjs"
         ]
       },
       {
+        "kind": "landing",
+        "sentence": "site/ is now also read by CHANGELOG.md.",
+        "subjects": [
+          "site/",
+          "CHANGELOG.md"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 6 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files added and 3 changed content, across 3 parts.",
+        "sentence": "3 files added and 42 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e7adfab37e5df4e040cbfb6400929ba8ab0478c5",
-      "generatedAt": "2026-12-14T02:52:00.253Z"
+      "commit": "038b568ca3c3aab0b2fdccacb27f4a3c668deef2",
+      "generatedAt": "2026-12-14T03:15:48.372Z"
     },
     "unchanged": false
   },
@@ -105,9 +118,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "038b568ca3c3aab0b2fdccacb27f4a3c668deef2",
+  "commit": "aa6eaaeeeb54a814917ee45ea1f7582ca5f738fa",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (54 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (57 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -201,7 +214,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 29
+          "files": 31
         },
         {
           "boundary": "types",
@@ -211,7 +224,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -299,7 +312,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 29
+          "files": 31
         },
         {
           "boundary": "types",
@@ -309,7 +322,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -446,9 +459,9 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-14T03:15:48.372Z",
+  "generatedAt": "2026-12-29T17:14:44.052Z",
   "limits": [
-    "1 import could not be resolved: `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
+    "2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
     "5 writes and 2 reads use paths built at run time and are not named here.",
     "12 writes and 44 reads go to the directory the command is run in, not to this repository.",
     "7 writes and 2 reads go to a temporary directory, not to this repository.",
@@ -658,10 +671,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 29,
+  "testFiles": 31,
   "testedBy": {
     "cli": 22,
-    "lib": 2,
+    "lib": 3,
     "types": 0
   },
   "testedCodeParts": 3,

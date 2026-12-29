@@ -6,19 +6,26 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <AuthLayout title="Sign in">
-  <h2 class="text-xl font-bold text-heading mb-1">Welcome back</h2>
+  <h1 class="text-xl font-bold text-heading mb-1">Welcome back</h1>
   <p class="text-sm text-dim mb-6">Sign in to your account to continue.</p>
 
   <form id="sign-in-form">
-    <FormField label="Email" name="email" type="email" placeholder="you@example.com" required />
-    <FormField label="Password" name="password" type="password" placeholder="••••••••" required />
+    <FormField label="Email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+    <FormField
+      label="Password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      placeholder="••••••••"
+      required
+    />
 
     <div class="flex items-center justify-between mb-4">
       <label class="flex items-center gap-2 text-sm text-body">
         <input type="checkbox" class="accent-accent" />
         Remember me
       </label>
-      <a href={`${base}auth/forgot-password`} class="text-sm text-accent hover:underline">
+      <a href={`${base}auth/forgot-password`} class="text-sm text-accent underline underline-offset-2 hover:text-heading">
         Forgot password?
       </a>
     </div>
@@ -33,19 +40,20 @@ const base = import.meta.env.BASE_URL;
 
   <p class="mt-4 text-center text-sm text-dim">
     Don't have an account?
-    <a href={`${base}auth/sign-up`} class="text-accent hover:underline">Sign up</a>
+    <a href={`${base}auth/sign-up`} class="text-accent underline underline-offset-2 hover:text-heading">Sign up</a>
   </p>
 </AuthLayout>
 
 <script>
-  import { signIn } from '../../lib/auth';
+  import { resolveSafeRedirect, signIn } from '../../lib/auth';
   import { getDefaultWorkspace } from '../../lib/workspaces';
 
   document.getElementById('sign-in-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     signIn();
     const params = new URLSearchParams(window.location.search);
-    const next = params.get('next') || `${import.meta.env.BASE_URL}app/${getDefaultWorkspace().slug}/`;
+    const defaultUrl = `${import.meta.env.BASE_URL}app/${getDefaultWorkspace().slug}/`;
+    const next = resolveSafeRedirect(params.get('next'), import.meta.env.BASE_URL, defaultUrl, window.location.origin);
     window.location.replace(next);
   });
 </script>

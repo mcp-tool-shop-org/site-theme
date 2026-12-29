@@ -6,13 +6,20 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <AuthLayout title="Sign up">
-  <h2 class="text-xl font-bold text-heading mb-1">Create an account</h2>
+  <h1 class="text-xl font-bold text-heading mb-1">Create an account</h1>
   <p class="text-sm text-dim mb-6">Get started with your free account.</p>
 
   <form id="sign-up-form">
-    <FormField label="Full name" name="name" placeholder="Jane Doe" required />
-    <FormField label="Email" name="email" type="email" placeholder="you@example.com" required />
-    <FormField label="Password" name="password" type="password" placeholder="••••••••" required />
+    <FormField label="Full name" name="name" autocomplete="name" placeholder="Jane Doe" required />
+    <FormField label="Email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+    <FormField
+      label="Password"
+      name="password"
+      type="password"
+      autocomplete="new-password"
+      placeholder="••••••••"
+      required
+    />
 
     <button
       type="submit"
@@ -24,7 +31,7 @@ const base = import.meta.env.BASE_URL;
 
   <p class="mt-4 text-center text-sm text-dim">
     Already have an account?
-    <a href={`${base}auth/sign-in`} class="text-accent hover:underline">Sign in</a>
+    <a href={`${base}auth/sign-in`} class="text-accent underline underline-offset-2 hover:text-heading">Sign in</a>
   </p>
 </AuthLayout>
 
