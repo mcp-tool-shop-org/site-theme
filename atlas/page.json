@@ -63,35 +63,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 1,
       "assigned": 0,
-      "changed": 22,
+      "changed": 16,
       "moved": 0,
-      "parts": 5,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-29; 2 files added and 22 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-29; 1 file added and 16 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "aa6eaaeeeb54a814917ee45ea1f7582ca5f738fa",
-      "generatedAt": "2026-12-29T17:14:44.052Z"
+      "commit": "ecdec955784403c88c04a2bca47b875d7823a2d9",
+      "generatedAt": "2026-12-29T17:16:58.305Z"
     },
     "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ecdec955784403c88c04a2bca47b875d7823a2d9",
+  "commit": "472d567668a670fecb18a46c8f93304abad59cef",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (59 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (60 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -180,7 +180,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 25
+          "files": 26
         },
         {
           "boundary": "tests",
@@ -278,7 +278,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 25
+          "files": 26
         },
         {
           "boundary": "tests",
@@ -430,17 +430,16 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-29T17:16:58.305Z",
+  "generatedAt": "2026-12-29T17:20:53.937Z",
   "limits": [
     "2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
-    "5 writes and 2 reads use paths built at run time and are not named here.",
-    "12 writes and 44 reads go to the directory the command is run in, not to this repository.",
-    "7 writes and 2 reads go to a temporary directory, not to this repository.",
-    "6 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
-    "5 reads go to the directory the command is run in or a temporary directory, not to this repository.",
-    "2 writes and 2 reads go to a path their caller passes, not to this repository.",
+    "5 writes and 5 reads use paths built at run time and are not named here.",
+    "12 writes and 45 reads go to the directory the command is run in, not to this repository.",
+    "11 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
+    "7 writes go to a temporary directory, not to this repository.",
+    "2 writes and 3 reads go to a path their caller passes, not to this repository.",
     "8 commands are built at run time and not followed, 3 of them in tests.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": "package.json#@mcptoolshop/site-theme",
   "partLabels": {
@@ -610,25 +609,21 @@
   "startBeside": [
     {
       "files": [
+        "cli/front-door/verify.mjs",
         "cli/front-door/report.mjs",
         "cli/front-door/generate.mjs",
         "cli/front-door/standard.mjs",
         "cli/front-door/eval.mjs",
-        "cli/front-door/ablation/index.mjs",
         "cli/front-door/mcp.mjs"
       ],
       "from": "cli/front-door/index.mjs"
     },
     {
       "files": [
-        "cli/front-door/model.mjs",
-        "cli/front-door/minimality.mjs",
-        "cli/front-door/doctest.mjs",
-        "cli/front-door/attestation.mjs",
-        "cli/front-door/gherkin.mjs",
-        "cli/front-door/scorecard.mjs"
+        "cli/front-door/ablation/corpus.mjs",
+        "cli/front-door/ablation/pin.mjs"
       ],
-      "from": "cli/front-door/verify.mjs"
+      "from": "cli/front-door/ablation/index.mjs"
     }
   ],
   "startDoor": ".github/workflows/ci.yml",
@@ -636,9 +631,10 @@
     ".github/workflows/ci.yml",
     "cli/init.mjs",
     "cli/front-door/index.mjs",
-    "cli/front-door/verify.mjs",
-    "cli/front-door/references.mjs",
-    "cli/front-door/extract.mjs"
+    "cli/front-door/ablation/index.mjs",
+    "cli/front-door/ablation/runner.mjs",
+    "cli/front-door/ablation/agent.mjs",
+    "cli/front-door/ablation/execute.mjs"
   ],
   "summary": null,
   "summaryFrom": null,

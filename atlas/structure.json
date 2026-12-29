@@ -318,7 +318,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 2,
+      "dynamicReads": 5,
       "dynamicSpawns": 5,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 5,
@@ -348,15 +348,15 @@
             {
               "in": "makeCommandAgent",
               "kind": "throw",
-              "line": 111
+              "line": 118
             },
             {
-              "in": "makeCommandAgent",
+              "in": "fn",
               "kind": "throw",
-              "line": 127
+              "line": 134
             }
           ],
-          "hash": "6e72f59ecc1a3c5f8200df6a5fabc61ca57d2fdfcdf384c642c1ddee2f30c961",
+          "hash": "6a9a841b707b9a6e247346c616484410e602227adc3ce232dfde0db515edf1d9",
           "importsFiles": [
             "cli/front-door/ablation/execute.mjs"
           ],
@@ -365,10 +365,11 @@
         {
           "exports": [
             "buildArmWorkspace",
+            "globToRegExp",
             "matchesAny",
             "stripDocs"
           ],
-          "hash": "cf03ef49716f37979aab0b10c8e89d3d4b4874e0ae7f9535e64d85852fca3fa4",
+          "hash": "0866cb37d8a9d8aca1d7e2f80f1f9f492d38e2276fb973e7f10417b03d451ae6",
           "path": "cli/front-door/ablation/arms.mjs"
         },
         {
@@ -403,20 +404,20 @@
             {
               "in": "materialize",
               "kind": "throw",
-              "line": 28
+              "line": 30
             },
             {
               "in": "materialize",
               "kind": "throw",
-              "line": 33
+              "line": 35
             },
             {
               "in": "makeCommandExecutor",
               "kind": "throw",
-              "line": 117
+              "line": 132
             }
           ],
-          "hash": "afa2c92af1e9460255d124872703f547048945583c1a0d45ff665be266d9b0c0",
+          "hash": "573f799bf72e786e7842aeb592e633c25eae1f754e02f8092de73752a41175d7",
           "path": "cli/front-door/ablation/execute.mjs"
         },
         {
@@ -430,9 +431,10 @@
           "entry": "runAblationCli",
           "entryRule": 4,
           "exports": [
-            "runAblationCli"
+            "runAblationCli",
+            "runAblationCliAsync"
           ],
-          "hash": "552f5ab40c28ba48ead7244ce6ab889a60f77c2e552bad556663d892b5469295",
+          "hash": "2438cad7a86976f3ece8cf05fdd85b7a716729530d0f0bf97cf5d6f8ca0ea17d",
           "importsFiles": [
             "cli/front-door/ablation/agent.mjs",
             "cli/front-door/ablation/corpus.mjs",
@@ -445,28 +447,60 @@
             {
               "calls": [
                 {
-                  "line": 125,
+                  "line": 149,
                   "name": "syntheticCorpus",
                   "target": {
                     "file": "cli/front-door/ablation/corpus.mjs"
                   }
                 },
                 {
-                  "line": 130,
+                  "line": 154,
                   "name": "definePin",
                   "target": {
                     "file": "cli/front-door/ablation/pin.mjs"
                   }
                 },
                 {
-                  "line": 139,
+                  "line": 163,
                   "name": "makeNodeExecutor",
                   "target": {
                     "file": "cli/front-door/ablation/execute.mjs"
                   }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "prepareAblationRun"
+            },
+            {
+              "calls": [
+                {
+                  "line": 149,
+                  "name": "syntheticCorpus",
+                  "target": {
+                    "file": "cli/front-door/ablation/corpus.mjs"
+                  },
+                  "via": "prepareAblationRun"
                 },
                 {
-                  "line": 140,
+                  "line": 154,
+                  "name": "definePin",
+                  "target": {
+                    "file": "cli/front-door/ablation/pin.mjs"
+                  },
+                  "via": "prepareAblationRun"
+                },
+                {
+                  "line": 163,
+                  "name": "makeNodeExecutor",
+                  "target": {
+                    "file": "cli/front-door/ablation/execute.mjs"
+                  },
+                  "via": "prepareAblationRun"
+                },
+                {
+                  "line": 196,
                   "name": "runAblation",
                   "target": {
                     "file": "cli/front-door/ablation/runner.mjs"
@@ -477,6 +511,45 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "runAblationCli"
+            },
+            {
+              "calls": [
+                {
+                  "line": 149,
+                  "name": "syntheticCorpus",
+                  "target": {
+                    "file": "cli/front-door/ablation/corpus.mjs"
+                  },
+                  "via": "prepareAblationRun"
+                },
+                {
+                  "line": 154,
+                  "name": "definePin",
+                  "target": {
+                    "file": "cli/front-door/ablation/pin.mjs"
+                  },
+                  "via": "prepareAblationRun"
+                },
+                {
+                  "line": 163,
+                  "name": "makeNodeExecutor",
+                  "target": {
+                    "file": "cli/front-door/ablation/execute.mjs"
+                  },
+                  "via": "prepareAblationRun"
+                },
+                {
+                  "line": 205,
+                  "name": "runAblationSharded",
+                  "target": {
+                    "file": "cli/front-door/ablation/runner.mjs"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "runAblationCliAsync"
             }
           ]
         },
@@ -508,18 +581,29 @@
         },
         {
           "exports": [
-            "runAblation"
+            "evaluateInstances",
+            "partitionShards",
+            "reduceAblationReceipt",
+            "runAblation",
+            "runAblationSharded"
           ],
           "failurePaths": [
             {
-              "in": "runAblation",
+              "in": "evaluateInstances",
               "kind": "throw",
-              "line": 116
+              "line": 114
+            },
+            {
+              "in": "runAblationSharded",
+              "kind": "throw",
+              "line": 316
             }
           ],
-          "hash": "40f5ac1cda7f59d8cf9efe0287c4bedf3529ad812a975d2747dfab317a31c9d4",
+          "hash": "d1b623f518e8d5309b97c7565fcc16d7e3038088252bf711714c69aed0bd390a",
           "importsFiles": [
+            "cli/front-door/ablation/agent.mjs",
             "cli/front-door/ablation/arms.mjs",
+            "cli/front-door/ablation/execute.mjs",
             "cli/front-door/ablation/grade.mjs",
             "cli/front-door/ablation/pin.mjs",
             "cli/front-door/ablation/stats.mjs"
@@ -552,6 +636,40 @@
           ],
           "hash": "25969f935c32a69969c1242adc7717b21727646da19eb68c3ef129cf812dee83",
           "path": "cli/front-door/ablation/stats.mjs"
+        },
+        {
+          "exports": [
+            "executeShardTask"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildAgent",
+              "kind": "throw",
+              "line": 17
+            },
+            {
+              "in": "buildAgent",
+              "kind": "throw",
+              "line": 21
+            },
+            {
+              "in": "buildExecutor",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "buildExecutor",
+              "kind": "throw",
+              "line": 30
+            }
+          ],
+          "hash": "0c3c2cba504c9ede0b7ff30516308d49eb526a5036f3614454829d16ced3c4cd",
+          "importsFiles": [
+            "cli/front-door/ablation/agent.mjs",
+            "cli/front-door/ablation/execute.mjs",
+            "cli/front-door/ablation/runner.mjs"
+          ],
+          "path": "cli/front-door/ablation/worker.mjs"
         },
         {
           "exports": [
@@ -692,21 +810,22 @@
         {
           "exports": [
             "analyzeFeature",
-            "checkGherkin"
+            "checkGherkin",
+            "findFeatureFiles"
           ],
           "failurePaths": [
             {
               "in": "walkFeatures",
               "kind": "catch",
-              "line": 26
+              "line": 29
             },
             {
               "in": "checkGherkin",
               "kind": "catch",
-              "line": 85
+              "line": 90
             }
           ],
-          "hash": "c260d498bee06a59f5923a7dc38f4daa4ba0017a538933c868f9878e49cd6532",
+          "hash": "754d2b5a50ca9e9279fe9a6a21c56bfb9df1d19f3893be1421993481cbb458f6",
           "importsFiles": [
             "cli/front-door/model.mjs"
           ],
@@ -717,9 +836,10 @@
           "entryRule": 3,
           "exports": [
             "main",
+            "mainAsync",
             "parseFlags"
           ],
-          "hash": "f3d7f7415bc04b10cb2081312e1265459d81e6fdb512d2d548266b1d6879eefc",
+          "hash": "40dfa9ec78e0cf560c03ba7f0b0e97243f930db9619c451d48b4bb1bc6afc74c",
           "importsFiles": [
             "cli/front-door/ablation/index.mjs",
             "cli/front-door/eval.mjs",
@@ -734,21 +854,21 @@
             {
               "calls": [
                 {
-                  "line": 77,
+                  "line": 78,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
                   }
                 },
                 {
-                  "line": 78,
+                  "line": 79,
                   "name": "renderJson",
                   "target": {
                     "file": "cli/front-door/report.mjs"
                   }
                 },
                 {
-                  "line": 78,
+                  "line": 79,
                   "name": "renderHuman",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -763,7 +883,7 @@
             {
               "calls": [
                 {
-                  "line": 84,
+                  "line": 85,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -778,7 +898,7 @@
             {
               "calls": [
                 {
-                  "line": 95,
+                  "line": 96,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -844,7 +964,7 @@
                       }
                     }
                   ],
-                  "line": 77,
+                  "line": 78,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -852,7 +972,7 @@
                   "via": "runVerify"
                 },
                 {
-                  "line": 78,
+                  "line": 79,
                   "name": "renderJson",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -869,7 +989,7 @@
                       }
                     }
                   ],
-                  "line": 78,
+                  "line": 79,
                   "name": "renderHuman",
                   "target": {
                     "file": "cli/front-door/report.mjs"
@@ -887,7 +1007,7 @@
                       "via": "planScaffold"
                     }
                   ],
-                  "line": 84,
+                  "line": 85,
                   "name": "generate",
                   "target": {
                     "file": "cli/front-door/generate.mjs"
@@ -895,14 +1015,14 @@
                   "via": "runInit"
                 },
                 {
-                  "line": 127,
+                  "line": 128,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
                   }
                 },
                 {
-                  "line": 95,
+                  "line": 96,
                   "name": "runEval",
                   "target": {
                     "file": "cli/front-door/eval.mjs"
@@ -912,35 +1032,38 @@
                 {
                   "inner": [
                     {
-                      "line": 125,
+                      "line": 149,
                       "name": "syntheticCorpus",
                       "target": {
                         "file": "cli/front-door/ablation/corpus.mjs"
-                      }
+                      },
+                      "via": "prepareAblationRun"
                     },
                     {
-                      "line": 130,
+                      "line": 154,
                       "name": "definePin",
                       "target": {
                         "file": "cli/front-door/ablation/pin.mjs"
-                      }
+                      },
+                      "via": "prepareAblationRun"
                     },
                     {
-                      "line": 139,
+                      "line": 163,
                       "name": "makeNodeExecutor",
                       "target": {
                         "file": "cli/front-door/ablation/execute.mjs"
-                      }
+                      },
+                      "via": "prepareAblationRun"
                     },
                     {
-                      "line": 140,
+                      "line": 196,
                       "name": "runAblation",
                       "target": {
                         "file": "cli/front-door/ablation/runner.mjs"
                       }
                     }
                   ],
-                  "line": 131,
+                  "line": 132,
                   "name": "runAblationCli",
                   "target": {
                     "file": "cli/front-door/ablation/index.mjs"
@@ -949,17 +1072,17 @@
                 {
                   "inner": [
                     {
-                      "line": 200,
+                      "line": 256,
                       "name": "setEncoding",
                       "target": null
                     },
                     {
-                      "line": 201,
+                      "line": 257,
                       "name": "on",
                       "target": null
                     }
                   ],
-                  "line": 133,
+                  "line": 134,
                   "name": "startServer",
                   "target": {
                     "file": "cli/front-door/mcp.mjs"
@@ -970,6 +1093,86 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "main"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "action === 'ablation'",
+                  "line": 147,
+                  "name": "runAblationCliAsync",
+                  "target": {
+                    "file": "cli/front-door/ablation/index.mjs"
+                  }
+                },
+                {
+                  "line": 78,
+                  "name": "verify",
+                  "target": {
+                    "file": "cli/front-door/verify.mjs"
+                  },
+                  "via": "runVerify"
+                },
+                {
+                  "line": 79,
+                  "name": "renderJson",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  },
+                  "via": "runVerify"
+                },
+                {
+                  "line": 79,
+                  "name": "renderHuman",
+                  "target": {
+                    "file": "cli/front-door/report.mjs"
+                  },
+                  "via": "runVerify"
+                },
+                {
+                  "line": 85,
+                  "name": "generate",
+                  "target": {
+                    "file": "cli/front-door/generate.mjs"
+                  },
+                  "via": "runInit"
+                },
+                {
+                  "line": 128,
+                  "name": "renderStandard",
+                  "target": {
+                    "file": "cli/front-door/standard.mjs"
+                  },
+                  "via": "main"
+                },
+                {
+                  "line": 96,
+                  "name": "runEval",
+                  "target": {
+                    "file": "cli/front-door/eval.mjs"
+                  },
+                  "via": "runEvalCli"
+                },
+                {
+                  "line": 132,
+                  "name": "runAblationCli",
+                  "target": {
+                    "file": "cli/front-door/ablation/index.mjs"
+                  },
+                  "via": "main"
+                },
+                {
+                  "line": 134,
+                  "name": "startServer",
+                  "target": {
+                    "file": "cli/front-door/mcp.mjs"
+                  },
+                  "via": "main"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "mainAsync"
             }
           ]
         },
@@ -979,6 +1182,7 @@
           "exports": [
             "buildTools",
             "handleRequest",
+            "resolveContainedRoot",
             "startServer"
           ],
           "failurePaths": [
@@ -987,22 +1191,62 @@
               "line": 40
             },
             {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 121
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 124
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "catch",
+              "line": 138
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 143
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "catch",
+              "line": 150
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 151
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 154
+            },
+            {
+              "in": "resolveContainedRoot",
+              "kind": "throw",
+              "line": 163
+            },
+            {
               "in": "handleToolCall",
               "kind": "catch",
-              "line": 134
+              "line": 188
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 211
+              "line": 267
             },
             {
               "in": "startServer",
               "kind": "catch",
-              "line": 219
+              "line": 275
             }
           ],
-          "hash": "1e88bd28eec648175c2f105d5a36b7cc5b0d924a02870746096931fd44c1e46c",
+          "hash": "ceb8b6d0779c52eb7934a6fc6309762d7fa29b33f31b53c7fac31acbb7c89339",
           "importsFiles": [
             "cli/front-door/standard.mjs",
             "cli/front-door/verify.mjs"
@@ -1013,7 +1257,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 133,
+                  "line": 187,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -1021,7 +1265,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 148,
+                  "line": 202,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1037,7 +1281,7 @@
               "calls": [
                 {
                   "branch": "name === 'front_door_verify'",
-                  "line": 133,
+                  "line": 187,
                   "name": "verify",
                   "target": {
                     "file": "cli/front-door/verify.mjs"
@@ -1046,7 +1290,7 @@
                 },
                 {
                   "branch": "name === 'front_door_standard'",
-                  "line": 148,
+                  "line": 202,
                   "name": "renderStandard",
                   "target": {
                     "file": "cli/front-door/standard.mjs"
@@ -1062,12 +1306,12 @@
             {
               "calls": [
                 {
-                  "line": 200,
+                  "line": 256,
                   "name": "setEncoding",
                   "target": null
                 },
                 {
-                  "line": 201,
+                  "line": 257,
                   "name": "on",
                   "target": null
                 }
@@ -1296,7 +1540,7 @@
               "line": 822
             }
           ],
-          "hash": "ac18a6584e1846512dc4102e62ec22d69f7da4db14012aa58c179db57a87f919",
+          "hash": "1c031498f21f4ef78782f4b414544eb46d3ee96bd2ec126f388b1d040f046722",
           "importsFiles": [
             "cli/front-door/index.mjs"
           ],
@@ -1308,7 +1552,15 @@
                   "branch": "argv[2] === 'front-door'",
                   "inner": [
                     {
-                      "line": 77,
+                      "branch": "action === 'ablation'",
+                      "line": 147,
+                      "name": "runAblationCliAsync",
+                      "target": {
+                        "file": "cli/front-door/ablation/index.mjs"
+                      }
+                    },
+                    {
+                      "line": 78,
                       "name": "verify",
                       "target": {
                         "file": "cli/front-door/verify.mjs"
@@ -1316,7 +1568,7 @@
                       "via": "runVerify"
                     },
                     {
-                      "line": 78,
+                      "line": 79,
                       "name": "renderJson",
                       "target": {
                         "file": "cli/front-door/report.mjs"
@@ -1324,7 +1576,7 @@
                       "via": "runVerify"
                     },
                     {
-                      "line": 78,
+                      "line": 79,
                       "name": "renderHuman",
                       "target": {
                         "file": "cli/front-door/report.mjs"
@@ -1332,7 +1584,7 @@
                       "via": "runVerify"
                     },
                     {
-                      "line": 84,
+                      "line": 85,
                       "name": "generate",
                       "target": {
                         "file": "cli/front-door/generate.mjs"
@@ -1340,14 +1592,15 @@
                       "via": "runInit"
                     },
                     {
-                      "line": 127,
+                      "line": 128,
                       "name": "renderStandard",
                       "target": {
                         "file": "cli/front-door/standard.mjs"
-                      }
+                      },
+                      "via": "main"
                     },
                     {
-                      "line": 95,
+                      "line": 96,
                       "name": "runEval",
                       "target": {
                         "file": "cli/front-door/eval.mjs"
@@ -1355,22 +1608,24 @@
                       "via": "runEvalCli"
                     },
                     {
-                      "line": 131,
+                      "line": 132,
                       "name": "runAblationCli",
                       "target": {
                         "file": "cli/front-door/ablation/index.mjs"
-                      }
+                      },
+                      "via": "main"
                     },
                     {
-                      "line": 133,
+                      "line": 134,
                       "name": "startServer",
                       "target": {
                         "file": "cli/front-door/mcp.mjs"
-                      }
+                      },
+                      "via": "main"
                     }
                   ],
                   "line": 831,
-                  "name": "main",
+                  "name": "mainAsync",
                   "target": {
                     "file": "cli/front-door/index.mjs"
                   }
@@ -1392,11 +1647,21 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 2,
+          "reads": 3,
           "where": [
             "caller"
           ],
           "writes": 2
+        },
+        {
+          "reads": 3,
+          "where": [
+            "caller",
+            "cwd",
+            "cwd:.github/",
+            "temp"
+          ],
+          "writes": 0
         },
         {
           "reads": 1,
@@ -1414,7 +1679,7 @@
           "writes": 0
         },
         {
-          "reads": 2,
+          "reads": 4,
           "where": [
             "caller",
             "cwd",
@@ -1433,7 +1698,7 @@
           "writes": 0
         },
         {
-          "reads": 1,
+          "reads": 2,
           "where": [
             "cwd"
           ],
@@ -1444,15 +1709,6 @@
           "where": [
             "cwd",
             "cwd:.github/"
-          ],
-          "writes": 0
-        },
-        {
-          "reads": 3,
-          "where": [
-            "cwd",
-            "cwd:.github/",
-            "temp"
           ],
           "writes": 0
         },
@@ -1477,15 +1733,6 @@
           "where": [
             "cwd",
             "cwd:package.json"
-          ],
-          "writes": 0
-        },
-        {
-          "reads": 2,
-          "where": [
-            "cwd",
-            "cwd:package.json",
-            "temp"
           ],
           "writes": 0
         },
@@ -1555,7 +1802,7 @@
           "writes": 0
         },
         {
-          "reads": 2,
+          "reads": 0,
           "where": [
             "temp"
           ],
@@ -3250,11 +3497,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "51becc02aff08b2d7d2e5a92e62f743a3f02ff8590b44a2d79c56f1e514585ff",
+          "hash": "3dfedbf7a5e120b4aa87f2f6e17c8bab0e06a52bb7b05848ad05c34d9c8377e3",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -3286,7 +3533,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "59a0add9fe3862dd25c1c62cfbb19a0b99ba93bc70b03a11877e71971b4dfef0",
+          "hash": "04013f6fa8c3aa48cd705888778a77ec720183467ca9ba4d08a141cf7c6f5d47",
           "importNames": [
             {
               "form": "import",
@@ -3320,11 +3567,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "996c6d153fc725ea773678a54de48bce60aca796519b02a550a9255c11353cef",
+          "hash": "347dd0d1e9f56888a8815c16702eba9f0f94db3493c1f2e1083ee412fe2ecaa8",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "describe"
@@ -3334,12 +3581,19 @@
                 },
                 {
                   "name": "it"
+                },
+                {
+                  "name": "vi"
                 }
               ],
               "purl": "pkg:npm/vitest",
               "specifier": "vitest",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "cli/front-door/ablation/index.mjs",
+            "cli/front-door/index.mjs"
           ],
           "packages": [
             {
@@ -3389,7 +3643,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "aba2f2eb53299eb3ec9bf9fa28d1008102c5c039556fb83e629826af9f333698",
+          "hash": "7faa50f670bbae3f901c0254c87c0e3830c57259337e51b3e24460aca16e5de2",
           "importNames": [
             {
               "form": "import",
@@ -3491,7 +3745,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ded90be7289850e97cff9702fb346ff55f28990b72bbf52394870880b1b74f9b",
+          "hash": "b15c403ef31c6a12f4ef12cac124a11ce2566b1612429482f42fc4de3f3bc44f",
           "importNames": [
             {
               "form": "import",
@@ -3515,8 +3769,10 @@
           "importsFiles": [
             "cli/front-door/ablation/agent.mjs",
             "cli/front-door/ablation/corpus.mjs",
+            "cli/front-door/ablation/execute.mjs",
             "cli/front-door/ablation/pin.mjs",
-            "cli/front-door/ablation/runner.mjs"
+            "cli/front-door/ablation/runner.mjs",
+            "cli/front-door/ablation/worker.mjs"
           ],
           "packages": [
             {
@@ -3788,7 +4044,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "322403745d904576355d5bb0f0ad29e3a89cead406be374230369d36cb985c10",
+          "hash": "96f934bd35999a66ead2d0181c3b3fac3caa23cade0ac46de02882080082c247",
           "importNames": [
             {
               "form": "import",
@@ -3828,7 +4084,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "682f62fd019be489bcb92f4c767f41f60ee775dc1ede3c125a277bb6e1879192",
+          "hash": "ff51fc2483335d0ad98adc60cfd406ec28e66b2b485b0afabf0cb21300739945",
           "importNames": [
             {
               "form": "import",
@@ -4468,7 +4724,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 25
+          "files": 26
         },
         {
           "boundary": "tests",
@@ -5246,7 +5502,7 @@
         {
           "boundary": "cli",
           "depth": 0,
-          "files": 25
+          "files": 26
         },
         {
           "boundary": "tests",
@@ -5646,31 +5902,10 @@
   ],
   "engine": "1.29.0",
   "generatedFrom": {
-    "commit": "ecdec955784403c88c04a2bca47b875d7823a2d9",
-    "tracked": 287
+    "commit": "472d567668a670fecb18a46c8f93304abad59cef",
+    "tracked": 288
   },
   "landings": [
-    {
-      "readers": [
-        {
-          "by": "cli/front-door/attestation.mjs",
-          "call": "existsSync",
-          "confidence": "ast"
-        },
-        {
-          "by": "cli/front-door/attestation.mjs",
-          "call": "readFileSync",
-          "confidence": "ast"
-        },
-        {
-          "by": "cli/front-door/attestation.mjs",
-          "call": "readdirSync",
-          "confidence": "ast"
-        }
-      ],
-      "target": ".github/workflows",
-      "writers": []
-    },
     {
       "readers": [
         {
@@ -5971,16 +6206,6 @@
           "confidence": "config"
         },
         {
-          "by": "cli/front-door/attestation.mjs",
-          "call": "existsSync",
-          "confidence": "weak"
-        },
-        {
-          "by": "cli/front-door/attestation.mjs",
-          "call": "readFileSync",
-          "confidence": "weak"
-        },
-        {
           "by": "cli/front-door/mcp.mjs",
           "call": "readFileSync",
           "confidence": "ast"
@@ -6247,17 +6472,6 @@
         }
       ],
       "target": "templates/tool/index.astro.tpl",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": "cli/front-door/gherkin.mjs",
-          "call": "existsSync",
-          "confidence": "ast"
-        }
-      ],
-      "target": "tests",
       "writers": []
     },
     {

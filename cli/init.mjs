@@ -827,8 +827,8 @@ function isDirectExecution() {
 export async function runCli(argv = process.argv) {
   if (argv[2] === 'front-door') {
     // Delegate the front-door verifier (its own arg surface; astro-free module).
-    const { main } = await import('./front-door/index.mjs');
-    main(argv.slice(3));
+    const { mainAsync } = await import('./front-door/index.mjs');
+    await mainAsync(argv.slice(3));
     return;
   }
   const { command, flags } = parseArgs(argv);

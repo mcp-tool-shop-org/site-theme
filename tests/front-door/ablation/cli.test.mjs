@@ -1,6 +1,10 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { runAblationCli, runAblationCliAsync } from '../../../cli/front-door/ablation/index.mjs';
+import { mainAsync } from '../../../cli/front-door/index.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const CLI = join(ROOT, 'cli', 'init.mjs');
@@ -47,4 +51,88 @@ describe('front-door ablation CLI (real end-to-end run)', () => {
     expect(stdout).toMatch(/SWE-bench/);
     expect(stdout).toMatch(/ABLATION\.md/);
   });
+
+  it('produces byte-for-byte identical JSON output for --concurrency 1 vs --concurrency 4', () => {
+    const baseArgs = [
+      'ablation',
+      'run',
+      '--instances',
+      '8',
+      '--seed',
+      '12345',
+      '--json',
+      '--stamped-at',
+      '2026-12-29T00:00:00Z',
+    ];
+    const out1 = run([...baseArgs, '--concurrency', '1']);
+    const out4 = run([...baseArgs, '--concurrency', '4']);
+    expect(out4).toBe(out1);
+    expect(JSON.parse(out4).corpus.n).toBe(8);
+  });
+
+  it('validates --concurrency as a positive integer and exits 2 on invalid values', () => {
+    for (const bad of [
+      ['--concurrency', '0'],
+      ['--concurrency', '-3'],
+      ['--concurrency', 'abc'],
+      ['--concurrency=1.5'],
+      ['--concurrency'],
+    ]) {
+      let status = 0;
+      let stderr = '';
+      try {
+        run(['ablation', 'run', ...bad]);
+      } catch (err) {
+        status = err.status;
+        stderr = String(err.stderr ?? '');
+      }
+      expect(status, `args: ${bad.join(' ')}`).toBe(2);
+      expect(stderr).toMatch(/Invalid --concurrency/);
+    }
+  });
+
+  it('runAblationCliAsync writes identical receipt via worker sharding in-process', async () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'fd-ablation-async-'));
+    const outPath = join(tmp, 'receipt.json');
+    const chunks = [];
+    const spy = vi.spyOn(process.stdout, 'write').mockImplementation((c) => {
+      chunks.push(String(c));
+      return true;
+    });
+    try {
+      const r = await runAblationCliAsync([
+        'run',
+        '--instances',
+        '6',
+        '--seed',
+        '99',
+        '--concurrency',
+        '2',
+        '--stamped-at',
+        'ASYNC-TEST',
+        '--out',
+        outPath,
+      ]);
+      expect(existsSync(outPath)).toBe(true);
+      expect(JSON.parse(readFileSync(outPath, 'utf-8'))).toEqual(r);
+      expect(chunks.join('')).toContain('three-arm ablation');
+
+      await mainAsync(['standard']);
+      await mainAsync(['ablation', 'run', '--instances', '2', '--concurrency=1', '--json']);
+
+      const errSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+      const exitSpy = vi.spyOn(process, 'exit').mockImplementation((code) => {
+        throw new Error(`EXIT:${code}`);
+      });
+      try {
+        expect(() => runAblationCli(['--concurrency=0'])).toThrow('EXIT:2');
+      } finally {
+        errSpy.mockRestore();
+        exitSpy.mockRestore();
+      }
+    } finally {
+      spy.mockRestore();
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }, 60000);
 });

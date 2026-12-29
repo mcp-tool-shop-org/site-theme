@@ -17,7 +17,7 @@
 
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { runAblationCli } from './ablation/index.mjs';
+import { runAblationCli, runAblationCliAsync } from './ablation/index.mjs';
 import { runEval } from './eval.mjs';
 import { generate } from './generate.mjs';
 import { startServer } from './mcp.mjs';
@@ -53,6 +53,7 @@ Options:
   --dry-run         Preview without writing (init)
   --instances <n>   Synthetic instance count (ablation; default 60)
   --seed <n>        Bootstrap seed (ablation; default 12345)
+  --concurrency <n> Worker thread count (ablation; default auto)
   --help, -h        Show this help
 
 verify exits 1 when the gate fails (contradicted / unbacked / stale).
@@ -111,7 +112,7 @@ function runEvalCli(flags) {
   process.exit(report.failed === 0 ? 0 : 1);
 }
 
-/** CLI entry — invoked from cli/init.mjs when the first arg is "front-door". */
+/** CLI entry — synchronous for in-process backward compatibility. */
 export function main(argv) {
   if (argv.includes('--help') || argv.includes('-h')) {
     printHelp();
@@ -136,4 +137,15 @@ export function main(argv) {
   } else {
     die(`Unknown front-door action "${action}". Use: verify, init, standard, eval, ablation, mcp.`);
   }
+}
+
+/** Async CLI entry — invoked from cli/init.mjs so ablation runs parallel worker shards by default. */
+export async function mainAsync(argv) {
+  const hasHelp = argv.includes('--help') || argv.includes('-h');
+  const action = !hasHelp && argv[0] && !argv[0].startsWith('-') ? argv[0] : '';
+  if (action === 'ablation') {
+    await runAblationCliAsync(argv.slice(1));
+    return;
+  }
+  main(argv);
 }

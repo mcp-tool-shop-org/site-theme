@@ -1,14 +1,14 @@
 # site-theme: how it works
 
-Mapped at 2026-12-29 from commit ecdec95 by Atlas 1.29.0.
+Mapped at 2026-12-29 from commit 472d567 by Atlas 1.29.0.
 
 ## What this is
 
-14 parts, in JavaScript (59 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (60 files), Astro (45 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-29 (aa6eaae)
+## What changed since 2026-12-29 (ecdec95)
 
-Nothing structural changed since 2026-12-29; 2 files added and 22 changed content.
+Nothing structural changed since 2026-12-29; 1 file added and 16 changed content.
 
 ## What comes in
 
@@ -68,7 +68,7 @@ styles holds only CSS files, which this map does not read, so what uses it canno
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
+Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -94,22 +94,21 @@ People write .claude/, .github/, docs/, receipts/, the repository root and site/
 
 ## Where to start
 
-.github/workflows/ci.yml → cli/init.mjs → cli/front-door/index.mjs → cli/front-door/verify.mjs → cli/front-door/references.mjs → cli/front-door/extract.mjs
+.github/workflows/ci.yml → cli/init.mjs → cli/front-door/index.mjs → cli/front-door/ablation/index.mjs → cli/front-door/ablation/runner.mjs → cli/front-door/ablation/agent.mjs → cli/front-door/ablation/execute.mjs
 
 Read those in order to follow one pull request end to end.
 
-Beside the path, cli/front-door/index.mjs also calls cli/front-door/report.mjs, cli/front-door/generate.mjs, cli/front-door/standard.mjs, cli/front-door/eval.mjs and 2 more files. Beside the path, cli/front-door/verify.mjs also calls cli/front-door/model.mjs, cli/front-door/minimality.mjs, cli/front-door/doctest.mjs, cli/front-door/attestation.mjs and 2 more files.
+Beside the path, cli/front-door/index.mjs also calls cli/front-door/verify.mjs, cli/front-door/report.mjs, cli/front-door/generate.mjs, cli/front-door/standard.mjs and 2 more files. Beside the path, cli/front-door/ablation/index.mjs also calls cli/front-door/ablation/corpus.mjs and cli/front-door/ablation/pin.mjs.
 
 ## What this map cannot see
 
 - 2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
-- 5 writes and 2 reads use paths built at run time and are not named here.
-- 12 writes and 44 reads go to the directory the command is run in, not to this repository.
-- 7 writes and 2 reads go to a temporary directory, not to this repository.
-- 6 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.
-- 5 reads go to the directory the command is run in or a temporary directory, not to this repository.
-- 2 writes and 2 reads go to a path their caller passes, not to this repository.
+- 5 writes and 5 reads use paths built at run time and are not named here.
+- 12 writes and 45 reads go to the directory the command is run in, not to this repository.
+- 11 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.
+- 7 writes go to a temporary directory, not to this repository.
+- 2 writes and 3 reads go to a path their caller passes, not to this repository.
 - 8 commands are built at run time and not followed, 3 of them in tests.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
