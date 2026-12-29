@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.1] - 2026-12-29
+
+### Security & Hardening
+- **Shared URL Allowlist (`lib/safe-href.mjs`):** Enforced safe URL schemes across `resolvePackageLink`, `resolveHandbookLink`, and 6 Astro link components ([#48](https://github.com/mcp-tool-shop-org/site-theme/pull/48)).
+- **SaaS App Template Security (`templates/app`):** Added `resolveSafeRedirect` to eliminate open-redirect / DOM XSS on sign-in, and enforced RBAC (`canManageTeam`, `canViewBilling`) plus feature-flag guards (`isEnabled('teams')`, `isEnabled('billing')`) on team and billing pages ([#47](https://github.com/mcp-tool-shop-org/site-theme/pull/47)).
+- **Front-Door & Ablation Path Containment:** Confined MCP `front_door_verify` and ablation `readWorkspace` to canonical `realpathSync` workspace roots and rejected symlink escapes ([#49](https://github.com/mcp-tool-shop-org/site-theme/pull/49)).
+
+### Accessibility (WCAG 2.2 AA) & Performance
+- **Shared Component & App Template A11y:** Added pre-mounted live announcements & 26px target sizing on Copy buttons, `role="group"` / `aria-pressed` / persistent status announcements on `FilterBar`, keyboard-scrollable `DataTable` (`<th scope="row">`) / `CodeCardGrid` / `Hero` regions, `border-edge-interactive` + `focus-visible` outlines, flat heading hierarchy, and skip links / `<main id="main" tabindex="-1">` / landmark polish across `templates/app` ([#47](https://github.com/mcp-tool-shop-org/site-theme/pull/47), [#48](https://github.com/mcp-tool-shop-org/site-theme/pull/48)).
+- **Ablation & Gherkin Speedups:** Added worker-thread parallel `runAblationSharded` (`--concurrency`), memoized `globToRegExp`, precompiled `stripDocs`, and deduplicated `checkGherkin` directory walks ([#49](https://github.com/mcp-tool-shop-org/site-theme/pull/49)).
+
 ## [2.4.0] - 2026-12-27
 
 ### Added
