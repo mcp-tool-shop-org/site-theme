@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.2] - 2026-12-29
+
+### Added
+- **Shared Keyboard-Accessible Table Rehype Plugin (`@mcptoolshop/site-theme/accessible-tables`):** Exported `lib/accessible-tables.mjs` to wrap Starlight and Markdown tables in keyboard-scrollable `tabindex="0"` `role="region"` containers with unique accessible names, paired with Starlight CSS table display resets and WCAG AA light-mode linked inline-code contrast (`6.61:1`–`9.97:1`) ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+
+### Security & Hardening
+- **Protocol-Relative Open-Redirect Fix (`templates/app/site/src/lib/auth.ts`):** Hardened `resolveSafeRedirect` against normalized leading `//` paths (e.g., `/.//evil.example`, `/a/..//evil.example`) when `BASE_URL` is `/` ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+
+### Accessibility (WCAG 2.2 AA) & Performance
+- **320px Mobile Navigation Reflow & Multi-Line Hero Pres (`components/BaseLayout.astro`, `lib/mobile-nav.mjs`, `components/Hero.astro`):** Anchored the mobile navigation drawer within the viewport at 320px with `Escape` and hash-link dismissal, and preserved multi-line CLI/usage blocks in `Hero.astro` with clean `<pre>` rendering ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+- **Starlight Search Label-in-Name & Unique Table Landmarks (`cli/init.mjs`, `site/`, `components/DataTable.astro`):** Emitted accessible `Search.astro` overrides satisfying WCAG 2.5.3 Label in Name and added unique accessible region labels across `DataTable` instances ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+- **SaaS App Template 320px Reflow & Widget Semantics (`templates/app`):** Fixed 320px horizontal overflow in `AppShell` and `SettingsLayout`, added `autocomplete` tokens on settings forms, wired `Escape` dismissal and ARIA state on `WorkspaceSwitcher`/`UserMenu`, fixed project tabs/landmarks, and hid decorative status icons ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+- **Bounded-Concurrency Front-Door Doctests (`cli/front-door/doctest.mjs`):** Replaced sequential doctest child-process loops with bounded-concurrency parallel execution ([#51](https://github.com/mcp-tool-shop-org/site-theme/pull/51)).
+
 ## [2.4.1] - 2026-12-29
 
 ### Security & Hardening
