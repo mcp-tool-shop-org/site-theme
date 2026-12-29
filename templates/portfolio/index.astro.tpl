@@ -33,6 +33,7 @@ const allTags = [...new Set(config.items.flatMap((item) => item.tags ?? []))].so
     id="catalog"
     title={config.portfolioHeading ?? 'Portfolio'}
     subtitle={config.portfolioSubtitle}
+    headingLevel={config.hero ? 'h2' : 'h1'}
   >
     {(config.filterable !== false || config.searchable !== false) && (
       <div class="mt-6">

@@ -64,69 +64,53 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 6,
+      "added": 2,
       "assigned": 0,
-      "changed": 47,
+      "changed": 25,
       "moved": 0,
-      "parts": 8,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "the site now imports lib.",
+        "kind": "landing",
+        "sentence": "components/ is now also read by tests/components-a11y.test.mjs.",
         "subjects": [
-          "site",
-          "lib"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "@mcptoolshop/site-theme now also runs lib/accessible-tables.mjs.",
-        "subjects": [
-          "package.json",
-          "lib/accessible-tables.mjs"
+          "components/",
+          "tests/components-a11y.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/astro.config.mjs is now read by tests/dogfood-and-safety.test.mjs.",
+        "sentence": "templates/ is now also read by tests/components-a11y.test.mjs.",
         "subjects": [
-          "site/astro.config.mjs",
-          "tests/dogfood-and-safety.test.mjs"
+          "templates/",
+          "tests/components-a11y.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/src/components/MarkdownContent.astro is now read by tests/dogfood-and-safety.test.mjs.",
+        "sentence": "templates/docs/index.astro.tpl is now also read by tests/components-a11y.test.mjs.",
         "subjects": [
-          "site/src/components/MarkdownContent.astro",
-          "tests/dogfood-and-safety.test.mjs"
+          "templates/docs/index.astro.tpl",
+          "tests/components-a11y.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "site/src/components/Search.astro is now read by tests/dogfood-and-safety.test.mjs.",
-        "subjects": [
-          "site/src/components/Search.astro",
-          "tests/dogfood-and-safety.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
+        "sentence": "And 1 more new writer or reader of a place.",
         "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "6 files added and 47 changed content, across 8 parts.",
+        "sentence": "2 files added and 25 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "472d567668a670fecb18a46c8f93304abad59cef",
-      "generatedAt": "2026-12-29T17:20:53.937Z"
+      "commit": "217d729abafbaf7a245d92aedb0a62d7ff4aa7d5",
+      "generatedAt": "2026-12-29T21:48:02.888Z"
     },
     "unchanged": false
   },
@@ -135,9 +119,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "217d729abafbaf7a245d92aedb0a62d7ff4aa7d5",
+  "commit": "bf21029bfb58691c0c6489af6a473a6faa170732",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (64 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (66 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -163,7 +147,7 @@
         {
           "boundary": "lib",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "styles",
@@ -232,7 +216,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "types",
@@ -242,7 +226,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -330,7 +314,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "types",
@@ -340,7 +324,7 @@
         {
           "boundary": "lib",
           "depth": 1,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -477,7 +461,7 @@
   ],
   "engine": "1.29.0",
   "generated": [],
-  "generatedAt": "2026-12-29T21:48:02.888Z",
+  "generatedAt": "2026-12-29T22:39:52.050Z",
   "limits": [
     "2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
     "5 writes and 5 reads use paths built at run time and are not named here.",
@@ -688,10 +672,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 34,
+  "testFiles": 35,
   "testedBy": {
     "cli": 22,
-    "lib": 5,
+    "lib": 6,
     "types": 0
   },
   "testedCodeParts": 3,

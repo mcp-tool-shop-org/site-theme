@@ -26,7 +26,7 @@ const { groups, currentPath = '' } = Astro.props;
                   href={itemHref}
                   aria-current={isActive ? 'page' : undefined}
                   class:list={[
-                    'block rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                    'block rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                     isActive
                       ? 'border-l-2 border-accent bg-surface-raised text-heading font-medium'
                       : 'text-muted hover:bg-surface-raised hover:text-body',

@@ -294,7 +294,18 @@ describe('SaaS app template WCAG 2.2 AA contracts', () => {
     expect(sidebar).toContain('id="sidebar-nav-toggle"');
     expect(sidebar).toContain('aria-expanded="false"');
     expect(sidebar).toContain('aria-controls="sidebar-primary-nav"');
+    expect(sidebar).not.toContain('aria-label="Toggle primary navigation"');
+    expect(sidebar).toMatch(/<button[\s\S]*?id="sidebar-nav-toggle"[\s\S]*?>\s*Menu\s*<\/button>/);
     expect(sidebar).toContain('Escape');
+
+    const topbar = readApp('components/app/Topbar.astro');
+    expect(topbar).not.toMatch(/\b(?:sm:)?order-\d+\b/);
+    const wsPos = topbar.indexOf('<WorkspaceSwitcher');
+    const userPos = topbar.indexOf('<UserMenu');
+    const searchPos = topbar.indexOf('type="search"');
+    expect(wsPos).toBeGreaterThan(-1);
+    expect(userPos).toBeGreaterThan(wsPos);
+    expect(searchPos).toBeGreaterThan(userPos);
 
     const settingsLayout = readApp('layouts/SettingsLayout.astro');
     expect(settingsLayout).toContain('flex-col md:flex-row');

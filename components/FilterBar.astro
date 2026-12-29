@@ -27,7 +27,7 @@ const searchId = `filter-search-${randomUUID().slice(0, 8)}`;
         type="search"
         placeholder={searchPlaceholder}
         data-search-input
-        class="w-full rounded-xl border border-edge-interactive bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-dim focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent md:max-w-sm"
+        class="w-full rounded-xl border border-edge-interactive bg-surface px-4 py-2.5 text-sm text-heading placeholder:text-dim focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-transparent focus:ring-1 focus:ring-accent md:max-w-sm"
       />
     </div>
   )}
@@ -38,7 +38,7 @@ const searchId = `filter-search-${randomUUID().slice(0, 8)}`;
         type="button"
         data-tag-filter="all"
         aria-pressed="true"
-        class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+        class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         data-active
       >
         All
@@ -48,7 +48,7 @@ const searchId = `filter-search-${randomUUID().slice(0, 8)}`;
           type="button"
           data-tag-filter={tag}
           aria-pressed="false"
-          class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
+          class="rounded-lg border border-edge-interactive px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-[active]:border-accent data-[active]:bg-accent data-[active]:text-surface"
         >
           {tag}
         </button>
