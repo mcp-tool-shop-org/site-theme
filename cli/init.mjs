@@ -253,27 +253,58 @@ site-search button[data-open-modal] > kbd {
 export function buildStarlightSearchOverride() {
   return `---
 /**
- * WCAG 2.2 SC 2.5.3 (Label in Name) compliant Starlight Search override.
+ * WCAG 2.2 SC 2.5.3 (Label in Name) & SC 4.1.3 (Status Messages) compliant
+ * Starlight Search override.
  *
- * Starlight's default Search trigger sets \`aria-label="Search"\` while revealing
- * a visual \`<kbd>Ctrl K</kbd>\` shortcut inside the button via an inline script.
- * Removing the inline \`<kbd>\` after Starlight's platform \`aria-keyshortcuts\`
- * update keeps visible text ("Search") aligned with the accessible name while
- * preserving Ctrl+K / Cmd+K and \`aria-keyshortcuts\`.
+ * 1. Removes Starlight's inline \`<kbd>Ctrl K</kbd>\` visual shortcut inside the
+ *    Search trigger button so visible text ("Search") aligns with \`aria-label\`
+ *    while preserving \`aria-keyshortcuts\` and Ctrl+K / Cmd+K.
+ * 2. Mounts a persistent \`role="status" aria-live="polite" aria-atomic="true"\`
+ *    live region up front and mirrors Pagefind's recreated \`.pagefind-ui__message\`
+ *    result counts into it so screen readers reliably announce search status
+ *    updates on every query (7efe1860).
  */
 import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 ---
 
 <DefaultSearch {...Astro.props}><slot /></DefaultSearch>
+<span
+  class="st-search-live-status"
+  data-st-search-status
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+></span>
 
 <script is:inline>
   (() => {
     const openBtn = document.querySelector('site-search button[data-open-modal]');
-    if (!openBtn) return;
-    const shortcut = openBtn.querySelector('kbd');
-    if (shortcut) {
-      shortcut.setAttribute('aria-hidden', 'true');
-      shortcut.remove();
+    if (openBtn) {
+      const shortcut = openBtn.querySelector('kbd');
+      if (shortcut) {
+        shortcut.setAttribute('aria-hidden', 'true');
+        shortcut.remove();
+      }
+    }
+
+    const liveStatus = document.querySelector('[data-st-search-status]');
+    const searchRoot = document.querySelector('#starlight__search');
+    if (liveStatus && searchRoot) {
+      let lastMessage = '';
+      const syncStatus = () => {
+        const msgEl = searchRoot.querySelector('.pagefind-ui__message');
+        const nextMessage = msgEl ? (msgEl.textContent || '').replace(/\\s+/g, ' ').trim() : '';
+        if (nextMessage === lastMessage) return;
+        lastMessage = nextMessage;
+        liveStatus.textContent = nextMessage;
+      };
+      syncStatus();
+      const observer = new MutationObserver(syncStatus);
+      observer.observe(searchRoot, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
     }
   })();
 </script>
@@ -281,6 +312,17 @@ import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 <style is:global>
   site-search button[data-open-modal] > kbd {
     display: none !important;
+  }
+  .st-search-live-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>
 `;
