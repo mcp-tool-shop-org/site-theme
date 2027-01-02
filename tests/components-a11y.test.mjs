@@ -265,6 +265,8 @@ describe('StarlightSearch WCAG 2.2 SC 4.1.3 persistent live status contract', ()
     expect(src).toContain('new MutationObserver(syncStatus)');
     expect(src).toContain('characterData: true');
     expect(src).toContain('liveStatus.textContent = nextMessage');
+    expect(src).toContain('data-st-search-label');
+    expect(src).toContain('Search documentation');
     expect(src).not.toContain("setAttribute('role', 'status')");
     expect(src).not.toContain("setAttribute('aria-live'");
 

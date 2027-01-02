@@ -36,14 +36,30 @@ import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 
     const liveStatus = document.querySelector('[data-st-search-status]');
     const searchRoot = document.querySelector('#starlight__search');
-    if (liveStatus && searchRoot) {
+    if (searchRoot) {
       let lastMessage = '';
       const syncStatus = () => {
-        const msgEl = searchRoot.querySelector('.pagefind-ui__message');
-        const nextMessage = msgEl ? (msgEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
-        if (nextMessage === lastMessage) return;
-        lastMessage = nextMessage;
-        liveStatus.textContent = nextMessage;
+        // WCAG 2.2 SC 3.3.2: provide a persistent visible <label> for the Pagefind search input
+        // so the field label never vanishes while typing (1468907c).
+        const inputEl = searchRoot.querySelector('.pagefind-ui__search-input');
+        if (inputEl && !searchRoot.querySelector('[data-st-search-label]')) {
+          if (!inputEl.id) inputEl.id = 'st-starlight-search-input';
+          const lbl = document.createElement('label');
+          lbl.setAttribute('data-st-search-label', '');
+          lbl.setAttribute('for', inputEl.id);
+          lbl.className = 'st-search-visible-label';
+          lbl.textContent = 'Search documentation';
+          inputEl.parentElement?.insertBefore(lbl, inputEl);
+        }
+
+        if (liveStatus) {
+          const msgEl = searchRoot.querySelector('.pagefind-ui__message');
+          const nextMessage = msgEl ? (msgEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+          if (nextMessage !== lastMessage) {
+            lastMessage = nextMessage;
+            liveStatus.textContent = nextMessage;
+          }
+        }
       };
       syncStatus();
       const observer = new MutationObserver(syncStatus);
@@ -59,6 +75,13 @@ import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 <style is:global>
   site-search button[data-open-modal] > kbd {
     display: none !important;
+  }
+  .st-search-visible-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--sl-color-text);
+    margin-bottom: 0.375rem;
   }
   .st-search-live-status {
     position: absolute;
