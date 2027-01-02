@@ -52,7 +52,8 @@
     "./components/TestimonialGrid.astro": "./components/TestimonialGrid.astro",
     "./components/CtaBanner.astro": "./components/CtaBanner.astro",
     "./components/PortfolioGrid.astro": "./components/PortfolioGrid.astro",
-    "./components/FilterBar.astro": "./components/FilterBar.astro"
+    "./components/FilterBar.astro": "./components/FilterBar.astro",
+    "./components/StarlightSearch.astro": "./components/StarlightSearch.astro"
   },
   "files": [
     "components",

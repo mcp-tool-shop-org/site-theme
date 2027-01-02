@@ -1,22 +1,22 @@
 # site-theme: how it works
 
-Mapped at 2026-12-29 from commit bf21029 by Atlas 1.29.0.
+Mapped at 2027-01-02 from commit 60d08ff by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, in JavaScript (66 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
+14 parts, in JavaScript (66 files), Astro (48 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-29 (217d729)
+## What changed since 2026-12-29 (bf21029)
 
-- components/ is now also read by tests/components-a11y.test.mjs.
-- templates/ is now also read by tests/components-a11y.test.mjs.
-- templates/docs/index.astro.tpl is now also read by tests/components-a11y.test.mjs.
-- And 1 more new writer or reader of a place.
-- 2 files added and 25 changed content, across 7 parts.
+- @mcptoolshop/site-theme now also runs components/StarlightSearch.astro.
+- components/StarlightSearch.astro is now read by tests/components-a11y.test.mjs.
+- package.json is now also read by tests/components-a11y.test.mjs.
+- site/src/components/Search.astro is now also read by tests/components-a11y.test.mjs.
+- 1 file added and 19 changed content, across 6 parts.
 
 ## What comes in
 
-1. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 22 more.
+1. **@mcptoolshop/site-theme** (the package people import). Loads types/config.ts, cli/front-door/index.mjs, cli/front-door/mcp.mjs and 23 more.
 2. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs cli/init.mjs and tests/; checks types/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **Release.** When a tag matching `v*` is pushed; or by hand. Runs cli/init.mjs and tests/; checks types/.
@@ -26,7 +26,7 @@ Mapped at 2026-12-29 from commit bf21029 by Atlas 1.29.0.
 
 ## What happens through @mcptoolshop/site-theme
 
-1. The package loads cli/front-door/index.mjs and cli/front-door/mcp.mjs in cli, 17 files in components, lib/accessible-tables.mjs in lib, styles/theme.css in styles, and 4 files in types.
+1. The package loads cli/front-door/index.mjs and cli/front-door/mcp.mjs in cli, 18 files in components, lib/accessible-tables.mjs in lib, styles/theme.css in styles, and 4 files in types.
    1. Inside cli/front-door/index.mjs, `main` does, in order:
       1. `verify`
       2. `renderJson`
@@ -105,7 +105,7 @@ Beside the path, cli/front-door/index.mjs also calls cli/front-door/report.mjs, 
 
 ## What this map cannot see
 
-- 2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
+- 3 imports could not be resolved: `components/StarlightSearch.astro` imports `@astrojs/starlight/components/Search.astro`, which is not declared; `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.
 - 5 writes and 5 reads use paths built at run time and are not named here.
 - 12 writes and 47 reads go to the directory the command is run in, not to this repository.
 - 10 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.

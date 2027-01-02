@@ -64,53 +64,56 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 1,
       "assigned": 0,
-      "changed": 25,
+      "changed": 19,
       "moved": 0,
-      "parts": 7,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "components/ is now also read by tests/components-a11y.test.mjs.",
+        "kind": "door",
+        "sentence": "@mcptoolshop/site-theme now also runs components/StarlightSearch.astro.",
         "subjects": [
-          "components/",
+          "package.json",
+          "components/StarlightSearch.astro"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "components/StarlightSearch.astro is now read by tests/components-a11y.test.mjs.",
+        "subjects": [
+          "components/StarlightSearch.astro",
           "tests/components-a11y.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "templates/ is now also read by tests/components-a11y.test.mjs.",
+        "sentence": "package.json is now also read by tests/components-a11y.test.mjs.",
         "subjects": [
-          "templates/",
+          "package.json",
           "tests/components-a11y.test.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "templates/docs/index.astro.tpl is now also read by tests/components-a11y.test.mjs.",
+        "sentence": "site/src/components/Search.astro is now also read by tests/components-a11y.test.mjs.",
         "subjects": [
-          "templates/docs/index.astro.tpl",
+          "site/src/components/Search.astro",
           "tests/components-a11y.test.mjs"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 25 changed content, across 7 parts.",
+        "sentence": "1 file added and 19 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "217d729abafbaf7a245d92aedb0a62d7ff4aa7d5",
-      "generatedAt": "2026-12-29T21:48:02.888Z"
+      "commit": "bf21029bfb58691c0c6489af6a473a6faa170732",
+      "generatedAt": "2026-12-29T22:39:52.050Z"
     },
     "unchanged": false
   },
@@ -119,9 +122,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bf21029bfb58691c0c6489af6a473a6faa170732",
+  "commit": "60d08ff3171536049817d06f1069e0c99c7ef610",
   "defaultBranch": "main",
-  "derived": "14 parts, in JavaScript (66 files), Astro (47 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
+  "derived": "14 parts, in JavaScript (66 files), Astro (48 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.",
   "doors": [
     {
       "checks": [],
@@ -142,7 +145,7 @@
         {
           "boundary": "components",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "lib",
@@ -183,12 +186,13 @@
         "components/Section.astro",
         "components/Sidebar.astro",
         "components/SocialProof.astro",
+        "components/StarlightSearch.astro",
         "components/TableOfContents.astro",
         "components/TestimonialGrid.astro",
         "styles/theme.css"
       ],
-      "runsCount": 25,
-      "runsMore": 22,
+      "runsCount": 26,
+      "runsMore": 23,
       "sends": [],
       "stages": [],
       "triggers": []
@@ -459,11 +463,11 @@
       "to": "lib"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-29T22:39:52.050Z",
+  "generatedAt": "2027-01-02T12:55:06.868Z",
   "limits": [
-    "2 imports could not be resolved: `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
+    "3 imports could not be resolved: `components/StarlightSearch.astro` imports `@astrojs/starlight/components/Search.astro`, which is not declared; `tests/app-template-security-a11y.test.mjs` imports a path built at run time; `tests/dogfood-and-safety.test.mjs` imports a path built at run time.",
     "5 writes and 5 reads use paths built at run time and are not named here.",
     "12 writes and 47 reads go to the directory the command is run in, not to this repository.",
     "10 reads go to the directory the command is run in, a temporary directory or a path their caller passes, not to this repository.",
@@ -674,7 +678,7 @@
   "summaryFrom": null,
   "testFiles": 35,
   "testedBy": {
-    "cli": 22,
+    "cli": 23,
     "lib": 6,
     "types": 0
   },

@@ -250,3 +250,26 @@ describe('Interactive border contrast & keyboard-scrollable regions', () => {
     expect(hits).toEqual([]);
   });
 });
+
+describe('StarlightSearch WCAG 2.2 SC 4.1.3 persistent live status contract', () => {
+  it('exports StarlightSearch.astro with a pre-mounted role="status" live region mirroring Pagefind messages', async () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT_DIR, 'package.json'), 'utf-8'));
+    expect(pkg.exports['./components/StarlightSearch.astro']).toBe('./components/StarlightSearch.astro');
+
+    const src = readComponent('StarlightSearch.astro');
+    expect(src).toContain('data-st-search-status');
+    expect(src).toContain('role="status"');
+    expect(src).toContain('aria-live="polite"');
+    expect(src).toContain('aria-atomic="true"');
+    expect(src).toContain("searchRoot.querySelector('.pagefind-ui__message')");
+    expect(src).toContain('new MutationObserver(syncStatus)');
+    expect(src).toContain('characterData: true');
+    expect(src).toContain('liveStatus.textContent = nextMessage');
+    expect(src).not.toContain("setAttribute('role', 'status')");
+    expect(src).not.toContain("setAttribute('aria-live'");
+
+    const { buildStarlightSearchOverride } = await import('../cli/init.mjs');
+    expect(buildStarlightSearchOverride()).toBe(src);
+    expect(readFileSync(join(ROOT_DIR, 'site', 'src', 'components', 'Search.astro'), 'utf-8')).toBe(src);
+  });
+});

@@ -175,7 +175,7 @@ gherkin      -> behavioral claim verification & risk buckets`,
       kind: 'api',
       id: 'components',
       title: 'Components',
-      subtitle: 'All 17 uncompiled Astro components, individually importable via @mcptoolshop/site-theme/components/<Name>.astro.',
+      subtitle: 'All 18 uncompiled Astro components, individually importable via @mcptoolshop/site-theme/components/<Name>.astro.',
       apis: [
         {
           signature: 'BaseLayout(title, description, logoBadge, brandName, nav?, handbookUrl?, handbookLabel?, repoUrl, packageUrl?, packageLabel?, footerText, slot:head)',
@@ -244,6 +244,10 @@ gherkin      -> behavioral claim verification & risk buckets`,
         {
           signature: 'TableOfContents(headings?: { text: string; id: string; depth: 2 | 3 }[])',
           description: 'On-page heading navigation indented by heading depth.',
+        },
+        {
+          signature: 'StarlightSearch()',
+          description: 'WCAG 2.2 SC 2.5.3 & 4.1.3 Starlight Search override: removes inline shortcut text from the accessible button name and mirrors Pagefind status messages into a persistent polite live region.',
         },
       ],
     },
