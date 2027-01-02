@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2027-01-02
+
+### Added
+- **Persistent Starlight Search Live Status Region (`cli/init.mjs`, `site/src/components/Search.astro`):** Mounted a persistent `role="status"` `aria-live="polite"` announcement region inside the scaffolded Starlight `Search.astro` override so dynamic Pagefind result counts announce reliably to screen readers under WCAG 2.2 SC 4.1.3 ([#58](https://github.com/mcp-tool-shop-org/site-theme/pull/58)).
+
+### Accessibility (WCAG 2.2 AA) & Reflow
+- **Copy-Button `aria-label` Reset, Landing Skip Link & Visible Search Label (`lib/copy-button.mjs`, `components/BaseLayout.astro`, `cli/init.mjs`):** Synchronized `aria-label` transitions on copy controls across active and idle states, unfixed the landing skip-to-content link to prevent sticky viewport overlap at high zoom, and exposed a visible search trigger label ([#59](https://github.com/mcp-tool-shop-org/site-theme/pull/59)).
+- **320px Horizontal Reflow Hardening (`components/Hero.astro`, `components/FeatureGrid.astro`, `components/CodeCardGrid.astro`, `components/ApiList.astro`):** Eliminated horizontal scroll overflow at `320px` CSS width across shared hero and multi-column grid components (WCAG 2.2 SC 1.4.10) ([#57](https://github.com/mcp-tool-shop-org/site-theme/pull/57)).
+- **Portfolio Target Sizing & SaaS Menu Keyboard Navigation (`templates/portfolio`, `templates/app`):** Expanded secondary link hit targets to satisfy WCAG 2.2 SC 2.5.8 (`>= 24x24` CSS px) and completed roving/Escape keyboard navigation across SaaS application menus ([#56](https://github.com/mcp-tool-shop-org/site-theme/pull/56)).
+
 ## [2.4.3] - 2026-12-29
 
 ### Accessibility (WCAG 2.2 AA & Forced Colors)

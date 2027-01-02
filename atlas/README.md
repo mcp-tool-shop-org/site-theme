@@ -1,18 +1,14 @@
 # site-theme: how it works
 
-Mapped at 2027-01-02 from commit 60d08ff by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit afa3050 by Atlas 1.28.0.
 
 ## What this is
 
 14 parts, in JavaScript (66 files), Astro (48 files), TypeScript (20 files), CSS (4 files) and HTML (2 files). Work enters through 7 doors; the busiest is @mcptoolshop/site-theme, which reaches 5 parts. It publishes to npm. It deploys a site to GitHub Pages. People run site-theme. People import @mcptoolshop/site-theme.
 
-## What changed since 2026-12-29 (bf21029)
+## What changed since 2027-01-02 (60d08ff)
 
-- @mcptoolshop/site-theme now also runs components/StarlightSearch.astro.
-- components/StarlightSearch.astro is now read by tests/components-a11y.test.mjs.
-- package.json is now also read by tests/components-a11y.test.mjs.
-- site/src/components/Search.astro is now also read by tests/components-a11y.test.mjs.
-- 1 file added and 19 changed content, across 6 parts.
+Nothing structural changed since 2027-01-02; 12 files changed content.
 
 ## What comes in
 

@@ -1744,35 +1744,35 @@
             {
               "in": "shouldTokenReplace",
               "kind": "catch",
-              "line": 380
+              "line": 403
             },
             {
               "in": "getAvailableTemplates",
               "kind": "catch",
-              "line": 450
+              "line": 473
             },
             {
               "in": "runInit",
               "kind": "catch",
-              "line": 513
+              "line": 536
             },
             {
               "in": "readRepoVars",
               "kind": "catch",
-              "line": 681
+              "line": 704
             },
             {
               "in": "runHandbook",
               "kind": "catch",
-              "line": 928
+              "line": 951
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 977
+              "line": 1000
             }
           ],
-          "hash": "ff382f75bf68a7d0ebb116827bdb804f123d9a389742f74ea80316031bc69eba",
+          "hash": "88c794e6456249c37239e56746d387d8de241b2e74d23f42d109345fc33c7c79",
           "importsFiles": [
             "cli/front-door/index.mjs"
           ],
@@ -1883,7 +1883,7 @@
                       "via": "main"
                     }
                   ],
-                  "line": 986,
+                  "line": 1009,
                   "name": "mainAsync",
                   "target": {
                     "file": "cli/front-door/index.mjs"
@@ -2090,7 +2090,7 @@
           "path": "components/ApiList.astro"
         },
         {
-          "hash": "ece99697e868ac0807bc830b59c664c05eea22b90e988ca2b7c5fc16cc47febe",
+          "hash": "de722dbd8420fdc652f624cd9ca6be096bd30b874c7be59d78e7c61450efeefc",
           "importsFiles": [
             "lib/package-link.mjs",
             "lib/safe-href.mjs"
@@ -2171,7 +2171,7 @@
           "path": "components/SocialProof.astro"
         },
         {
-          "hash": "378f8414bcba7b714ed08b63ac1c8d5cc773818093f99c97e55ee8e42a0b8aa4",
+          "hash": "9d0e5e96e05ec1726840a07ee9e3b2d00437a7232387861f0f1b7cb8ab5f8a89",
           "importNames": [
             {
               "form": "import",
@@ -2300,7 +2300,7 @@
               "line": 40
             }
           ],
-          "hash": "982afc6bac6492b1a6e8bea0cde0388ce7614725139b86da3256f1b9a27ef03d",
+          "hash": "7483b55115754344cbeb06f5f2f2f3cb45f2d4b0b22829190b34cef47ecd6c94",
           "path": "lib/copy-button.mjs"
         },
         {
@@ -2406,7 +2406,7 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "8b830b711108e93ac97518ed187edbf8a50d34aa24b2e83053bfad02b28939f3",
+          "hash": "07050917ee6b1a4013ddd5f529cbe722967e1f0ed830d85d8fda917c983518d2",
           "path": "CHANGELOG.md"
         },
         {
@@ -2478,11 +2478,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "a29f1085ed47a7fadb93aa444d7b65374cda990f6b1693fbe3e7225eda144312",
+          "hash": "23cdb903a433dfc8ff335f683df98ea9223240ff679d43eede98d81182b3fdf9",
           "path": "package-lock.json"
         },
         {
-          "hash": "e62f2634ae6a29ab6613b8ce249790f89eab447882be68aeb534a4c08eb59d4b",
+          "hash": "712684e5ffefec58802769d6409b04089e6241166c678216ce86f576ff42c790",
           "path": "package.json"
         },
         {
@@ -2590,7 +2590,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "a688699872ea55fe2e87587bfe9a05a344dfc8110371354f7368e0017ccfc2f7",
+          "hash": "3a60559de454f7307e5ccdb7705a4c44b3291110fe4e967820cbb30af59af226",
           "path": "site/package-lock.json"
         },
         {
@@ -2649,7 +2649,7 @@
           "path": "site/src/components/MarkdownContent.astro"
         },
         {
-          "hash": "378f8414bcba7b714ed08b63ac1c8d5cc773818093f99c97e55ee8e42a0b8aa4",
+          "hash": "9d0e5e96e05ec1726840a07ee9e3b2d00437a7232387861f0f1b7cb8ab5f8a89",
           "importNames": [
             {
               "form": "import",
@@ -3700,7 +3700,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "b602df2152e5a8011cd2808eafe4cf0b3906d227c460d3931a12e49a608715cd",
+          "hash": "5b330d2634de3c10bc4c475c0917828d7f590ff1d351efa480f676947fd55191",
           "importNames": [
             {
               "form": "import",
@@ -3780,7 +3780,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8b03b0a0b3ad5f07f92447f5954acb23b38ff1d1cd8a56ddc1482efa103e26fd",
+          "hash": "0d08e85d2125fc47f2ec1188c0139e633f6dc45c383aa1878df8947269e8b287",
           "importNames": [
             {
               "form": "import",
@@ -3818,7 +3818,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "390d770275d111e91dea9494696a2a296bb1260c7b96d4805bdb3c52c15a414b",
+          "hash": "35272185101ddfd06e4ebd09532b98b020585c958ab1eed97c2b381b71020c2e",
           "importNames": [
             {
               "form": "import",
@@ -6403,7 +6403,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "60d08ff3171536049817d06f1069e0c99c7ef610",
+    "commit": "afa30501b1b2467cbcd9c3abde215bd0c322d73f",
     "tracked": 297
   },
   "landings": [
@@ -7114,7 +7114,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.4.3"
+      "version": "2.5.0"
     },
     {
       "name": "site",
@@ -7317,7 +7317,7 @@
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
       "repository": "https://github.com/mcp-tool-shop-org/site-theme",
-      "version": "2.4.3"
+      "version": "2.5.0"
     }
   ],
   "submodules": [],
