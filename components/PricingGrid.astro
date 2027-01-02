@@ -29,7 +29,7 @@ const cols = tiers.length <= 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
     return (
       <div
         class:list={[
-          'relative flex flex-col rounded-2xl border p-6',
+          'relative flex min-w-0 flex-col rounded-2xl border p-6',
           tier.highlighted
             ? 'border-accent bg-surface-raised'
             : 'border-edge-subtle bg-surface',
@@ -41,15 +41,15 @@ const cols = tiers.length <= 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
           </span>
         )}
 
-        <h3 class="text-lg font-semibold">{tier.name}</h3>
-        <p class="mt-2 text-3xl font-bold text-heading">{tier.price}</p>
-        <p class="mt-2 text-sm text-dim">{tier.description}</p>
+        <h3 class="break-words text-lg font-semibold">{tier.name}</h3>
+        <p class="mt-2 break-words text-3xl font-bold text-heading">{tier.price}</p>
+        <p class="mt-2 break-words text-sm text-dim">{tier.description}</p>
 
         <ul class="mt-6 flex-1 space-y-3">
           {tier.features.map((f) => (
             <li class="flex items-start gap-2 text-sm text-body">
-              <span aria-hidden="true" class="mt-0.5 text-accent">&#10003;</span>
-              <span>{f}</span>
+              <span aria-hidden="true" class="mt-0.5 shrink-0 text-accent">&#10003;</span>
+              <span class="min-w-0 break-words">{f}</span>
             </li>
           ))}
         </ul>
