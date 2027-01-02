@@ -110,6 +110,10 @@ describe('Shared component semantics, decorative hiding, and overlay containment
     expect(src).toContain('<h4');
     expect(src).toContain('after:absolute after:inset-0');
     expect(src).toContain('relative z-10');
+    // [d79dd52d] Both grouped and flat secondaryAction links meet WCAG 2.5.8 >=24px target size
+    const secondaryMatches =
+      src.match(/relative z-10 inline-flex min-h-7 min-w-7 items-center rounded-sm px-1\.5 py-1\.5 -mx-1\.5/g) ?? [];
+    expect(secondaryMatches.length).toBe(2);
     expect(src).toContain('alt=""');
     expect(src).not.toContain('thumbnail`}');
     expect(src).toContain('<div aria-hidden="true" class="flex h-12 w-12');

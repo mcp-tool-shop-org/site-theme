@@ -353,6 +353,12 @@ describe('SaaS app template WCAG 2.2 AA contracts', () => {
     expect(wsSwitcher).toContain('aria-haspopup="menu"');
     expect(wsSwitcher).toContain('aria-expanded="false"');
     expect(wsSwitcher).toContain('role="menu"');
+    expect(wsSwitcher).toContain('tabindex="-1"');
+    expect(wsSwitcher).toContain("e.key === 'ArrowDown'");
+    expect(wsSwitcher).toContain("e.key === 'ArrowUp'");
+    expect(wsSwitcher).toContain("e.key === 'Home'");
+    expect(wsSwitcher).toContain("e.key === 'End'");
+    expect(wsSwitcher).toContain("e.key === 'Tab'");
     expect(wsSwitcher).toContain("e.key === 'Escape'");
     expect(wsSwitcher).toContain('<span aria-hidden="true" class="text-dim text-xs shrink-0">&#9662;</span>');
 
@@ -360,6 +366,12 @@ describe('SaaS app template WCAG 2.2 AA contracts', () => {
     expect(userMenu).toContain('aria-haspopup="menu"');
     expect(userMenu).toContain('aria-expanded="false"');
     expect(userMenu).toContain('role="menu"');
+    expect(userMenu).toContain('tabindex="-1"');
+    expect(userMenu).toContain("e.key === 'ArrowDown'");
+    expect(userMenu).toContain("e.key === 'ArrowUp'");
+    expect(userMenu).toContain("e.key === 'Home'");
+    expect(userMenu).toContain("e.key === 'End'");
+    expect(userMenu).toContain("e.key === 'Tab'");
     expect(userMenu).toContain("e.key === 'Escape'");
 
     expect(readApp('components/app/EmptyState.astro')).toContain('<span aria-hidden="true"');
