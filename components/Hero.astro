@@ -31,17 +31,17 @@ const secondaryHref = safeHref(secondaryCta.href);
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-40 [background:radial-gradient(900px_circle_at_20%_20%,rgba(255,255,255,0.10),transparent_60%),radial-gradient(700px_circle_at_80%_30%,rgba(255,255,255,0.06),transparent_60%)]"></div>
 
   <div class="relative">
-    <div class="inline-flex items-center gap-2 rounded-full border border-edge bg-surface/60 px-3 py-1 text-xs text-muted">
-      <span aria-hidden="true" class="h-2 w-2 rounded-full bg-accent"></span>
-      <span set:html={badge} />
+    <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-edge bg-surface/60 px-3 py-1 text-xs text-muted">
+      <span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full bg-accent"></span>
+      <span class="min-w-0 break-words" set:html={badge} />
     </div>
 
-    <h1 class="mt-6 text-4xl font-semibold tracking-tight md:text-6xl">
+    <h1 class="mt-6 break-words text-4xl font-semibold tracking-tight md:text-6xl">
       {headline}
       <span class="text-muted"> {headlineAccent}</span>
     </h1>
 
-    <p class="mt-4 max-w-2xl text-lg text-muted" set:html={description} />
+    <p class="mt-4 max-w-2xl break-words text-lg text-muted" set:html={description} />
 
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       {primaryHref && (
@@ -67,7 +67,7 @@ const secondaryHref = safeHref(secondaryCta.href);
         {previews.map((p: { label: string; code: string; copyable?: boolean }) => (
           <div class="min-w-0 rounded-2xl border border-edge bg-surface/60 p-5" data-copy-card>
             <div class="flex items-center justify-between gap-2">
-              <p class="text-xs text-dim">{p.label}</p>
+              <p class="min-w-0 break-words text-xs text-dim">{p.label}</p>
               {p.copyable !== false && (
                 <button
                   type="button"

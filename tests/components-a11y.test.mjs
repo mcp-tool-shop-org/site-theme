@@ -202,6 +202,40 @@ describe('Interactive border contrast & keyboard-scrollable regions', () => {
     expect(portfolioTpl).toContain("headingLevel={config.hero ? 'h2' : 'h1'}");
   });
 
+  it('prevents 320px horizontal overflow across shared grid and hero components', () => {
+    const featureGrid = readComponent('FeatureGrid.astro');
+    expect(featureGrid).toContain('<div class="min-w-0 rounded-2xl border border-edge-subtle bg-surface p-6">');
+    expect(featureGrid).toContain('break-words text-lg font-semibold');
+    expect(featureGrid).toContain('break-words text-sm text-dim');
+
+    const portfolioGrid = readComponent('PortfolioGrid.astro');
+    const portfolioArticleMatches =
+      portfolioGrid.match(/class="group relative flex min-w-0 flex-col rounded-2xl border border-edge-subtle/g) ?? [];
+    expect(portfolioArticleMatches.length).toBe(2);
+    expect(portfolioGrid.match(/class="mt-3 flex-1 break-words text-sm text-dim leading-relaxed"/g)?.length).toBe(2);
+
+    const pricingGrid = readComponent('PricingGrid.astro');
+    expect(pricingGrid).toContain("'relative flex min-w-0 flex-col rounded-2xl border p-6'");
+    expect(pricingGrid).toContain('<span class="min-w-0 break-words">{f}</span>');
+
+    const testimonialGrid = readComponent('TestimonialGrid.astro');
+    expect(testimonialGrid).toContain('<div class="min-w-0 rounded-2xl border border-edge-subtle bg-surface p-6">');
+    expect(testimonialGrid).toContain('<blockquote class="break-words text-body italic leading-relaxed">');
+    expect(testimonialGrid).toContain('<div class="min-w-0">');
+
+    const codeCardGrid = readComponent('CodeCardGrid.astro');
+    expect(codeCardGrid).toContain('<h3 class="min-w-0 break-words text-lg font-semibold">{c.title}</h3>');
+
+    const hero = readComponent('Hero.astro');
+    expect(hero).toContain('inline-flex max-w-full items-center gap-2');
+    expect(hero).toContain('<span class="min-w-0 break-words" set:html={badge} />');
+    expect(hero).toContain('<h1 class="mt-6 break-words text-4xl font-semibold tracking-tight md:text-6xl">');
+    expect(hero).toContain('<p class="min-w-0 break-words text-xs text-dim">{p.label}</p>');
+
+    const dataTable = readComponent('DataTable.astro');
+    expect(dataTable).toContain('max-w-full overflow-x-auto');
+  });
+
   it('never uses outline-none in shared components or templates so forced-colors focus rings stay visible', () => {
     const files = [...collectFiles(COMP_DIR), ...collectFiles(join(ROOT_DIR, 'templates'))].filter((f) =>
       /\.(astro|tpl|css|mjs|ts)$/.test(f),
