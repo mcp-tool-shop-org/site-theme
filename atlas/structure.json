@@ -1744,35 +1744,35 @@
             {
               "in": "shouldTokenReplace",
               "kind": "catch",
-              "line": 338
+              "line": 380
             },
             {
               "in": "getAvailableTemplates",
               "kind": "catch",
-              "line": 408
+              "line": 450
             },
             {
               "in": "runInit",
               "kind": "catch",
-              "line": 471
+              "line": 513
             },
             {
               "in": "readRepoVars",
               "kind": "catch",
-              "line": 639
+              "line": 681
             },
             {
               "in": "runHandbook",
               "kind": "catch",
-              "line": 886
+              "line": 928
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 935
+              "line": 977
             }
           ],
-          "hash": "cdfbea2fb115ab7168e4a3f10b7966536bd5f43dda3bd10302ddd534d49acc43",
+          "hash": "ff382f75bf68a7d0ebb116827bdb804f123d9a389742f74ea80316031bc69eba",
           "importsFiles": [
             "cli/front-door/index.mjs"
           ],
@@ -1883,7 +1883,7 @@
                       "via": "main"
                     }
                   ],
-                  "line": 944,
+                  "line": 986,
                   "name": "mainAsync",
                   "target": {
                     "file": "cli/front-door/index.mjs"
@@ -2074,7 +2074,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 22,
+      "testedBy": 23,
       "unresolvedSites": 0
     },
     {
@@ -2098,7 +2098,7 @@
           "path": "components/BaseLayout.astro"
         },
         {
-          "hash": "289e7ae1f85c0a60c2a44aa24357f89c9bc5b0fb756bf7c63fa33acfd5fe6d7b",
+          "hash": "7a35011818b96ff6a0181ef900695343d6bbaf4361bae5f75fe8f4c820fa8db3",
           "path": "components/CodeCardGrid.astro"
         },
         {
@@ -2116,7 +2116,7 @@
           "path": "components/CtaBanner.astro"
         },
         {
-          "hash": "84edbdc7a86c1fdced8b179dc9ff5ac75228a1681da9479890f14f89377b55d2",
+          "hash": "17579d3df240a168b414cbe6617010de57022cfd5a0a0d92d3bd154223c99dc6",
           "path": "components/DataTable.astro"
         },
         {
@@ -2127,7 +2127,7 @@
           "path": "components/DocLayout.astro"
         },
         {
-          "hash": "bb2cf54f44127f26683aedcad1a06075c82c4231aee9d914f20edafb97ba657b",
+          "hash": "bf52a862c852a8bdf0c40d465e055fe26873549866debb9fd6a42a53027dc255",
           "path": "components/FeatureGrid.astro"
         },
         {
@@ -2135,21 +2135,21 @@
           "path": "components/FilterBar.astro"
         },
         {
-          "hash": "256dbe08b6a646d75cadec7ba1b881b37b62323a2c1b668d16493906310b747c",
+          "hash": "332bbbb1eb0bbf176767eb0504dfb35a0783d1e5054901f554e75234017b2bec",
           "importsFiles": [
             "lib/safe-href.mjs"
           ],
           "path": "components/Hero.astro"
         },
         {
-          "hash": "d486e990d78947218a13574eaf9614d215e1539f84d43f1f3e06fb0876723fa1",
+          "hash": "0c1ab19e33e9e1b361368db97923c89151a31b47d60795dff76e7b198058c651",
           "importsFiles": [
             "lib/safe-href.mjs"
           ],
           "path": "components/PortfolioGrid.astro"
         },
         {
-          "hash": "ac09b9c2f9a812838fbfde4a5d80e49ca306586d1f803d8e93055892da916438",
+          "hash": "085864d8367dd83d94f98b7f60c40da4f55d71ade9b88fa7cea525ffe2aefb91",
           "importsFiles": [
             "lib/safe-href.mjs"
           ],
@@ -2171,11 +2171,35 @@
           "path": "components/SocialProof.astro"
         },
         {
+          "hash": "378f8414bcba7b714ed08b63ac1c8d5cc773818093f99c97e55ee8e42a0b8aa4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "components/StarlightSearch.astro"
+        },
+        {
           "hash": "3d7209abf8aa66204c810b64147ae8f8006e4ceac95ebce77e7c2928346aae86",
           "path": "components/TableOfContents.astro"
         },
         {
-          "hash": "49bc8c26b64ae539cc6687fbc7bb06ba4c757242d2b6f6aa65463086e73546b2",
+          "hash": "096aca26f69947861f5b59479ad675a9351c41a54348db09d11cb821f763cd25",
           "path": "components/TestimonialGrid.astro"
         }
       ],
@@ -2187,7 +2211,14 @@
       "origin": "authored",
       "role": "code",
       "testedBy": 0,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "components/StarlightSearch.astro",
+          "specifier": "@astrojs/starlight/components/Search.astro",
+          "why": "undeclared"
+        }
+      ],
+      "unresolvedSites": 1
     },
     {
       "dynamicReads": 0,
@@ -2375,7 +2406,7 @@
           "path": "ARCHITECTURE.md"
         },
         {
-          "hash": "fe78bf3567f6eb184f21d9a5419755c48f1d8543902b0a058e39033303a0c82f",
+          "hash": "8b830b711108e93ac97518ed187edbf8a50d34aa24b2e83053bfad02b28939f3",
           "path": "CHANGELOG.md"
         },
         {
@@ -2447,11 +2478,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "ca9b923ac5e5d49de18a23f90785b7a9c1d430ce148ee1046f3258090c01a3c1",
+          "hash": "a29f1085ed47a7fadb93aa444d7b65374cda990f6b1693fbe3e7225eda144312",
           "path": "package-lock.json"
         },
         {
-          "hash": "f79f84ce4a7ab27f8e3e88b3f2f3a688b1251bbf91bfd2585a952b152773d020",
+          "hash": "e62f2634ae6a29ab6613b8ce249790f89eab447882be68aeb534a4c08eb59d4b",
           "path": "package.json"
         },
         {
@@ -2559,11 +2590,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "ea8191d218f228fb8fbbbfb74443cdc157b19a1d143e578763798bd7208278f9",
+          "hash": "a688699872ea55fe2e87587bfe9a05a344dfc8110371354f7368e0017ccfc2f7",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "3096bd48e8256c60a3e8562b229e05fba1be6a97832867afa422dee4a9e02971",
+          "hash": "9c2d45bf846a8e67857d350a2e805f2a1c9df753c89aae2976b490aa4084f328",
           "path": "site/package.json"
         },
         {
@@ -2618,11 +2649,11 @@
           "path": "site/src/components/MarkdownContent.astro"
         },
         {
-          "hash": "162d4923bfef0a7becac195418ada3878b4865cd056379cae5b3e90323ff6d85",
+          "hash": "378f8414bcba7b714ed08b63ac1c8d5cc773818093f99c97e55ee8e42a0b8aa4",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "default"
@@ -2834,7 +2865,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "44092735e350bfa17a06cb09ad1bd31bd9cf3aa9ffa9d07c225881e35962051a",
+          "hash": "19cdfeccb4ca46ab814eb3e6280e69e707c41e9e00f3288154a13ccab3f654b8",
           "importNames": [
             {
               "form": "import",
@@ -3021,11 +3052,11 @@
           "path": "templates/app/site/src/components/app/Topbar.astro"
         },
         {
-          "hash": "df077d2db6299d959f104ff94c1af43b0ee537f897b659e05d0f185f4059b5b7",
+          "hash": "65752f334ef6053af3439121e2f28c5ebae19a6631d0c78c9c531ed74faad8b2",
           "path": "templates/app/site/src/components/app/UserMenu.astro"
         },
         {
-          "hash": "4ce27aa519f36d3b660ef1d2d391fe3c196034ccb71a0a5f4878583e197505ef",
+          "hash": "bcecc0bce16bc89927abb84ddb897eef27c8849ba0d818e531147c11501a5da0",
           "importsFiles": [
             "templates/app/site/src/lib/workspaces.ts"
           ],
@@ -3617,7 +3648,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "3c193af114baffdddb99c446e69967a77903bdb2c4476c58367d1aa61e520159",
+          "hash": "08ebbcacea1593a9b609330f66df5237df58548f793414289ae4c235f4527012",
           "importNames": [
             {
               "form": "import",
@@ -3749,7 +3780,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "80d28a55c2b40ef9a2a56bf0df8480e8453187c83d9da859bb5a8f42e7ca1dfc",
+          "hash": "8b03b0a0b3ad5f07f92447f5954acb23b38ff1d1cd8a56ddc1482efa103e26fd",
           "importNames": [
             {
               "form": "import",
@@ -3769,6 +3800,9 @@
               "specifier": "vitest",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "cli/init.mjs"
           ],
           "names": [
             "lib/accessible-code.mjs",
@@ -6145,7 +6179,7 @@
         {
           "boundary": "components",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "lib",
@@ -6234,6 +6268,10 @@
           "runKind": "executes"
         },
         {
+          "path": "components/StarlightSearch.astro",
+          "runKind": "executes"
+        },
+        {
           "path": "components/TableOfContents.astro",
           "runKind": "executes"
         },
@@ -6266,7 +6304,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 25,
+      "runsCount": 26,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -6363,10 +6401,10 @@
       "to": "lib"
     }
   ],
-  "engine": "1.29.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "bf21029bfb58691c0c6489af6a473a6faa170732",
-    "tracked": 296
+    "commit": "60d08ff3171536049817d06f1069e0c99c7ef610",
+    "tracked": 297
   },
   "landings": [
     {
@@ -6643,6 +6681,18 @@
     {
       "readers": [
         {
+          "by": "tests/components-a11y.test.mjs",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "components/StarlightSearch.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/src/content/docs/handbook/getting-started.md",
           "call": "--template",
           "confidence": "text"
@@ -6686,6 +6736,12 @@
         },
         {
           "by": "tests/cli.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "tests/components-a11y.test.mjs",
           "call": "readFileSync",
           "confidence": "ast",
           "fromTests": true
@@ -6803,6 +6859,12 @@
     },
     {
       "readers": [
+        {
+          "by": "tests/components-a11y.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
         {
           "by": "tests/dogfood-and-safety.test.mjs",
           "call": "readFileSync",
@@ -7052,7 +7114,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.4.2"
+      "version": "2.4.3"
     },
     {
       "name": "site",
@@ -7255,7 +7317,7 @@
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
       "repository": "https://github.com/mcp-tool-shop-org/site-theme",
-      "version": "2.4.2"
+      "version": "2.4.3"
     }
   ],
   "submodules": [],
