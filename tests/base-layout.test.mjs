@@ -47,6 +47,12 @@ describe('BaseLayout.astro', () => {
     expect(SRC).toContain('handbookLink.label');
   });
 
+  it('55c7d7df: keeps focused skip link in normal flow above the header so it never obscures the site title', () => {
+    expect(SRC).toContain('focus:static');
+    expect(SRC).toContain('focus:min-h-[44px]');
+    expect(SRC).not.toContain('focus:fixed focus:left-4 focus:top-4');
+  });
+
   it('anchors mobile navigation to the header so it never clips off-screen at 320px and wires Escape/hash dismissal', () => {
     expect(SRC).toContain('<header class="relative flex flex-wrap items-center justify-between');
     expect(SRC).toContain('<details class="md:hidden" data-site-theme-mobile-nav>');

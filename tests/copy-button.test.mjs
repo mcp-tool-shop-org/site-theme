@@ -227,4 +227,44 @@ describe('bindCopyButtons', () => {
     await Promise.resolve();
     expect(writeText).not.toHaveBeenCalled();
   });
+
+  it('394732a3: keeps aria-label in sync with visible text (Copied! / Copy failed / Copy) for WCAG SC 2.5.3 Label in Name', async () => {
+    vi.useFakeTimers();
+    try {
+      const writeText = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('denied'));
+      const { doc, button, attrs, triggerClick } = makeFakeDocument({
+        codeText: 'npm i foo',
+        title: 'Install',
+        execResult: false,
+      });
+      attrs.set('aria-label', 'Copy Install');
+
+      bindCopyButtons(doc, { navigator: { clipboard: { writeText } }, resetDelayMs: 500 });
+
+      // Success state: visible "Copied!" starts accessible name
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(button.textContent).toBe('Copied!');
+      expect(attrs.get('aria-label')).toBe('Copied! Install');
+
+      vi.advanceTimersByTime(500);
+      expect(button.textContent).toBe('Copy');
+      expect(attrs.get('aria-label')).toBe('Copy Install');
+
+      // Failure state: visible "Copy failed" starts accessible name
+      triggerClick(button);
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(button.textContent).toBe('Copy failed');
+      expect(attrs.get('aria-label')).toBe('Copy failed: Install');
+
+      vi.advanceTimersByTime(500);
+      expect(button.textContent).toBe('Copy');
+      expect(attrs.get('aria-label')).toBe('Copy Install');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
